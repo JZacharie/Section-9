@@ -710,6 +710,60 @@
       font-size: 13.5px;
       color: var(--ink-muted);
     }
+    .phase-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .phase-pct {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .phase-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--stone-soft);
+      overflow: hidden;
+    }
+    .phase-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--terracotta);
+    }
+    .phase-fill.green { background: var(--green); }
+    .phase-fill.blue { background: var(--blue); }
+    .phase-fill.orange { background: var(--orange); }
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.8px;
+      color: var(--ink);
+    }
+    .phase-list li {
+      display: flex;
+      gap: 7px;
+      align-items: baseline;
+    }
+    .phase-list li.todo { color: var(--ink-muted); }
+    .progress-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
     .phase-exit {
       margin-top: auto;
       padding: 10px 12px;
@@ -856,9 +910,9 @@
 
           <div class="kpi-stack">
             <div class="kpi-card green">
-              <div class="kpi-num">~65 %</div>
+              <div class="kpi-num">~80 %</div>
               <div class="kpi-label">Socle déjà opérationnel</div>
-              <div class="kpi-sub">Passerelle LLM, 4 bases, K8s, Vault, OTel</div>
+              <div class="kpi-sub">Pylos, NetPol, BMAD/Moshi, 4 bases, OTel</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-num">0 %</div>
@@ -1230,42 +1284,90 @@
       </div>
     </section>
 
-    <!-- Section 5 : Feuille de Route 4 Phases -->
+    <!-- Section 5 : Feuille de Route & État d'Avancement -->
     <section id="roadmap">
       <div class="container">
-        <div class="section-eyebrow">05 · Industrialisation Incrémentale</div>
-        <h2 class="section-title">Feuille de Route en 4 Phases (Go / No-Go)</h2>
+        <div class="section-eyebrow">05 · Industrialisation Incrémentale · Mis à jour le 23/12/2026</div>
+        <h2 class="section-title">Feuille de Route &amp; État d'Avancement (~80 % Opérationnel)</h2>
         <p class="section-lead">
-          Montée en puissance modulaire sans réécriture globale : sécurisation immédiate dès la Phase 1, puis contractualisation,
-          unification RAG ACL/RBAC et boucle complète BMAD / L&amp;D / Agentic SRE.
+          Déploiement modulaire sans réécriture globale : le durcissement sécurité (Phase 1) est quasi finalisé, le workflow d'interview BMAD/Moshi et le catalogue de modèles FinOps sont en production, et le filtrage ACL 4-bases + boucle L&amp;D progressent activement.
         </p>
+
+        <div class="progress-banner">
+          <div>
+            <strong style="font-size:15px;color:var(--ink);">Derniers Jalons Livrés (Décembre 2026)</strong>
+            <div style="font-size:13.5px;color:var(--ink-muted);margin-top:3px;">
+              <strong>Togusa</strong> workflow d'interview BMAD + Moshi &amp; rapports exécutifs ·
+              <strong>Amaraki</strong> readOnlyRootFilesystem, catalogue modèles, API coûts &amp; <code>agent-ishikawa</code> ·
+              <strong>jo3</strong> NetworkPolicies Zero-Trust, Llama 3.1 local &amp; dashboard FinOps/CO2 ·
+              <strong>Moshi</strong> dépôt dédié.
+            </div>
+          </div>
+          <a class="btn" href="status.html"><i class="fa-solid fa-heart-pulse"></i> Statut Live &amp; Télémétrie</a>
+        </div>
 
         <div class="phases-grid">
           <div class="phase-card">
-            <div><span class="tag orange">Phase 1 · Priorité P1</span></div>
+            <div class="phase-head-row">
+              <span class="tag green">Phase 1 · Quasi-terminée</span>
+              <span class="phase-pct">90 %</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill green" style="width:90%"></div></div>
             <h3>Socle Sécurité &amp; Zero-Bypass</h3>
-            <p>Auth stricte sur Pylos et gouvernance, migration des secrets statiques vers baux temporaires Vault, séparation des namespaces <code>Standard</code> / <code>Sensible</code> et NetworkPolicies.</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span><code>readOnlyRootFilesystem</code> &amp; drop ALL caps sur les Jobs K8s agents (<code>Amaraki #90</code>)</span></li>
+              <li><span>✅</span><span>NetworkPolicies Zero-Trust, PG 18.7, Traefik 43.3, ArgoCD 3.6 &amp; Secret-Guard (<code>jo3</code>)</span></li>
+              <li><span>✅</span><span>LLM local souverain (<code>llama3.1:8b</code> / <code>ctx16384</code>) configuré dans Ollama &amp; Pylos</span></li>
+              <li class="todo"><span>⏳</span><span>Généralisation des baux Vault éphémères sur 100 % des namespaces</span></li>
+            </ul>
             <div class="phase-exit">Critère Go : 0 secret en clair · 0 contournement LLM</div>
           </div>
 
           <div class="phase-card">
-            <div><span class="tag blue">Phase 2 · Priorité P2</span></div>
+            <div class="phase-head-row">
+              <span class="tag blue">Phase 2 · Bien avancée</span>
+              <span class="phase-pct">70 %</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill blue" style="width:70%"></div></div>
             <h3>Talent Broker &amp; Skills Factory</h3>
-            <p>Schéma Compétences / Skills versionnés (Skills Factory) / Contrats de mission, clés virtuelles LLM éphémères par mission, injection dynamique MCP sur Job (Kubernetes ou FaaS) et externalisation d'état sur Cache.</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span>Catalogue modèles, API de pré-calcul des coûts, métriques FinOps &amp; sélecteur UI (<code>Amaraki #92-93</code>)</span></li>
+              <li><span>✅</span><span>Constructeur de contexte graphe de code &amp; carte live des agents (<code>Amaraki #87-89</code>)</span></li>
+              <li><span>✅</span><span>Nouveaux spécialistes actifs : <code>agent-ishikawa</code>, Proxmox updater, Kusanagi tech-scout</span></li>
+              <li class="todo"><span>⏳</span><span>Registre versionné Skills Factory &amp; clés virtuelles Pylos éphémères par mission</span></li>
+            </ul>
             <div class="phase-exit">Critère Go : 100 % des missions sous contrat</div>
           </div>
 
           <div class="phase-card">
-            <div><span class="tag blue">Phase 3 · Priorité P3</span></div>
+            <div class="phase-head-row">
+              <span class="tag orange">Phase 3 · En cours</span>
+              <span class="phase-pct">55 %</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill orange" style="width:55%"></div></div>
             <h3>RAG Hybride 4-Bases &amp; ACL</h3>
-            <p>Filtrage ACL/RBAC obligatoire en amont du RAG, raccordement Graphe (topologie) et Cache, séparation stricte des 3 mémoires (épisodique, décisionnelle, contexte global).</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span>4 moteurs actifs (Qdrant, Knowledge Graph, PostgreSQL 18.7, Redis)</span></li>
+              <li><span>✅</span><span>Mnemosyne <code>/api/search</code> limites configurables &amp; benchmark mémoire (<code>#73, #76</code>)</span></li>
+              <li><span>✅</span><span>Compaction et isolation mémoire par agent (<code>amaraki-agent-memory</code>)</span></li>
+              <li class="todo"><span>⏳</span><span>Filtrage ACL/RBAC strict en amont des 4 bases &amp; synchro auto Graphe</span></li>
+            </ul>
             <div class="phase-exit">Critère Go : 0 fuite inter-périmètres · 4 bases actives</div>
           </div>
 
           <div class="phase-card">
-            <div><span class="tag green">Phase 4 · Priorité P4</span></div>
+            <div class="phase-head-row">
+              <span class="tag blue">Phase 4 · En cours</span>
+              <span class="phase-pct">65 %</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill blue" style="width:65%"></div></div>
             <h3>BMAD, L&amp;D &amp; Agentic SRE H24</h3>
-            <p>Injection auto des règles &amp; Quality Gates, intégration flux BMAD → Factory → SIT/Auto-Approvals → Pré-Prod → MEP SRE, corrélation OpenTelemetry et post-mortem auto.</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span>Workflow d'interview BMAD + Moshi &amp; rapports exécutifs actifs dans <code>Togusa</code></span></li>
+              <li><span>✅</span><span>Tracing OTLP multi-étapes, OpenObserve RUM &amp; dashboard FinOps / empreinte CO2</span></li>
+              <li><span>✅</span><span>Kusanagi alertes/news health (<code>#230-233</code>), Iris ARC runners &amp; dépôt dédié <code>Moshi</code></span></li>
+              <li class="todo"><span>⏳</span><span>Notation RH post-mission automatisée &amp; boucle auto-calibration Skills Factory</span></li>
+            </ul>
             <div class="phase-exit">Critère Go : Boucle RH / L&amp;D &amp; SRE H24 active</div>
           </div>
         </div>

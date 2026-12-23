@@ -50,6 +50,17 @@ Editable sources with Kubernetes icons:
 
 ---
 
+## Current Progress (as of 2026-12-23 · ~80% Operational)
+
+| Phase | Progress | Key Completed Milestones | Next Step |
+|---|---:|---|---|
+| **Phase 1 — Security Core & Zero-Bypass** | **90%** | `readOnlyRootFilesystem` + drop ALL caps (`Amaraki #90`), Zero-Trust NetworkPolicies & PG 18.7 / Traefik 43.3 / ArgoCD 3.6 (`jo3`), Sovereign `llama3.1:8b` (`ctx16384`) in Ollama & Pylos, Secret-Guard | Generalize ephemeral Vault leases across 100% of namespaces |
+| **Phase 2 — Talent Broker & Skills Factory** | **70%** | Model catalog, precalc cost API & selector UI (`Amaraki #92-93`), code graph context & live agent map (`#87-89`), `agent-ishikawa`, Proxmox updater & Kusanagi tech-scout | Versioned Skills Factory registry & per-mission ephemeral virtual keys |
+| **Phase 3 — 4-DB Hybrid RAG & ACL** | **55%** | 4 stores live (Qdrant, Graph, PG 18.7, Redis), Mnemosyne `/api/search` limits & benchmark (`#73, #76`), per-agent memory compaction (`amaraki-agent-memory`) | Strict upstream ACL/RBAC enforcement on all 4 stores & Graph auto-sync |
+| **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | **65%** | **Moshi BMAD interview workflow** & executive reports in `Togusa` (23/12), multi-stage OTLP tracing, OpenObserve RUM & AI/CO2 FinOps dashboard, dedicated `Moshi` repo | Automated HR post-mission scoring & Skills Factory self-tuning loop |
+
+---
+
 ## Ecosystem & Linked Projects
 
 | Functional Role | Project | Repository |

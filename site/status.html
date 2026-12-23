@@ -697,37 +697,38 @@
       { id: "agent-news-curator", name: "News Curator", role: "Récupération & Synthèse de News Tech/IA/Sécu", sens: "Public", llm: "Cloud API (Pylos)", img: "assets/agent-news-curator.svg" },
       { id: "agent-security-posture", name: "Security Posture & Trivy", role: "Posture Sécurité, Failles CIS & Scan Trivy", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-security-posture.svg" },
       { id: "agent-finops", name: "FinOps Controller", role: "Contrôle Budget, Tokens & Frugalité LLM", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-finops.svg" },
+      { id: "agent-ishikawa", name: "Agent Ishikawa", role: "Diagnostic root-cause, streaming des logs de raisonnement & mémoire dédiée", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-k8s-diagnostician.jpg" },
       { id: "worker-google", name: "Worker Google", role: "Recherche & Veille Externe", sens: "Public", llm: "Cloud API (Pylos)", img: "assets/worker-google.jpg" }
     ];
 
     const PHASES = [
       {
         title: "Phase 1 — Socle Sécurité & Zero-Bypass",
-        status: "En cours (Priorité P1)",
-        badge: "b-warn",
-        pct: 75,
-        desc: "Auth stricte passerelle LLM, secrets éphémères par mission, namespaces Standard vs Sensible + NetworkPolicies."
+        status: "Quasi-terminée (90 %)",
+        badge: "b-ok",
+        pct: 90,
+        desc: "readOnlyRootFilesystem & drop ALL caps (Amaraki #90), NetPol Zero-Trust & Llama 3.1 local (jo3). Reste : généralisation baux Vault."
       },
       {
-        title: "Phase 2 — Talent Broker & Skills",
-        status: "Planifié (P2)",
+        title: "Phase 2 — Talent Broker & Skills Factory",
+        status: "Bien avancée (70 %)",
         badge: "b-info",
-        pct: 40,
-        desc: "Découplage Compétence métier / Skill exécutable, contrats de mission et clés virtuelles LLM éphémères."
+        pct: 70,
+        desc: "Catalogue modèles & API coûts FinOps (Amaraki #92-93), code graph context, agent-ishikawa, Proxmox updater. Reste : registre Skills versionné."
       },
       {
         title: "Phase 3 — RAG Hybride 4-Bases & ACL",
-        status: "Planifié (P3)",
-        badge: "b-info",
-        pct: 35,
-        desc: "Filtrage ACL/RBAC en amont, raccordement Vectoriel + Graphe + SQL + Cache, séparation des 3 mémoires."
+        status: "En cours (55 %)",
+        badge: "b-warn",
+        pct: 55,
+        desc: "4 bases actives (Qdrant, Graphe, PG 18.7, Redis), /api/search benchmark (Mnemosyne #73) & compaction mémoire. Reste : ACL strict en amont."
       },
       {
         title: "Phase 4 — BMAD, L&D & Agentic SRE H24",
-        status: "Planifié (P4)",
-        badge: "b-muted",
-        pct: 25,
-        desc: "Boucle complète BMAD → Software Factory → SIT/Auto-Approvals → Pré-Prod → MEP SRE → Post-Mortem auto."
+        status: "En cours (65 %)",
+        badge: "b-info",
+        pct: 65,
+        desc: "Workflow interview BMAD + Moshi dans Togusa (23/12), OTLP/RUM, dashboard FinOps/CO2, Kusanagi #230-233 & dépôt Moshi dédié."
       }
     ];
 
@@ -854,8 +855,8 @@
         {
           cls: "magenta",
           label: "Socle Opérationnel",
-          val: "~65 %",
-          sub: "Waves 1–4 mergées · Phase 1 en cours"
+          val: "~80 %",
+          sub: "Maj 23/12/2026 · Phase 1 à 90 %"
         }
       ];
 

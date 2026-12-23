@@ -709,6 +709,60 @@
       font-size: 13.5px;
       color: var(--ink-muted);
     }
+    .phase-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .phase-pct {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .phase-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--stone-soft);
+      overflow: hidden;
+    }
+    .phase-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--terracotta);
+    }
+    .phase-fill.green { background: var(--green); }
+    .phase-fill.blue { background: var(--blue); }
+    .phase-fill.orange { background: var(--orange); }
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.8px;
+      color: var(--ink);
+    }
+    .phase-list li {
+      display: flex;
+      gap: 7px;
+      align-items: baseline;
+    }
+    .phase-list li.todo { color: var(--ink-muted); }
+    .progress-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
     .phase-exit {
       margin-top: auto;
       padding: 10px 12px;
@@ -855,9 +909,9 @@
 
           <div class="kpi-stack">
             <div class="kpi-card green">
-              <div class="kpi-num">~65%</div>
+              <div class="kpi-num">~80%</div>
               <div class="kpi-label">Core already operational</div>
-              <div class="kpi-sub">AI Gateway, 4 DB engines, K8s, Vault, OTel</div>
+              <div class="kpi-sub">Pylos, NetPol, BMAD/Moshi, 4 DBs, OTel</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-num">0%</div>
@@ -1229,42 +1283,91 @@
       </div>
     </section>
 
-    <!-- Section 5: 4-Phase Roadmap -->
+    <!-- Section 5: 4-Phase Roadmap & Live Progress -->
     <section id="roadmap">
       <div class="container">
-        <div class="section-eyebrow">05 · Incremental Industrialization</div>
-        <h2 class="section-title">4-Phase Roadmap (Go / No-Go Gates)</h2>
+        <div class="section-eyebrow">05 · Incremental Industrialization · Updated 2026-12-23</div>
+        <h2 class="section-title">4-Phase Roadmap &amp; Current Progress (~80% Operational)</h2>
         <p class="section-lead">
-          Modular rollout with no big-bang rewrite: immediate security hardening in Phase 1, followed by mission contracts,
-          ACL-enforced 4-DB RAG, and the complete BMAD / L&amp;D / 24/7 Agentic SRE loop.
+          Modular rollout with no big-bang rewrite: security hardening is nearly complete, the BMAD/Moshi interview flow and FinOps model catalog are live,
+          and full ACL-enforced 4-DB RAG &amp; closed-loop L&amp;D scoring are actively progressing.
         </p>
+
+        <div class="progress-banner">
+          <div>
+            <strong style="font-size:15px;color:var(--ink);">Latest Shipped Milestones (Dec 2026)</strong>
+            <div style="font-size:13.5px;color:var(--ink-muted);margin-top:3px;">
+              <strong>Togusa</strong> BMAD + Moshi interview workflow &amp; executive reports ·
+              <strong>Amaraki</strong> readOnlyRootFilesystem, model catalog, cost API &amp; <code>agent-ishikawa</code> ·
+              <strong>jo3</strong> Zero-Trust NetPol, Llama 3.1 local &amp; AI/CO2 FinOps dashboard ·
+              <strong>Moshi</strong> dedicated repo.
+            </div>
+          </div>
+          <a class="btn" href="status.html"><i class="fa-solid fa-heart-pulse"></i> Live Status &amp; Telemetry</a>
+        </div>
 
         <div class="phases-grid">
           <div class="phase-card">
-            <div><span class="tag orange">Phase 1 · Priority P1</span></div>
+            <div class="phase-head-row">
+              <span class="tag green">Phase 1 · Near Complete</span>
+              <span class="phase-pct">90%</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill green" style="width:90%"></div></div>
             <h3>Security Core &amp; Zero-Bypass</h3>
-            <p>Strict authentication on the AI Gateway &amp; governance APIs, migration from static secrets to ephemeral Vault leases, isolated <code>Standard</code> / <code>Sensible</code> namespaces &amp; NetworkPolicies.</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span><code>readOnlyRootFilesystem</code> &amp; drop ALL caps on agent K8s Jobs (<code>Amaraki #90</code>)</span></li>
+              <li><span>✅</span><span>Zero-Trust NetworkPolicies, PG 18.7, Traefik 43.3, ArgoCD 3.6 &amp; Secret-Guard (<code>jo3</code>)</span></li>
+              <li><span>✅</span><span>Sovereign local LLM (<code>llama3.1:8b</code> / <code>ctx16384</code>) wired in Ollama &amp; Pylos</span></li>
+              <li class="todo"><span>⏳</span><span>Generalize ephemeral Vault leases across 100% of namespaces</span></li>
+            </ul>
             <div class="phase-exit">Go Gate: 0 plaintext secrets · 0 LLM bypasses</div>
           </div>
 
           <div class="phase-card">
-            <div><span class="tag blue">Phase 2 · Priority P2</span></div>
+            <div class="phase-head-row">
+              <span class="tag blue">Phase 2 · Active</span>
+              <span class="phase-pct">70%</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill blue" style="width:70%"></div></div>
             <h3>Talent Broker &amp; Skills Factory</h3>
-            <p>Competency / versioned Skills (Skills Factory) / Mission Contract schema, ephemeral LLM virtual keys per mission, dynamic MCP injection on Jobs (Kubernetes or FaaS), and externalized cache state.</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span>Model catalog, precalc cost API, FinOps metrics &amp; UI selector (<code>Amaraki #92-93</code>)</span></li>
+              <li><span>✅</span><span>Code graph context builder &amp; live agent map (<code>Amaraki #87-89</code>)</span></li>
+              <li><span>✅</span><span>New specialists live: <code>agent-ishikawa</code>, Proxmox updater, Kusanagi tech-scout</span></li>
+              <li class="todo"><span>⏳</span><span>Versioned Skills Factory registry &amp; per-mission ephemeral virtual keys</span></li>
+            </ul>
             <div class="phase-exit">Go Gate: 100% of missions executed under contract</div>
           </div>
 
           <div class="phase-card">
-            <div><span class="tag blue">Phase 3 · Priority P3</span></div>
+            <div class="phase-head-row">
+              <span class="tag orange">Phase 3 · In Progress</span>
+              <span class="phase-pct">55%</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill orange" style="width:55%"></div></div>
             <h3>4-DB Hybrid RAG &amp; ACL</h3>
-            <p>Mandatory upstream ACL/RBAC filtering on RAG queries, Graph (topology-fed) &amp; Cache wiring, strict separation of the 3 enterprise memories (episodic, decisional, global context).</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span>All 4 stores live (Qdrant, Knowledge Graph, PostgreSQL 18.7, Redis)</span></li>
+              <li><span>✅</span><span>Mnemosyne <code>/api/search</code> configurable limits &amp; memory benchmark (<code>#73, #76</code>)</span></li>
+              <li><span>✅</span><span>Per-agent memory compaction &amp; isolation (<code>amaraki-agent-memory</code>)</span></li>
+              <li class="todo"><span>⏳</span><span>Upstream ACL/RBAC enforcement on all 4 stores &amp; live Graph auto-sync</span></li>
+            </ul>
             <div class="phase-exit">Go Gate: 0 cross-scope leaks · all 4 stores live</div>
           </div>
 
           <div class="phase-card">
-            <div><span class="tag green">Phase 4 · Priority P4</span></div>
+            <div class="phase-head-row">
+              <span class="tag blue">Phase 4 · Active</span>
+              <span class="phase-pct">65%</span>
+            </div>
+            <div class="phase-track"><div class="phase-fill blue" style="width:65%"></div></div>
             <h3>BMAD, L&amp;D &amp; 24/7 Agentic SRE</h3>
-            <p>Automated rule injection &amp; Quality Gates, end-to-end BMAD → Factory → SIT/Auto-Approvals → Pre-Prod → SRE Release pipeline, OpenTelemetry correlation &amp; automated post-mortems.</p>
+            <ul class="phase-list">
+              <li><span>✅</span><span>Moshi BMAD interview workflow &amp; executive reports live in <code>Togusa</code></span></li>
+              <li><span>✅</span><span>Multi-stage OTLP tracing, OpenObserve RUM &amp; AI/CO2 FinOps dashboard</span></li>
+              <li><span>✅</span><span>Kusanagi alerts/news health (<code>#230-233</code>), Iris ARC runners &amp; dedicated <code>Moshi</code> repo</span></li>
+              <li class="todo"><span>⏳</span><span>Automated post-mission HR scoring &amp; Skills Factory self-tuning loop</span></li>
+            </ul>
             <div class="phase-exit">Go Gate: HR / L&amp;D &amp; 24/7 Agentic SRE loop active</div>
           </div>
         </div>
