@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>SECTION 9 // Status Page &amp; Live Telemetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #040812;
+      --bg-panel: rgba(8, 17, 34, 0.88);
+      --bg-panel-hover: rgba(13, 26, 50, 0.96);
+      --cyan: #00f0ff;
+      --magenta: #ff007f;
+      --emerald: #00ff88;
+      --amber: #ffb800;
+      --violet: #a855f7;
+      --text: #e6f1ff;
+      --muted: #8aa4c2;
+      --border: rgba(0, 240, 255, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(255, 0, 127, 0.10), transparent 45%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(0, 240, 255, 0.02) 0px,
+          rgba(0, 240, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      background-attachment: fixed;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top HUD Bar */
+    .hud-top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 28px;
+      background: rgba(4, 8, 18, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #040812;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 12px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      letter-spacing: 1px;
+    }
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+    }
+    .brand-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      color: var(--magenta);
+      letter-spacing: 1.5px;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 6px;
+      background: rgba(10, 22, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hud-btn:hover {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: var(--cyan);
+      color: #fff;
+      text-decoration: none;
+    }
+    .hud-btn.primary {
+      border-color: rgba(0, 255, 136, 0.45);
+      color: var(--emerald);
+    }
+    .hud-btn.primary:hover {
+      background: rgba(0, 255, 136, 0.15);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Global Status Banner */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 24px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+    .status-banner.ok { border-color: rgba(0, 255, 136, 0.5); }
+    .status-banner.warn { border-color: rgba(255, 184, 0, 0.5); }
+    .status-banner.err { border-color: rgba(255, 0, 127, 0.5); }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .pulse-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    .pulse-dot.warn { background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+    .pulse-dot.err { background: var(--magenta); box-shadow: 0 0 12px var(--magenta); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.9); }
+    }
+
+    .banner-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .banner-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .banner-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .banner-meta strong { color: var(--cyan); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-top: 2px solid var(--cyan);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border);
+    }
+    .kpi-card.emerald { border-top-color: var(--emerald); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-card.magenta { border-top-color: var(--magenta); }
+    .kpi-card.violet { border-top-color: var(--violet); }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Section Headers & Controls */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: rgba(10, 20, 38, 0.75);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+    }
+    .search-input {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: rgba(10, 20, 38, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      min-width: 210px;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .svc-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .svc-card:hover {
+      background: var(--bg-panel-hover);
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+    .svc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .svc-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .svc-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #0a1426;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .svc-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .svc-plane {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .svc-desc {
+      font-size: 12px;
+      color: #c5d6ec;
+    }
+    .svc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .b-ok { background: rgba(0, 255, 136, 0.14); color: var(--emerald); border: 1px solid rgba(0, 255, 136, 0.4); }
+    .b-warn { background: rgba(255, 184, 0, 0.14); color: var(--amber); border: 1px solid rgba(255, 184, 0, 0.4); }
+    .b-err { background: rgba(255, 0, 127, 0.14); color: var(--magenta); border: 1px solid rgba(255, 0, 127, 0.4); }
+    .b-info { background: rgba(0, 240, 255, 0.12); color: var(--cyan); border: 1px solid rgba(0, 240, 255, 0.35); }
+    .b-muted { background: rgba(138, 164, 194, 0.12); color: var(--muted); border: 1px solid rgba(138, 164, 194, 0.25); }
+
+    /* Agents Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.05);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .agent-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .agent-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    /* Roadmap Phases */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .phase-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .phase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .phase-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .phase-bar {
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .phase-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .phase-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hud-top">
+    <div class="brand">
+      <div class="brand-badge">S-09</div>
+      <div>
+        <div class="brand-title">SECTION 9 // STATUS &amp; TELEMETRY</div>
+        <div class="brand-jp">公安9課 // AGENTIC SOFTWARE FACTORY</div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <a class="hud-btn" href="index.html"><i class="fa-solid fa-cubes"></i> 3D Neural Bridge</a>
+      <a class="hud-btn" href="https://github.com/JZacharie/Section-9" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repo Section-9</a>
+      <a class="hud-btn" href="https://github.com/JZacharie/jo3-status" target="_blank" rel="noopener"><i class="fa-solid fa-server"></i> jo3 Cluster Status</a>
+      <button class="hud-btn primary" id="btnRefresh" onclick="refreshAll()"><i class="fa-solid fa-rotate"></i> Actualiser</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Global Status Banner -->
+    <section class="status-banner warn" id="globalBanner">
+      <div class="banner-left">
+        <div class="pulse-dot warn" id="globalDot"></div>
+        <div>
+          <div class="banner-title" id="globalTitle">CONNEXION À LA TÉLÉMÉTRIE LIVE…</div>
+          <div class="banner-sub" id="globalSub">Interrogation de Kusanagi (/api/section9/status) et Pylos (/api/v1/fleet/status)</div>
+        </div>
+      </div>
+      <div class="banner-meta">
+        <div>Mode : <strong id="modeLabel">INITIALISATION</strong></div>
+        <div>Dernière synchro : <strong id="lastSync">—</strong> (auto 60s)</div>
+      </div>
+    </section>
+
+    <!-- Live KPI Strip -->
+    <section class="kpi-grid" id="kpiGrid">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Core Platform Services -->
+    <div class="section-head">
+      <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> COMPOSANTS PLATEFORME (CONTROL &amp; EXECUTION PLANE)</h2>
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Filtrer composant, rôle, plane..." oninput="renderServices()" />
+        <button class="filter-pill active" data-filter="ALL" onclick="setFilter('ALL', this)">Tous</button>
+        <button class="filter-pill" data-filter="Control Plane" onclick="setFilter('Control Plane', this)">Control Plane</button>
+        <button class="filter-pill" data-filter="Execution Plane" onclick="setFilter('Execution Plane', this)">Execution Plane</button>
+        <button class="filter-pill" data-filter="Observability & Ops" onclick="setFilter('Observability & Ops', this)">Obs &amp; Ops</button>
+      </div>
+    </div>
+    <section class="services-grid" id="servicesGrid">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Ephemeral Agent Squad (ODI) -->
+    <div class="section-head">
+      <h2 class="section-title"><i class="fa-solid fa-robot"></i> ESCOUADE D'AGENTS ÉPHÉMÈRES (PODS K8S)</h2>
+      <div class="controls" id="agentSummary" style="font-size:12px; color:var(--muted);"></div>
+    </div>
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th>Compétence / Rôle</th>
+            <th>Sensibilité</th>
+            <th>Routage LLM</th>
+            <th>Registre Live (Amaraki)</th>
+          </tr>
+        </thead>
+        <tbody id="agentsBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Transformation Roadmap Phases -->
+    <div class="section-head">
+      <h2 class="section-title"><i class="fa-solid fa-chart-gantt"></i> FEUILLE DE ROUTE — AGENTIC TALENT &amp; SQUAD OS (4 PHASES)</h2>
+      <div style="font-size:11.5px; color:var(--muted);">Cycle BMAD → Software Factory → SIT → Pré-Prod → MEP SRE → Run H24</div>
+    </div>
+    <section class="phases-grid" id="phasesGrid">
+      <!-- Populated by JS -->
+    </section>
+
+    <footer>
+      <div>
+        <strong>Section 9</strong> — Kubernetes-native Agentic Software Factory · Cluster <code>jo3</code>
+      </div>
+      <div>
+        Sources live :
+        <a href="https://kusanagi.p.zacharie.org/api/section9/status" target="_blank" rel="noopener">Kusanagi API</a> ·
+        <a href="https://pylos.p.zacharie.org/api/v1/fleet/status" target="_blank" rel="noopener">Pylos Fleet</a> ·
+        <a href="https://o2-openobserve.p.zacharie.org" target="_blank" rel="noopener">OpenObserve</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const SECTION9_STATUS_URL = "https://kusanagi.p.zacharie.org/api/section9/status";
+    const PYLOS_FLEET_URL = "https://pylos.p.zacharie.org/api/v1/fleet/status";
+
+    const SERVICES = [
+      {
+        id: "amaraki",
+        name: "Amaraki",
+        plane: "Control Plane",
+        role: "Orchestrateur · Talent Broker & Engagement Lead",
+        desc: "Gatekeeper, contrats de mission, lancement des Jobs K8s éphémères, validation humaine Slack.",
+        url: "https://amaraki.p.zacharie.org",
+        repo: "https://github.com/JZacharie/Amaraki",
+        img: "assets/amaraki.jpg",
+        ci: "52 tests Rust",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "pylos",
+        name: "Pylos",
+        plane: "Control Plane",
+        role: "LLM Router · FinOps & Anti-Exfiltration Gateway",
+        desc: "Routage sensibilité (2x GPUs locaux souverains vs Cloud), guardrails PII, clés virtuelles & cache.",
+        url: "https://pylos.p.zacharie.org",
+        repo: "https://github.com/JZacharie/Pylos",
+        img: "assets/pylos.jpg",
+        ci: "189 tests Rust",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "mnemosyne",
+        name: "Mnemosyne",
+        plane: "Control Plane",
+        role: "Mémoire d'Entreprise & RAG Hybride",
+        desc: "Registre des règles métier, indexation vectorielle Qdrant + PostgreSQL, piste d'audit immuable.",
+        url: "https://mnemosyne.p.zacharie.org",
+        repo: "https://github.com/JZacharie/Mnemosyne",
+        img: "assets/mnemosyne.jpg",
+        ci: "51 tests Rust",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "kusanagi",
+        name: "Kusanagi",
+        plane: "Observability & Ops",
+        role: "Sonde Kubernetes & Agentic SRE",
+        desc: "Supervision cluster jo3, topologie, recommandations GPU, auto-remédiation bornée & API /api/section9/status.",
+        url: "https://kusanagi.p.zacharie.org",
+        repo: "https://github.com/JZacharie/Kusanagi",
+        img: "assets/kusanagi.jpg",
+        ci: "340 tests Rust",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "togusa",
+        name: "Togusa",
+        plane: "Control Plane",
+        role: "Cockpit Planification, PRs & Issues",
+        desc: "Supervision GitHub PRs, Issues, Jira Connect et validation humaine avant promotion.",
+        url: "https://togusa.p.zacharie.org",
+        repo: "https://github.com/JZacharie/Togusa",
+        icon: "fa-solid fa-terminal",
+        ci: "Rust 12-Factor",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "iris",
+        name: "Iris",
+        plane: "Execution Plane",
+        role: "Interface Vocale & Mobile (TTS/STT)",
+        desc: "Déclenchement vocal des missions Section 9 et restitution audio temps réel.",
+        url: "https://iris.p.zacharie.org",
+        repo: "https://github.com/JZacharie/Iris",
+        img: "assets/iris.jpg",
+        ci: "34 tests Rust",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "moshi",
+        name: "Moshi",
+        plane: "Execution Plane",
+        role: "Moteur Vocal Full-Duplex Local",
+        desc: "Synthèse et compréhension vocale souveraine sur GPU local, couplée à Iris.",
+        url: "https://moshi.p.zacharie.org",
+        repo: "https://github.com/JZacharie/Moshi",
+        img: "assets/moshi.jpg",
+        ci: "pytest",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "openobserve",
+        name: "OpenObserve",
+        plane: "Observability & Ops",
+        role: "Télémétrie OTLP, Logs & FinOps",
+        desc: "Collecte OpenTelemetry centralisée (traces, tokens LLM, coûts FinOps, métriques qualité).",
+        url: "https://o2-openobserve.p.zacharie.org",
+        icon: "fa-solid fa-chart-line",
+        ci: "OTLP / v8",
+        snapshotStatus: "Operational"
+      },
+      {
+        id: "vault",
+        name: "Vault & ExternalSecrets",
+        plane: "Observability & Ops",
+        role: "Coffre à Secrets & Zero-Trust",
+        desc: "Isolation stricte des credentials, baux temporaires par mission K8s, zéro secret en clair.",
+        url: "https://section9.p.zacharie.org",
+        icon: "fa-solid fa-vault",
+        ci: "Secret-Guard",
+        snapshotStatus: "Operational"
+      }
+    ];
+
+    const AGENTS = [
+      { id: "agent-code-reviewer", name: "Code Reviewer", role: "Revue PR, AppSec & Quality Gates", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-code-reviewer.jpg" },
+      { id: "agent-incident-responder", name: "Incident Responder", role: "Diagnostic & Remédiation SRE H24", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-incident-responder.jpg" },
+      { id: "agent-k8s-diagnostician", name: "K8s Diagnostician", role: "Audit Pods, NetworkPolicies & Events", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-k8s-diagnostician.jpg" },
+      { id: "antigravity-dev", name: "Antigravity Dev", role: "Développement Feature & Tests SIT", sens: "Standard / Sensible", llm: "Hybride (Pylos)", img: "assets/antigravity-dev.jpg" },
+      { id: "antigravity-cli", name: "Antigravity CLI", role: "Automatisation & Outillage DevOps", sens: "Standard", llm: "Hybride (Pylos)", img: "assets/antigravity-cli.jpg" },
+      { id: "antigravity-pr-updater", name: "PR Updater", role: "Maintenance Branches, Rebases & Docs", sens: "Standard", llm: "Cloud / Local", img: "assets/antigravity-pr-updater.jpg" },
+      { id: "opencode-mail", name: "OpenCode Mail", role: "Traitement & Synthèse Messagerie", sens: "Confidentiel", llm: "Local GPU Strict", img: "assets/opencode-mail.jpg" },
+      { id: "opencode-leclerc", name: "OpenCode Leclerc", role: "Connecteur MCP Spécialisé", sens: "Confidentiel", llm: "Local GPU Strict", img: "assets/opencode-leclerc.jpg" },
+      { id: "worker-google", name: "Worker Google", role: "Recherche & Veille Externe", sens: "Public", llm: "Cloud API (Pylos)", img: "assets/worker-google.jpg" }
+    ];
+
+    const PHASES = [
+      {
+        title: "Phase 1 — Socle Sécurité & Zero-Bypass",
+        status: "En cours (Priorité P1)",
+        badge: "b-warn",
+        pct: 75,
+        desc: "Auth stricte passerelle LLM, secrets éphémères par mission, namespaces Standard vs Sensible + NetworkPolicies."
+      },
+      {
+        title: "Phase 2 — Talent Broker & Skills",
+        status: "Planifié (P2)",
+        badge: "b-info",
+        pct: 40,
+        desc: "Découplage Compétence métier / Skill exécutable, contrats de mission et clés virtuelles LLM éphémères."
+      },
+      {
+        title: "Phase 3 — RAG Hybride 4-Bases & ACL",
+        status: "Planifié (P3)",
+        badge: "b-info",
+        pct: 35,
+        desc: "Filtrage ACL/RBAC en amont, raccordement Vectoriel + Graphe + SQL + Cache, séparation des 3 mémoires."
+      },
+      {
+        title: "Phase 4 — BMAD, L&D & Agentic SRE H24",
+        status: "Planifié (P4)",
+        badge: "b-muted",
+        pct: 25,
+        desc: "Boucle complète BMAD → Software Factory → SIT/Auto-Approvals → Pré-Prod → MEP SRE → Post-Mortem auto."
+      }
+    ];
+
+    const LIVE = {
+      state: "init", // init | ok | off
+      at: null,
+      reason: "",
+      amaraki: null,
+      mnemosyne: null,
+      agents: [],
+      jobs: [],
+      missions: [],
+      fleet: null
+    };
+
+    let currentFilter = "ALL";
+
+    function hhmmss(iso) {
+      try {
+        return new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      } catch (_) {
+        return "—";
+      }
+    }
+
+    async function fetchJSON(url, timeoutMs = 6500) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, {
+          signal: ctl.signal,
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setFilter(plane, btn) {
+      currentFilter = plane;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderServices();
+    }
+
+    function renderBanner() {
+      const banner = document.getElementById("globalBanner");
+      const dot = document.getElementById("globalDot");
+      const title = document.getElementById("globalTitle");
+      const sub = document.getElementById("globalSub");
+      const mode = document.getElementById("modeLabel");
+      const sync = document.getElementById("lastSync");
+
+      if (LIVE.state === "ok") {
+        const healthy = LIVE.amaraki && LIVE.mnemosyne;
+        banner.className = `status-banner ${healthy ? "ok" : "warn"}`;
+        dot.className = `pulse-dot ${healthy ? "" : "warn"}`;
+        title.textContent = healthy
+          ? "TOUS LES SYSTÈMES SECTION 9 OPÉRATIONNELS"
+          : "ÉTAT DÉGRADÉ — VÉRIFIER AMARAKI / MNEMOSYNE";
+        sub.textContent = `Télémétrie live active · ${LIVE.agents.length} agents enregistrés · ${LIVE.jobs.length} job(s) K8s actif(s)`;
+        mode.textContent = "LIVE TELEMETRY";
+        mode.style.color = "var(--emerald)";
+        sync.textContent = hhmmss(LIVE.at);
+      } else if (LIVE.state === "off") {
+        banner.className = "status-banner warn";
+        dot.className = "pulse-dot warn";
+        title.textContent = "MODE SNAPSHOT — TÉLÉMÉTRIE LIVE PROTÉGÉE (SSO / CORS)";
+        sub.textContent = `API Kusanagi non joignable directement (${LIVE.reason || "authentification requise"}). Affichage de l'état de référence vérifié.`;
+        mode.textContent = "SNAPSHOT STATIQUE";
+        mode.style.color = "var(--amber)";
+        sync.textContent = hhmmss(new Date().toISOString());
+      } else {
+        banner.className = "status-banner";
+        dot.className = "pulse-dot warn";
+        title.textContent = "INTERROGATION DU CLUSTER JO3…";
+        sub.textContent = "Connexion aux sondes Kusanagi et Pylos en cours…";
+        mode.textContent = "CONNEXION…";
+      }
+    }
+
+    function renderKPIs() {
+      const grid = document.getElementById("kpiGrid");
+      const modelsCount = LIVE.fleet && Array.isArray(LIVE.fleet.models) ? LIVE.fleet.models.length : null;
+      const reqs = LIVE.fleet && Array.isArray(LIVE.fleet.models)
+        ? LIVE.fleet.models.reduce((s, m) => s + (m.requests_last_hour || 0), 0)
+        : null;
+      const cacheHit = LIVE.fleet && typeof LIVE.fleet.cache_hit_rate === "number"
+        ? `${Math.round(LIVE.fleet.cache_hit_rate * 100)} %`
+        : "—";
+
+      const cards = [
+        {
+          cls: "emerald",
+          label: "Services Plateforme",
+          val: `${SERVICES.length} / ${SERVICES.length}`,
+          sub: LIVE.state === "ok"
+            ? `Amaraki ${LIVE.amaraki ? "OK" : "KO"} · Mnemosyne ${LIVE.mnemosyne ? "OK" : "KO"}`
+            : "Control Plane + Execution + Obs"
+        },
+        {
+          cls: "",
+          label: "Agents ODI",
+          val: LIVE.state === "ok" ? String(LIVE.agents.length) : String(AGENTS.length),
+          sub: LIVE.state === "ok" ? "Enregistrés auprès d'Amaraki" : "Catalogue de référence (9 agents)"
+        },
+        {
+          cls: "violet",
+          label: "Jobs K8s Actifs",
+          val: LIVE.state === "ok" ? String(LIVE.jobs.length) : "—",
+          sub: LIVE.state === "ok"
+            ? (LIVE.jobs.length ? "Missions en cours d'exécution" : "Aucune mission en cours")
+            : "Requiert session SSO cluster jo3"
+        },
+        {
+          cls: "amber",
+          label: "Passerelle LLM (Pylos)",
+          val: modelsCount !== null ? `${modelsCount} modèles` : "2x GPU Local",
+          sub: reqs !== null ? `${reqs} req/h · Cache ${cacheHit}` : "0 % exfiltration · Routage PII actif"
+        },
+        {
+          cls: "magenta",
+          label: "Socle Opérationnel",
+          val: "~65 %",
+          sub: "Waves 1–4 mergées · Phase 1 en cours"
+        }
+      ];
+
+      grid.innerHTML = cards.map(c => `
+        <div class="kpi-card ${c.cls}">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-value">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function getServiceLiveBadge(svc) {
+      if (LIVE.state === "ok") {
+        if (svc.id === "amaraki") {
+          return LIVE.amaraki
+            ? `<span class="badge b-ok"><i class="fa-solid fa-circle-check"></i> LIVE API OK</span>`
+            : `<span class="badge b-err"><i class="fa-solid fa-plug-circle-xmark"></i> INJOIGNABLE</span>`;
+        }
+        if (svc.id === "mnemosyne") {
+          return LIVE.mnemosyne
+            ? `<span class="badge b-ok"><i class="fa-solid fa-circle-check"></i> LIVE OK</span>`
+            : `<span class="badge b-err"><i class="fa-solid fa-triangle-exclamation"></i> INJOIGNABLE</span>`;
+        }
+        if (svc.id === "kusanagi") {
+          return `<span class="badge b-ok"><i class="fa-solid fa-tower-broadcast"></i> SONDE LIVE</span>`;
+        }
+        if (svc.id === "pylos" && LIVE.fleet) {
+          return `<span class="badge b-ok"><i class="fa-solid fa-microchip"></i> FLEET LIVE</span>`;
+        }
+      }
+      return `<span class="badge b-info"><i class="fa-solid fa-check"></i> ${svc.snapshotStatus}</span>`;
+    }
+
+    function renderServices() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = SERVICES.filter(s => {
+        const matchPlane = currentFilter === "ALL" || s.plane === currentFilter;
+        const matchQuery = !q || `${s.name} ${s.role} ${s.desc} ${s.plane}`.toLowerCase().includes(q);
+        return matchPlane && matchQuery;
+      });
+
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = filtered.map(s => `
+        <article class="svc-card">
+          <div class="svc-top">
+            <div class="svc-id">
+              ${s.img
+                ? `<img class="svc-avatar" src="${s.img}" alt="${s.name}" />`
+                : `<div class="svc-avatar"><i class="${s.icon}"></i></div>`}
+              <div>
+                <div class="svc-name">${s.name}</div>
+                <div class="svc-plane">${s.plane}</div>
+              </div>
+            </div>
+            ${getServiceLiveBadge(s)}
+          </div>
+          <div style="font-size:11.5px; color:var(--cyan); font-weight:600;">${s.role}</div>
+          <div class="svc-desc">${s.desc}</div>
+          <div class="svc-meta">
+            <span><i class="fa-solid fa-vial"></i> ${s.ci}</span>
+            <div style="display:flex; gap:10px;">
+              ${s.repo ? `<a href="${s.repo}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>` : ""}
+              <a href="${s.url}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Endpoint</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAgents() {
+      const liveNames = LIVE.agents.map(a => String((a && (a.name || a.agent || a.id)) || "").toLowerCase());
+      const summary = document.getElementById("agentSummary");
+      summary.textContent = LIVE.state === "ok"
+        ? `${LIVE.agents.length} agent(s) vu(s) en live par Amaraki`
+        : `${AGENTS.length} agents référencés (mode snapshot)`;
+
+      const tbody = document.getElementById("agentsBody");
+      tbody.innerHTML = AGENTS.map(a => {
+        let regBadge = `<span class="badge b-muted"><i class="fa-solid fa-minus"></i> SNAPSHOT</span>`;
+        if (LIVE.state === "ok") {
+          const seen = liveNames.includes(a.id.toLowerCase());
+          regBadge = seen
+            ? `<span class="badge b-ok"><i class="fa-solid fa-circle-check"></i> VU PAR AMARAKI</span>`
+            : `<span class="badge b-warn"><i class="fa-solid fa-circle-question"></i> NON VU</span>`;
+        }
+        const sensClass = a.sens.includes("Confidentiel") || a.sens.includes("Sensible") ? "b-err" : "b-info";
+        return `
+          <tr>
+            <td>
+              <div class="agent-cell">
+                <img class="agent-thumb" src="${a.img}" alt="${a.name}" />
+                <div>
+                  <div style="font-weight:700; color:#fff;">${a.name}</div>
+                  <div style="font-size:10.5px; color:var(--muted);"><code>${a.id}</code></div>
+                </div>
+              </div>
+            </td>
+            <td>${a.role}</td>
+            <td><span class="badge ${sensClass}">${a.sens}</span></td>
+            <td><code>${a.llm}</code></td>
+            <td>${regBadge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderPhases() {
+      const grid = document.getElementById("phasesGrid");
+      grid.innerHTML = PHASES.map(p => `
+        <div class="phase-card">
+          <div class="phase-head">
+            <div class="phase-title">${p.title}</div>
+            <span class="badge ${p.badge}">${p.status}</span>
+          </div>
+          <div class="phase-bar"><div class="phase-fill" style="width:${p.pct}%"></div></div>
+          <div class="phase-desc">${p.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    async function refreshAll() {
+      const btn = document.getElementById("btnRefresh");
+      if (btn) btn.disabled = true;
+
+      const [statusRes, fleetRes] = await Promise.allSettled([
+        fetchJSON(SECTION9_STATUS_URL),
+        fetchJSON(PYLOS_FLEET_URL, 5000)
+      ]);
+
+      if (statusRes.status === "fulfilled" && statusRes.value) {
+        const d = statusRes.value;
+        LIVE.state = "ok";
+        LIVE.reason = "";
+        LIVE.at = d.timestamp || new Date().toISOString();
+        LIVE.amaraki = Boolean(d.amaraki_available);
+        LIVE.mnemosyne = Boolean(d.mnemosyne_available);
+        LIVE.agents = Array.isArray(d.agents) ? d.agents : [];
+        LIVE.jobs = Array.isArray(d.active_jobs) ? d.active_jobs : [];
+        LIVE.missions = Array.isArray(d.missions) ? d.missions : [];
+      } else {
+        LIVE.state = "off";
+        LIVE.at = null;
+        const err = statusRes.status === "rejected" ? statusRes.reason : null;
+        const msg = err && err.name === "AbortError" ? "timeout" : String((err && err.message) || "indisponible");
+        LIVE.reason = msg.replace(/^Error:\s*/, "");
+        LIVE.agents = [];
+        LIVE.jobs = [];
+        LIVE.missions = [];
+        LIVE.amaraki = null;
+        LIVE.mnemosyne = null;
+      }
+
+      LIVE.fleet = fleetRes.status === "fulfilled" ? fleetRes.value : null;
+
+      renderBanner();
+      renderKPIs();
+      renderServices();
+      renderAgents();
+      renderPhases();
+
+      if (btn) btn.disabled = false;
+    }
+
+    // Initial render + 60s auto-refresh (paused when tab hidden)
+    renderPhases();
+    refreshAll();
+    setInterval(() => {
+      if (!document.hidden) refreshAll();
+    }, 60000);
+  </script>
+</body>
+</html>

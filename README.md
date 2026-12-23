@@ -2,58 +2,85 @@
 
 > *"Autonomy within boundaries. Specialized units. Zero bureaucracy."*
 
-**Section 9** is a **Kubernetes-native Agentic Software Factory** designed like an elite engineering organization. Instead of running an unmanageable swarm of prompts, it separates **Governance & HR (Control Plane)** from **Mission Execution (Execution Plane)** — taking a project from initial **BMAD** functional interviews to automated **SIT**, **Pre-Prod validation**, **SRE-planned releases**, and **24/7 Agentic SRE operations**.
+**Section 9** est une **Agentic Software Factory Kubernetes-native** conçue comme une organisation d'ingénierie d'élite. Au lieu d'exécuter un essaim incontrôlable de prompts, elle sépare strictement la **Gouvernance & RH (Control Plane)** de l'**Exécution des Missions (Execution Plane)** — couvrant l'intégralité du cycle de vie d'un projet : **de l'interview fonctionnelle BMAD jusqu'au Run H24 Agentic SRE**.
 
 ---
 
-## Core Philosophy
+## Objectifs du projet
 
-Agentic development **does not replace** functional rigor or operational accountability:
-1. **Discovery & Specs remain human-led (BMAD):** Clear functional interviews and explicit development rules come first. If specs are vague, a factory only scales ambiguity.
-2. **Delivery is industrialized (Software Factory):** Specialized agent squads build, test, scan, and package decision decks for human sign-off.
-3. **Operations run continuously (Agentic SRE):** Planned production rollouts and 24/7 observability, diagnostics, and bounded auto-remediation.
+1. **Industrialiser la fabrication logicielle sans sacrifier la rigueur métier** : l'interview fonctionnelle (BMAD), les règles de développement et les arbitrages stratégiques restent pilotés par l'humain ; la **Software Factory** d'agents spécialisés produit le code, les tests, les scans de sécurité et les dossiers d'arbitrage.
+2. **Garantir 0 % d'exfiltration de données sensibles** : routage LLM temps réel par sensibilité via **Pylos** — les données confidentielles / PII restent strictement sur **GPU local souverain** (`Ollama` / `vLLM`), tandis que les données publiques/standard peuvent utiliser les API Cloud sous plafond FinOps.
+3. **Découpler Compétences métiers et Skills exécutables** : séparer le *rôle métier* d'un agent (recruté sous contrat par le Talent Broker **Amaraki**) des *skills versionnés* (serveurs MCP, scripts, linters, runbooks) injectés dynamiquement pour la durée du Job Kubernetes.
+4. **Unifier la connaissance d'entreprise sous ACL/RBAC** : RAG hybride 4-bases (**Mnemosyne** : Vectoriel Qdrant, Graphe de connaissances, SQL PostgreSQL, Cache Redis) filtré en amont selon le contrat de mission.
+5. **Opérer en continu 24/7 (Agentic SRE)** : mises en production planifiées (Canary / Blue-Green) et supervision continue via **Kusanagi** + **OpenObserve** (OpenTelemetry), avec auto-remédiation bornée et boucle Post-Mortem / L&D.
 
----
-
-## Architecture: Control Plane vs. Execution Plane
-
-Deployed inside a dedicated **Kubernetes** cluster (Namespaces, RBAC, NetworkPolicies, ephemeral pods, Vault/SealedSecrets, OpenTelemetry):
-
-### 1. Control Plane (Governance, HR & Routing)
-* **Talent Broker (PeopleOps / HR):** Maintains the agent capability registry, versions *skills*, manages quotas, and issues a **Staffing Plan & Contract** for each mission.
-* **Compliance, FinOps & LLM Router:** Classifies data sensitivity in real time and automatically routes inference:
-  * **Sensitive / Confidential data** → Sovereign **local LLM inference** (`Ollama` / `vLLM` / `llama.cpp` on GPU nodes).
-  * **Public / Standard data** → **Cloud LLM APIs** based on cost/quality targets.
-* **Policies & Best Practices:** Enforces coding standards, security rules, ADRs, and deterministic quality gates.
-* **Post-Mortem & L&D Loop:** Collects mission metrics and logs to trigger agent *promotion* (skill updates), *quarantine* (drift/failure), or memory enrichment.
-
-### 2. Execution Plane (Ephemeral K8s Agent Pods)
-* **Engagement Lead (Tech Lead):** Breaks down the mission, manages milestones, reviews outputs, and enforces quality gates.
-* **Specialists (Workers):** Ephemeral pods running with two strictly separated concepts:
-  * **Competency (Role):** What the agent is hired to do (e.g., *Dev*, *AppSec/Audit*, *Data*, *SRE*).
-  * **Skills (Executable):** Versioned tools injected at runtime (MCP servers, scripts, linters, runbooks).
-
-### 3. Enterprise Memory & Hybrid RAG Layer
-Multi-database knowledge layer protected by **ACL/RBAC filtering**:
-* **Vector DB (`pgvector` / `Milvus`):** Semantic search across docs, runbooks, and post-mortems.
-* **Knowledge Graph:** Service dependencies, architecture links, and business rules.
-* **Relational DB (SQL):** Agent registry, staffing contracts, and FinOps metrics.
-* **Cache (`Redis`):** Session state, short-term memory, and rate limiting.
+![Cycle Agentic Complet : BMAD, Software Factory & Run H24 SRE](docs/assets/cycle_agentic_bmad_sre.jpg)
 
 ---
 
-## End-to-End Lifecycle (BMAD → Run H24)
+## Contenu du dépôt
 
-1. **Interview (BMAD):** Gather client needs, constraints, and acceptance criteria.
-2. **Software Factory:** Agentic squad develops code/tests and generates an **architecture & decision deck**.
-3. **Decision-Maker Arbitration:** Human *Go / No-Go* on design, risks, and budget.
-4. **SIT & Auto-Approvals:** Automated integration tests, security scans, and deterministic quality gates.
-5. **Pre-Prod Verification:** Functional sign-off by the decision-maker confirming business alignment.
-6. **SRE Release & Cutover:** Planned deployment (Canary / Blue-Green) orchestrated with the SRE team.
-7. **Run H24 (Agentic SRE):** Continuous monitoring, bounded auto-remediation, escalation, and feedback loop into enterprise memory and skills.
+| Dossier / Fichier | Description |
+|---|---|
+| [`site/index.html`](site/index.html) | **Site interactif 3D Section 9** (`https://section9.p.zacharie.org`) — portail Three.js Cyberpunk (10 slides : Bridge, Vue, Acteurs, Agents, Flux, Règles, Roadmap, Plan, Sécurité, Revue) avec télémétrie live. |
+| [`site/status.html`](site/status.html) | **Page de Status Section 9** — suivi en temps réel des services plateforme (`Amaraki`, `Pylos`, `Mnemosyne`, `Kusanagi`, `Togusa`, `Iris`, `Moshi`, `OpenObserve`, `Vault`), de l'escouade des 9 agents ODI et des 4 phases (avec repli snapshot explicite hors SSO). |
+| [`presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx`](presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx) | **Présentation Décideurs (PPTX)** — vision Agentic Talent & Squad OS, cycle BMAD → Software Factory → Run H24 SRE, 5 piliers et feuille de route en 4 phases. |
+| [`presentations/Section9_Architecture_Cyberpunk.pptx`](presentations/Section9_Architecture_Cyberpunk.pptx) | **Présentation Architecture Section 9 (PPTX)** — vue d'ensemble 5 couches, acteurs, agents éphémères, flux de sécurité et gouvernance. |
+| [`docs/Plan_Action_Agentic_Talent_Squad_OS.md`](docs/Plan_Action_Agentic_Talent_Squad_OS.md) | Document de synthèse décideurs (diagnostic, 5 piliers d'architecture cible, feuille de route Phases 1–4, arbitrages). |
+| [`docs/ACTION_PLAN.md`](docs/ACTION_PLAN.md) | Plan d'action opérationnel post-Waves 1–4 sur le cluster `jo3` et intégration de la télémétrie live. |
+| [`docs/REVIEW-PROJETS-2026-11-29.md`](docs/REVIEW-PROJETS-2026-11-29.md) | Revue technique des dépôts de l'écosystème Section 9 (CI/CD, couverture tests, sécurité, gouvernance). |
+| [`scripts/build_pptx.py`](scripts/build_pptx.py) | Script Python de génération de `Section9_Architecture_Cyberpunk.pptx`. |
+| [`scripts/build_agent_portraits.py`](scripts/build_agent_portraits.py) | Générateur des portraits SVG des agents de l'escouade. |
+| [`scripts/sync_to_jo3.py`](scripts/sync_to_jo3.py) | Script de synchronisation GitOps du site (`site/`) vers les ConfigMaps Kubernetes du cluster `jo3`. |
 
 ---
 
-## License
+## Architecture : Control Plane vs. Execution Plane
+
+Déployée sur un cluster **Kubernetes** (`jo3`) avec Namespaces isolés (`Standard` vs `Sensible`), RBAC, NetworkPolicies, Pods éphémères, Vault/ExternalSecrets et OpenTelemetry :
+
+### 1. Control Plane (Gouvernance, RH & Routage)
+* **Amaraki (Talent Broker & Engagement Lead) :** Registre des capacités agents, contrats de mission, lancement de Jobs K8s éphémères et validation humaine (Slack).
+* **Pylos (Compliance, FinOps & LLM Router) :** Classification de sensibilité en temps réel, guardrails PII, cache sémantique/préfixe, clés virtuelles et routage **GPU local souverain** vs **API Cloud**.
+* **Mnemosyne (Mémoire d'Entreprise & RAG Hybride) :** Registre des règles métier, ADR, piste d'audit immuable et RAG hybride 4-bases (Vectoriel, Graphe, SQL, Cache) sous filtrage ACL/RBAC.
+* **Togusa (Cockpit & Validation) :** Supervision GitHub PRs/Issues, planification agentique et gates d'approbation.
+
+### 2. Execution Plane (Pods Agents Éphémères & Interfaces)
+* **Escouade de 9 Spécialistes ODI :** `agent-code-reviewer`, `agent-incident-responder`, `agent-k8s-diagnostician`, `antigravity-dev`, `antigravity-cli`, `antigravity-pr-updater`, `opencode-mail`, `opencode-leclerc`, `worker-google`.
+* **Iris & Moshi :** Interface vocale full-duplex souveraine (STT/TTS) déclenchant les missions Section 9.
+
+### 3. Observabilité & Agentic SRE (Run H24)
+* **Kusanagi :** Sonde Kubernetes, topologie cluster, recommandations GPU, API `/api/section9/status` et auto-remédiation bornée.
+* **OpenObserve :** Collecte OTLP centralisée (traces, tokens LLM, coûts FinOps, métriques qualité logicielle).
+
+---
+
+## Cycle de vie complet (BMAD → Run H24)
+
+1. **Interview (BMAD) :** Cadrage métier Humain + IA, spécifications explicites, règles de dev et critères d'acceptation.
+2. **Software Factory (Planification & Dev) :** La ferme d'agents produit l'analyse d'impact, le code, les tests et un **deck d'arbitrage**.
+3. **Arbitrage Décideur :** *Go / No-Go* humain explicite sur l'architecture, les risques et le budget.
+4. **SIT & Auto-Approvals :** Tests d'intégration système, scans de sécurité et quality gates déterministes.
+5. **Vérification Pré-Prod :** Recette fonctionnelle humaine validant la conformité au besoin métier.
+6. **Bascule & MEP SRE :** Déploiement planifié (Canary / Blue-Green) avec plan de repli prêt.
+7. **Run H24 (Agentic SRE) :** Surveillance continue, diagnostics, remédiation bornée, escalade et boucle Post-Mortem / L&D.
+
+---
+
+## Prévisualisation locale
+
+Pour ouvrir le site interactif 3D et la page de status en local :
+
+```bash
+python -m http.server 8080 --directory site
+```
+
+- **Site 3D Section 9 :** `http://localhost:8080/index.html`
+- **Page de Status Section 9 :** `http://localhost:8080/status.html`
+- **Status global du cluster `jo3` :** [JZacharie/jo3-status](https://github.com/JZacharie/jo3-status)
+
+---
+
+## Licence
 
 MIT — Built for resilient, governed, and sovereign agentic engineering.

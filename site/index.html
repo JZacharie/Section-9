@@ -1,0 +1,2865 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SECTION 9 // JO3 Autonomous AI Architecture — Statut &amp; Plan d'action</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #040812;
+      --panel: rgba(7, 15, 30, 0.84);
+      --panel-strong: rgba(5, 11, 22, 0.93);
+      --cyan: #00f0ff;
+      --magenta: #ff007f;
+      --emerald: #00ff88;
+      --amber: #ffb800;
+      --violet: #a855f7;
+      --rose: #ff3399;
+      --text: #e6f1ff;
+      --muted: #8aa4c2;
+      --border: rgba(0, 240, 255, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 3D Canvas */
+    #bg3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+    }
+
+    /* Manga Cyberpunk Scanlines & Halftone Overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(0, 240, 255, 0.025) 0px,
+          rgba(0, 240, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.06), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 127, 0.07), transparent 45%);
+    }
+
+    /* Top Cyberpunk HUD Bar */
+    .hud-top {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 62px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: linear-gradient(180deg, rgba(4, 8, 18, 0.95) 0%, rgba(4, 8, 18, 0.65) 100%);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #040812;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 5px 10px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      letter-spacing: 1px;
+    }
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+      white-space: nowrap;
+    }
+    .brand-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      color: var(--magenta);
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .nav-pill {
+      background: rgba(10, 20, 38, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      color: var(--muted);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.6px;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .nav-pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .nav-pill.active {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.35);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hud-btn {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 5px 9px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      white-space: nowrap;
+    }
+    .hud-btn:hover {
+      background: var(--cyan);
+      color: #040812;
+      box-shadow: 0 0 16px var(--cyan);
+    }
+    .slide-counter {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--amber);
+      min-width: 54px;
+      text-align: center;
+    }
+
+    /* Main Slide Stage */
+    .stage {
+      position: fixed;
+      top: 62px; bottom: 38px; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 28px;
+      pointer-events: none;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1380px;
+      max-height: 100%;
+      overflow-y: auto;
+      pointer-events: auto;
+      animation: slideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      scrollbar-width: thin;
+      scrollbar-color: var(--cyan) transparent;
+    }
+    .slide.active { display: block; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Manga Panel Card */
+    .manga-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      padding: 18px 20px;
+      position: relative;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(0, 240, 255, 0.04);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+    .manga-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+      background-size: 14px 14px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .manga-panel.magenta { border-left-color: var(--magenta); }
+    .manga-panel.emerald { border-left-color: var(--emerald); }
+    .manga-panel.amber { border-left-color: var(--amber); }
+    .manga-panel.violet { border-left-color: var(--violet); }
+    .manga-panel.rose { border-left-color: var(--rose); }
+
+    .section-kicker {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--magenta);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-kicker .jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--cyan);
+      opacity: 0.85;
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(22px, 2.6vw, 34px);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff 0%, var(--cyan) 65%, var(--magenta) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Grids */
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+    @media (max-width: 1150px) {
+      .grid-6 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .grid-3, .grid-2, .grid-6, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+    }
+
+    /* Character Cards */
+    .char-card {
+      background: var(--panel-strong);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      position: relative;
+    }
+    .char-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--cyan);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.35);
+    }
+    .char-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #060b18;
+    }
+    .char-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .char-card:hover .char-img-wrap img { transform: scale(1.07); }
+    .char-tag {
+      position: absolute;
+      top: 8px; left: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 7px;
+      background: rgba(4, 8, 18, 0.85);
+      border: 1px solid currentColor;
+      letter-spacing: 1px;
+    }
+    .char-body { padding: 12px; }
+    .char-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .char-role {
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .char-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Agent Cards (smaller, for the agents slide) */
+    .agent-card {
+      background: var(--panel-strong);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      position: relative;
+    }
+    .agent-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.3);
+    }
+    .agent-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #060b18;
+    }
+    .agent-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .agent-card:hover .agent-img-wrap img { transform: scale(1.06); }
+    .agent-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 32px;
+    }
+    .agent-tag {
+      position: absolute;
+      top: 6px; left: 6px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: rgba(4, 8, 18, 0.85);
+      border: 1px solid currentColor;
+      letter-spacing: 1px;
+    }
+    .agent-engine-badge {
+      position: absolute;
+      bottom: 6px; right: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      padding: 2px 5px;
+      background: rgba(4, 8, 18, 0.9);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--muted);
+    }
+    .agent-body { padding: 10px; }
+    .agent-codename {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .agent-id {
+      font-size: 9px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 4px;
+    }
+    .agent-role {
+      font-size: 10px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .agent-mcp-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+    .agent-mcp {
+      font-size: 8px;
+      padding: 1px 5px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* HLD Layers */
+    .hld-layer {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+    .hld-label {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .hld-nodes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    .hld-box {
+      flex: 1;
+      min-width: 170px;
+      background: rgba(8, 17, 34, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .hld-box h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Orchestration Flow */
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(5, 12, 24, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .flow-step-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--cyan);
+      opacity: 0.5;
+      min-width: 28px;
+    }
+    .flow-arrow {
+      text-align: center;
+      font-size: 18px;
+      color: var(--cyan);
+      opacity: 0.5;
+      margin: 2px 0;
+    }
+    .engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 9px;
+      border: 1px solid currentColor;
+      margin: 2px;
+    }
+
+    /* Pills & Lists */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      border: 1px solid currentColor;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+    }
+    ul.cyber-list { list-style: none; }
+    ul.cyber-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #d6e6ff;
+    }
+    ul.cyber-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+    }
+
+    /* Interactive Routing Simulator (Pylos Slide) */
+    .sim-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sim-btn {
+      background: rgba(8, 17, 34, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-btn.active, .sim-btn:hover {
+      border-color: var(--emerald);
+      background: rgba(0, 255, 136, 0.14);
+      color: var(--emerald);
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.25);
+    }
+    .sim-output {
+      background: rgba(3, 8, 16, 0.92);
+      border: 1px solid var(--emerald);
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    /* Bottom Telemetry Footer */
+    .hud-bottom {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 38px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(4, 8, 18, 0.92);
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      margin-right: 6px;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* Character Detail Modal / Dossier in Slide 3 */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .dossier-portrait {
+      width: 100%;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+    .dossier-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .dossier-tab {
+      background: rgba(8, 17, 34, 0.85);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dossier-tab.active {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Agent Detail Modal */
+    .agent-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 8, 18, 0.88);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .agent-modal-overlay.open { display: flex; }
+    .agent-modal {
+      background: rgba(5, 11, 22, 0.97);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      scrollbar-width: thin;
+      scrollbar-color: var(--cyan) transparent;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      width: 32px; height: 32px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: static;
+      margin-left: auto;
+    }
+  
+    /* ---- Statuts, références, tableaux (refactor) ---- */
+    a.ref { color: var(--cyan); font-size: 10px; margin-left: 4px; text-decoration: none; border-bottom: 1px dotted var(--cyan); white-space: nowrap; }
+    a.ref:hover { color: #fff; border-bottom-color: #fff; }
+    .st { display: inline-flex; align-items: center; gap: 5px; font-family: 'Orbitron', sans-serif; font-size: 8.5px; letter-spacing: 1px; padding: 2px 7px; border: 1px solid currentColor; white-space: nowrap; }
+    .pbar { display: flex; height: 7px; background: rgba(255,255,255,.07); overflow: hidden; margin: 6px 0 4px; }
+    .pbar span { display: block; height: 100%; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .tbl th { text-align: left; font-family: 'Orbitron', sans-serif; font-size: 10px; letter-spacing: 1px; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    .tbl td { padding: 8px; border-bottom: 1px solid rgba(0,240,255,.1); vertical-align: top; line-height: 1.45; color: #d6e6ff; }
+    .tbl tr:hover td { background: rgba(0,240,255,.04); }
+    .pbadge { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900; padding: 2px 9px; border: 1px solid currentColor; }
+    .road-item { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 11.5px; line-height: 1.4; color: #d6e6ff; }
+    .road-item:last-child { border-bottom: 0; }
+    .step-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .step-flow { grid-template-columns: 1fr; } }
+    .h3t { font-family: 'Orbitron', sans-serif; font-size: 13px; margin-bottom: 10px; }
+
+    /* ---- Télémétrie live (/api/section9/status) ---- */
+    .live-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .live-cell { background: rgba(3, 9, 18, 0.72); border: 1px solid rgba(0, 240, 255, 0.18); border-left: 2px solid var(--emerald); padding: 8px 10px; }
+    .live-cell.warn { border-left-color: var(--amber); }
+    .live-cell.off { border-left-color: var(--magenta); }
+    .live-k { font-family: 'Orbitron', sans-serif; font-size: 8.5px; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+    .live-v { font-family: 'Orbitron', sans-serif; font-size: 15px; font-weight: 900; color: var(--emerald); line-height: 1.1; }
+    .live-cell.warn .live-v { color: var(--amber); }
+    .live-cell.off .live-v { color: var(--magenta); }
+    .live-sub { font-size: 9.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 7px var(--emerald); margin-right: 5px; animation: pulse 1.6s infinite; }
+    .live-dot.off { background: var(--magenta); box-shadow: 0 0 7px var(--magenta); animation: none; }
+    @media (max-width: 1150px) { .live-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 820px) { .live-grid { grid-template-columns: repeat(2, 1fr); } }
+
+
+    /* ---- HLD Sécurité : zones de confiance & flux de données ---- */
+    .tz-stack { display: flex; flex-direction: column; }
+    .tz-zone { border: 1px solid; border-left: 5px solid; padding: 10px 14px; position: relative; }
+    .tz-zone .tz-tag { font-family: 'Orbitron', sans-serif; font-size: 9px; letter-spacing: 2px; font-weight: 700; }
+    .tz-zone .tz-title { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 900; margin: 2px 0 5px; }
+    .tz-zone .tz-items { font-size: 11px; color: #c7dbf5; line-height: 1.55; }
+    .tz-zone .tz-items b { color: #e6f1ff; }
+    .tz-barrier { display: flex; align-items: center; gap: 9px; padding: 5px 0 5px 30px; font-size: 9.5px; letter-spacing: 1px; color: var(--amber); font-family: 'JetBrains Mono', monospace; }
+    .tz-barrier::before { content: "\2B24"; font-size: 11px; color: var(--amber); }
+    .tz-overlay { border: 1px dashed rgba(0,240,255,0.5); padding: 8px 12px; font-size: 10px; color: var(--cyan); font-family: 'JetBrains Mono', monospace; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    .tz-overlay b { color: #e6f1ff; font-weight: 600; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; padding: 2px 9px; border: 1px solid currentColor; margin: 1px; }
+
+    /* Flux de requête animé */
+    .req-flow { display: flex; gap: 6px; align-items: stretch; }
+    .req-node { flex: 1; padding: 10px; border: 1px solid rgba(0,240,255,0.25); border-left: 3px solid var(--cyan); background: rgba(5,11,22,0.7); font-size: 10.5px; line-height: 1.4; position: relative; animation: reqPulse 6.5s ease-in-out infinite; }
+    .req-node .rk { font-family: 'Orbitron', sans-serif; font-size: 8px; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+    .req-node b { color: #e6f1ff; }
+    .req-node.gpu { border-left-color: var(--emerald); }
+    .req-node:nth-child(2) { animation-delay: .7s; }
+    .req-node:nth-child(3) { animation-delay: 1.4s; }
+    .req-node:nth-child(4) { animation-delay: 2.1s; }
+    .req-node:nth-child(5) { animation-delay: 2.8s; }
+    .req-node:nth-child(6) { animation-delay: 3.5s; }
+    @keyframes reqPulse { 0%, 100% { box-shadow: 0 0 0 rgba(0,240,255,0); border-color: rgba(0,240,255,0.25); } 50% { box-shadow: 0 0 20px rgba(0,240,255,0.5); border-color: var(--cyan); } }
+
+    /* ---- 3D Bridge, Reticle, Tooltip & Controls ---- */
+    body.hud-free .stage { opacity: 0; pointer-events: none; transform: scale(0.98); transition: opacity .35s ease, transform .35s ease; }
+    .stage { transition: opacity .35s ease, transform .35s ease; }
+    #bg3d { cursor: grab; }
+    #bg3d:active { cursor: grabbing; }
+    body.hover-3d #bg3d { cursor: pointer; }
+
+    /* Bridge Hero (Slide 0) — minimal spatial HUD leaving 3D center open */
+    .slide.bridge-slide { pointer-events: none; overflow: visible; max-width: 1440px; height: 100%; display: none; flex-direction: column; justify-content: space-between; padding: 6px 0 10px; }
+    .slide.bridge-slide.active { display: flex; }
+    .bridge-top { pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .bridge-title-card { pointer-events: auto; max-width: 560px; background: rgba(4, 10, 22, 0.72); border: 1px solid rgba(0, 240, 255, 0.35); border-left: 3px solid var(--cyan); padding: 14px 18px; backdrop-filter: blur(8px); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+    .bridge-hint { pointer-events: auto; background: rgba(4, 10, 22, 0.72); border: 1px solid rgba(255, 0, 127, 0.35); padding: 10px 14px; font-size: 11px; color: #c7dbf5; backdrop-filter: blur(8px); line-height: 1.6; }
+    .bridge-dock { pointer-events: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; background: rgba(4, 10, 22, 0.78); border: 1px solid var(--border); padding: 10px 14px; backdrop-filter: blur(10px); clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 100%, 0 100%); }
+    .dock-chip { background: rgba(8, 17, 34, 0.9); border: 1px solid rgba(0,240,255,0.28); color: #e6f1ff; font-family: 'Orbitron', sans-serif; font-size: 10px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: .2s; }
+    .dock-chip:hover { transform: translateY(-2px); box-shadow: 0 0 14px rgba(0, 240, 255, 0.4); border-color: var(--cyan); }
+
+    /* 3D Hover Tooltip */
+    #holoTooltip {
+      position: fixed; z-index: 35; pointer-events: none; display: none;
+      background: rgba(4, 10, 22, 0.94); border: 1px solid var(--cyan); border-left: 3px solid var(--cyan);
+      padding: 8px 12px; font-size: 11px; max-width: 260px; backdrop-filter: blur(8px);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+    .hud-btn.active-mode { background: var(--magenta); border-color: var(--magenta); color: #fff; box-shadow: 0 0 14px var(--magenta); }
+
+    /* Boot Overlay (0.85s, skippable) */
+    #bootOverlay {
+      position: fixed; inset: 0; z-index: 90; background: #03060d;
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+      transition: opacity .45s ease;
+    }
+    #bootOverlay.done { opacity: 0; pointer-events: none; }
+    .boot-bar { width: 280px; height: 4px; background: rgba(0,240,255,0.15); overflow: hidden; }
+    .boot-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--magenta)); animation: bootLoad .75s ease forwards; }
+    @keyframes bootLoad { to { width: 100%; } }
+
+</style>
+</head>
+<body>
+  <div id="bootOverlay" onclick="this.classList.add('done')">
+    <div style="font-family:'Orbitron'; font-size:18px; letter-spacing:4px; color:var(--cyan);">SECTION 9 // JO3 NEURAL BRIDGE</div>
+    <div class="boot-bar"><div class="boot-fill"></div></div>
+    <div style="font-size:11px; color:var(--muted);">LOADING 6 HOLOGRAPHIC ACTORS + 9 ODI AVATARS + 09 REVUE...</div>
+  </div>
+
+  <canvas id="bg3d"></canvas>
+  <div class="scanlines"></div>
+  <div id="holoTooltip"></div>
+
+  <!-- TOP HUD -->
+  <header class="hud-top">
+    <div class="brand">
+      <div class="brand-badge">SECTION 9</div>
+      <div>
+        <div class="brand-title">JO3 // SECTION 9</div>
+        <div class="brand-jp">公安9課 // 3D NEURAL BRIDGE</div>
+      </div>
+    </div>
+
+    <nav class="nav-pills" id="navPills">
+      <button class="nav-pill active" data-slide="0"><i class="fa-solid fa-cubes"></i> 00 BRIDGE</button>
+      <button class="nav-pill" data-slide="1"><i class="fa-solid fa-layer-group"></i> 01 VUE</button>
+      <button class="nav-pill" data-slide="2"><i class="fa-solid fa-id-card-clip"></i> 02 ACTEURS</button>
+      <button class="nav-pill" data-slide="3"><i class="fa-solid fa-robot"></i> 03 AGENTS</button>
+      <button class="nav-pill" data-slide="4"><i class="fa-solid fa-route"></i> 04 FLUX</button>
+      <button class="nav-pill" data-slide="5"><i class="fa-solid fa-shield-halved"></i> 05 RÈGLES</button>
+      <button class="nav-pill" data-slide="6"><i class="fa-solid fa-chart-gantt"></i> 06 ROADMAP</button>
+      <button class="nav-pill" data-slide="7"><i class="fa-solid fa-list-check"></i> 07 PLAN</button>
+      <button class="nav-pill" data-slide="8"><i class="fa-solid fa-shield-virus"></i> 08 SÉCURITÉ</button>
+      <button class="nav-pill" data-slide="9"><i class="fa-solid fa-clipboard-list"></i> 09 REVUE</button>
+    </nav>
+
+    <div class="hud-controls">
+      <a class="hud-btn" href="status.html" title="Ouvrir la page de Status Section 9" style="text-decoration:none;"><i class="fa-solid fa-heart-pulse"></i> STATUS</a>
+      <button class="hud-btn" id="btnXray" title="Mode Blueprint / X-Ray (X)"><i class="fa-solid fa-border-all"></i> X-RAY</button>
+      <button class="hud-btn" id="btnFree3d" title="Explorer la 3D plein écran (Espace)"><i class="fa-solid fa-cube"></i> 3D</button>
+      <button class="hud-btn" id="btnPrev"><i class="fa-solid fa-chevron-left"></i></button>
+      <span class="slide-counter" id="slideCounter">01 / 10</span>
+      <button class="hud-btn" id="btnNext"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- 00 BRIDGE : 3D SPATIAL COMMAND CENTER -->
+    <section class="slide bridge-slide active">
+      <div class="bridge-top">
+        <div class="bridge-title-card">
+          <div class="section-kicker" style="margin-bottom:4px;">
+            <span><i class="fa-solid fa-cubes"></i> 00 // 3D COMMAND BRIDGE</span>
+            <span class="jp">「電脳空間マップ」</span>
+          </div>
+          <h1 class="section-title" style="font-size:24px; margin-bottom:6px;">SECTION 9 — AVATARS 3D DU CLUSTER JO3</h1>
+          <p style="font-size:12px; color:#c7dbf5; line-height:1.5;">
+            Explorez l'écosystème en 3D : <b>6 acteurs holographiques</b> reliés par flux de données et <b>9 agents ODI</b> en orbite autour d'Amaraki.
+          </p>
+        </div>
+        <div class="bridge-hint">
+          <div><b style="color:var(--cyan)"><i class="fa-solid fa-hand-pointer"></i> CLIC AVATAR 3D</b> : ouvrir le dossier / agent</div>
+          <div><b style="color:var(--magenta)"><i class="fa-solid fa-arrows-up-down-left-right"></i> GLISSER + MOLETTE</b> : orbiter &amp; zoomer</div>
+          <div><b style="color:var(--amber)"><i class="fa-solid fa-keyboard"></i> ESPACE / X</b> : masquer HUD / mode X-Ray</div>
+        </div>
+      </div>
+      <div class="bridge-dock" id="bridgeDock"></div>
+    </section>
+
+    <!-- 01 VUE D'ENSEMBLE -->
+    <section class="slide">
+      <div class="manga-panel" style="margin-bottom:14px;">
+        <div class="section-kicker">
+          <span><i class="fa-solid fa-terminal"></i> BRIEFING 01 // VUE D'ENSEMBLE</span>
+          <span class="jp">「システム全体像」</span>
+        </div>
+        <h2 class="section-title">L'ÉCOSYSTÈME AUTONOME SECTION 9 (CLUSTER JO3)</h2>
+        <p style="font-size:12.5px; color:#c7dbf5; line-height:1.55; margin-bottom:10px;">
+          <b style="color:var(--amber)">Amaraki</b> orchestre six acteurs et neuf agents ODI. Chaque brique a un rôle unique ; Git, les pipelines SIT et la gate Slack encadrent toute évolution.
+        </p>
+        <div class="legend" id="legendMain"></div>
+      </div>
+      <div class="grid-6" id="castGrid" style="margin-bottom:14px;"></div>
+      <div class="manga-panel">
+        <div class="section-kicker"><span><i class="fa-solid fa-diagram-project"></i> ARCHITECTURE EN 5 COUCHES</span></div>
+        <div id="hldBox"></div>
+      </div>
+    </section>
+
+    <!-- 02 ACTEURS -->
+    <section class="slide">
+      <div class="manga-panel">
+        <div class="section-kicker">
+          <span><i class="fa-solid fa-id-card-clip"></i> BRIEFING 02 // DOSSIERS</span>
+          <span class="jp">「個別ファイル」</span>
+        </div>
+        <h2 class="section-title">DOSSIERS DES ACTEURS : LIVRÉ &amp; PROCHAINES ÉTAPES</h2>
+        <div class="dossier-tabs" id="dossierTabs"></div>
+        <div class="dossier-grid" id="dossierContent"></div>
+      </div>
+    </section>
+
+    <!-- 03 AGENTS ODI -->
+    <section class="slide">
+      <div class="manga-panel amber" style="margin-bottom:14px">
+        <div class="section-kicker">
+          <span><i class="fa-solid fa-robot"></i> BRIEFING 03 // AGENTS PILOTÉS PAR AMARAKI</span>
+          <span class="jp">「荒巻の9エージェント」</span>
+        </div>
+        <h2 class="section-title">LES 9 AGENTS ODI — SPÉCIALISTES K8s</h2>
+        <p style="font-size:12.5px; color:#c7dbf5; margin-bottom:12px;">
+          Découverts via <b>ConfigMaps K8s</b> (et <code>POST /api/agents/register</code>), lancés comme <b>Jobs K8s éphémères</b> avec contexte Git, MCP et moteur dédié.
+          Moteurs : <span class="engine-pill" style="color:var(--cyan)"><i class="fa-solid fa-code"></i> opencode</span>
+          <span class="engine-pill" style="color:var(--violet)"><i class="fa-solid fa-atom"></i> antigravity</span>
+          <span class="engine-pill" style="color:var(--amber)"><i class="fa-brands fa-google"></i> google</span>
+        </p>
+        <div id="agentsGrid" class="grid-5"></div>
+      </div>
+    </section>
+
+    <!-- 04 ORCHESTRATION & ROUTAGE -->
+    <section class="slide">
+      <div class="manga-panel amber" style="margin-bottom:14px">
+        <div class="section-kicker">
+          <span><i class="fa-solid fa-route"></i> BRIEFING 04 // ORCHESTRATION &amp; ROUTAGE</span>
+          <span class="jp">「意図検出・確認・実行」</span>
+        </div>
+        <h2 class="section-title">DE L'ORDRE À L'EXÉCUTION : GATEKEEPER, ROUTAGE PYLOS, JOB K8s</h2>
+      </div>
+      <div class="grid-2">
+        <div class="manga-panel" id="flowBox"></div>
+        <div>
+          <div class="manga-panel emerald" style="margin-bottom:14px;">
+            <h3 class="h3t" style="color:var(--emerald)"><i class="fa-solid fa-signs-post"></i> SIMULATEUR DE ROUTAGE (MNEMOSYNE → PYLOS)</h3>
+            <div class="sim-buttons" id="simButtons">
+              <button class="sim-btn active" data-mode="local"><i class="fa-solid fa-microchip"></i> Simple / confidentiel</button>
+              <button class="sim-btn" data-mode="filtered"><i class="fa-solid fa-filter-circle-xmark"></i> Sensible + besoin Cloud</button>
+              <button class="sim-btn" data-mode="cloud"><i class="fa-solid fa-cloud-bolt"></i> Dev complexe non sensible</button>
+            </div>
+            <div class="sim-output" id="simOutput"></div>
+          </div>
+          <div class="manga-panel" id="engineBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 GOUVERNANCE & DEVOPS -->
+    <section class="slide">
+      <div class="manga-panel violet" style="margin-bottom:14px">
+        <div class="section-kicker">
+          <span><i class="fa-solid fa-shield-halved"></i> BRIEFING 05 // GOUVERNANCE, SOUVERAINETÉ &amp; DEVOPS</span>
+          <span class="jp">「記憶・主権・非退行」</span>
+        </div>
+        <h2 class="section-title">RÈGLES, MÉMOIRE STRATÉGIQUE, SOUVERAINETÉ ET NON-RÉGRESSION</h2>
+      </div>
+      <div class="grid-3" id="govGrid" style="margin-bottom:14px;"></div>
+      <div class="manga-panel" style="background:rgba(239,68,68,0.08); border-color:rgba(239,68,68,0.45); border-left-color:#ef4444;">
+        <b style="font-family:'Orbitron'; color:#ff6b6b; font-size:13px;"><i class="fa-solid fa-triangle-exclamation"></i> RÈGLE D'OR SECTION 9 — NON-RÉGRESSION ABSOLUE</b>
+        <p style="font-size:12px; color:#f1d5d5; margin-top:4px;">
+          Si une PR supprime une fonctionnalité, un garde-fou ou réduit la couverture, le pipeline est <b>bloqué</b> et une alerte Slack <code>#ai</code> demande l'arbitrage de Joseph. Toujours améliorer, jamais simplifier sans approbation explicite.
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 ROADMAP -->
+    <section class="slide">
+      <div class="manga-panel" style="margin-bottom:14px">
+        <div class="section-kicker">
+          <span><i class="fa-solid fa-chart-gantt"></i> BRIEFING 06 // ROADMAP — ÉTAT RÉEL</span>
+          <span class="jp">「進捗状況」</span>
+        </div>
+        <h2 class="section-title">ROADMAP : STATUT DE DÉVELOPPEMENT AU 29/11/2026</h2>
+        <div id="roadSummary"></div>
+        <div class="legend" id="legendRoad" style="margin-top:8px;"></div>
+      </div>
+      <div class="grid-2" id="roadGrid"></div>
+    </section>
+
+    <!-- 07 PLAN D'ACTION -->
+    <section class="slide">
+      <div class="manga-panel" style="margin-bottom:14px; border-left-color:var(--magenta);">
+        <div class="section-kicker">
+          <span><i class="fa-solid fa-list-check"></i> BRIEFING 07 // PLAN D'ACTION</span>
+          <span class="jp">「今後の行動計画」</span>
+        </div>
+        <h2 class="section-title">PLAN D'ACTION : RENDRE RÉEL, FIABILISER, OPTIMISER</h2>
+        <p style="font-size:12.5px; color:#c7dbf5; line-height:1.55;">
+          Les Waves 1 à 4 sont désormais <b>déployées en production sur les 6 composants</b>. La priorité passe au <b>peuplement Mnemosyne</b>, au <b>test E2E vocal</b> et aux <b>SIT en cluster</b>.
+          Suivi : <a class="ref" style="font-size:12px" href="https://github.com/JZacharie/Amaraki/issues/17" target="_blank">Amaraki#17 EPIC</a>
+        </p>
+      </div>
+      <div class="step-flow" id="stepFlow" style="margin-bottom:14px;"></div>
+      <div class="manga-panel" style="margin-bottom:14px; border-left-color:var(--emerald)">
+        <div class="section-kicker" style="color:var(--emerald)">
+          <span><i class="fa-solid fa-tower-broadcast"></i> TÉLÉMÉTRIE LIVE // <a class="ref" href="https://kusanagi.p.zacharie.org" target="_blank" rel="noopener">/api/section9/status</a></span>
+          <span class="jp" style="color:var(--emerald)">「生中継」</span>
+          <span id="liveStamp" style="margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0;">CONNEXION…</span>
+        </div>
+        <div class="live-grid" id="liveGrid"></div>
+      </div>
+      <div class="grid-2" style="grid-template-columns: 1.6fr 1fr;">
+        <div class="manga-panel"><h3 class="h3t" style="color:var(--cyan)"><i class="fa-solid fa-table-list"></i> ACTIONS PRIORISÉES</h3><div id="planTable"></div></div>
+        <div class="manga-panel" style="border-left-color:var(--amber)"><h3 class="h3t" style="color:var(--amber)"><i class="fa-solid fa-server"></i> CONSTAT DE DÉPLOIEMENT</h3><div id="deployTable"></div></div>
+      </div>
+    </section>
+
+    <!-- 08 SÉCURITÉ : CARTOGRAPHIE HLD — ZONES DE CONFIANCE, DONNÉES & GATEWAYS -->
+    <section class="slide">
+      <div class="manga-panel" style="margin-bottom:14px; border-left-color:var(--emerald)">
+        <div class="section-kicker" style="color:var(--emerald)">
+          <span><i class="fa-solid fa-shield-virus"></i> BRIEFING 08 // CARTOGRAPHIE HLD — SÉCURITÉ DE LA DONNÉE</span>
+          <span class="jp" style="color:var(--emerald)">「セキュリティ地図」</span>
+        </div>
+        <h2 class="section-title">ZONES DE CONFIANCE, DONNÉES &amp; GATEWAYS — JO3</h2>
+        <p style="font-size:12.5px; color:#c7dbf5; line-height:1.55;">
+          Cinq zones de confiance, quatre barrières de sécurité, un maillage VPN (Tailscale) et une règle d'or : <b>les données sensibles restent sur GPU local, jamais exfiltrées</b>. Chaque flux externe passe par une gateway identifiée et un niveau de sensibilité <b>Mnemosyne</b> (<code>low</code> · <code>medium</code> · <code>high</code> · <code>critical</code>).
+        </p>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns: 1.35fr 1fr; align-items:start;">
+        <div class="manga-panel" style="border-left-color:var(--cyan)">
+          <h3 class="h3t" style="color:var(--cyan)"><i class="fa-solid fa-layer-group"></i> ZONES DE CONFIANCE &amp; BARRIÈRES</h3>
+          <div class="tz-stack">
+            <div class="tz-zone" style="border-color:rgba(255,0,127,0.5); border-left-color:var(--magenta);">
+              <div class="tz-tag" style="color:var(--magenta)">Z0 · INTERNET / EXTERNE</div>
+              <div class="tz-title" style="color:var(--magenta)">Clients &amp; canaux entrants</div>
+              <div class="tz-items"><b>Slack</b> (ordres), <b>GitHub</b> (CI/CD), <b>MCP distants</b> (Buzz, Leclerc, Google), navigateurs, <b>données clients</b>.</div>
+            </div>
+            <div class="tz-barrier"><b>Barrière A</b> — Cloudflare Tunnel + WAF + SSO forward-auth (Traefik)</div>
+            <div class="tz-zone" style="border-color:rgba(0,240,255,0.4); border-left-color:var(--cyan);">
+              <div class="tz-tag" style="color:var(--cyan)">Z1 · EDGE / DMZ</div>
+              <div class="tz-title" style="color:var(--cyan)">Ingress &amp; façade publique</div>
+              <div class="tz-items"><b>Traefik</b>, <code>section9.p</code>, <code>pylos.p</code>, <code>amaraki.p</code>, <code>kusanagi.p</code>, Iris, homepage, Gatus.</div>
+            </div>
+            <div class="tz-barrier"><b>Barrière B</b> — Cilium CNI + NetworkPolicies + Kyverno + RBAC + mTLS</div>
+            <div class="tz-zone" style="border-color:rgba(168,85,247,0.5); border-left-color:var(--violet);">
+              <div class="tz-tag" style="color:var(--violet)">Z2 · RÉSEAU SERVICES</div>
+              <div class="tz-title" style="color:var(--violet)">Orchestration &amp; agents</div>
+              <div class="tz-items"><b>Amaraki</b> (orchestrateur), <b>Kusanagi</b> (sonde), <b>Mnemosyne</b> (gouvernance/RAG), <b>Pylos</b> (gateway LLM), <b>Moshi</b> (voix), <b>Iris</b> (écran), n8n, KEDA, Argo, NATS.</div>
+            </div>
+            <div class="tz-barrier"><b>Barrière C</b> — Gatekeeper + Virtual Keys + budgets + guardrails PII + CEL</div>
+            <div class="tz-zone" style="border-color:rgba(0,255,136,0.45); border-left-color:var(--emerald);">
+              <div class="tz-tag" style="color:var(--emerald)">Z3 · ZONE DONNÉES (au repos)</div>
+              <div class="tz-title" style="color:var(--emerald)">Stockage &amp; secrets</div>
+              <div class="tz-items"><b>PostgreSQL</b> (CNPG <code>pg-prd</code>), <b>Qdrant</b> (vecteurs), <b>MinIO</b> (S3), <b>OpenObserve</b> (logs/métriques), <b>OpenBao/Vault</b> (secrets), RustFS/NFS.</div>
+            </div>
+            <div class="tz-barrier"><b>Barrière D</b> — Réseau GPU isolé (pas d'egress direct) + otel-collector-gpu</div>
+            <div class="tz-zone" style="border-color:rgba(255,184,0,0.5); border-left-color:var(--amber);">
+              <div class="tz-tag" style="color:var(--amber)">Z4 · ZONE GPU / LAMES</div>
+              <div class="tz-title" style="color:var(--amber)">Inférence locale — zéro exfiltration</div>
+              <div class="tz-items"><b>ollama-jo3</b>, <b>llama-cpp</b>, <b>tei</b> (embeddings), <b>dcgm-exporter</b>, <b>2× GPU — nœuds <code>vm168</code> &amp; <code>vm169</code></b>. Les données sensibles n'en sortent jamais.</div>
+            </div>
+          </div>
+          <div class="tz-overlay"><span><b>TAILSCALE VPN</b> — maillage nœuds + accès admin hors réseau public</span><span><b>CLOUDFLARE TUNNEL</b> — egress contrôlé</span><span><b>OPENBAO</b> — secrets hors du code</span></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="manga-panel" style="border-left-color:var(--amber)">
+            <h3 class="h3t" style="color:var(--amber)"><i class="fa-solid fa-plug-circle-bolt"></i> GATEWAYS — DONNÉES EXTERNES CLIENTS</h3>
+            <table class="tbl"><tbody>
+              <tr><td><b>leclerc-mcp</b><br/><span style="color:var(--muted)">Drive Leclerc</span></td><td style="color:var(--muted)">sortant</td><td><span class="tag-pill" style="color:var(--amber)">medium</span></td></tr>
+              <tr><td><b>alexa-mcp</b><br/><span style="color:var(--muted)">annonces vocales</span></td><td style="color:var(--muted)">sortant</td><td><span class="tag-pill" style="color:var(--amber)">medium</span></td></tr>
+              <tr><td><b>kubernetes-mcp</b><br/><span style="color:var(--muted)">pilotage K8s</span></td><td style="color:var(--muted)">interne</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
+              <tr><td><b>codebase-memory-mcp</b><br/><span style="color:var(--muted)">mémoire de code</span></td><td style="color:var(--muted)">interne</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
+              <tr><td><b>buzz / opencode-buzz</b><br/><span style="color:var(--muted)">moteurs agents</span></td><td style="color:var(--muted)">sortant</td><td><span class="tag-pill" style="color:var(--cyan)">selon tâche</span></td></tr>
+              <tr><td><b>browserless-chrome</b><br/><span style="color:var(--muted)">navigation</span></td><td style="color:var(--muted)">sortant</td><td><span class="tag-pill" style="color:var(--amber)">medium</span></td></tr>
+              <tr><td><b>Pylos /v1/chat/completions</b><br/><span style="color:var(--muted)">LLM cloud</span></td><td style="color:var(--muted)">sortant</td><td><span class="tag-pill" style="color:var(--cyan)">CEL</span></td></tr>
+            </tbody></table>
+          </div>
+          <div class="manga-panel" style="border-left-color:var(--violet)">
+            <h3 class="h3t" style="color:var(--violet)"><i class="fa-solid fa-database"></i> OÙ VIT LA DONNÉE</h3>
+            <table class="tbl"><tbody>
+              <tr><td><b>PostgreSQL</b> (acteurs, règles, budgets)</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
+              <tr><td><b>Qdrant</b> (capacités, vecteurs)</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
+              <tr><td><b>MinIO</b> (objets / sauvegardes)</td><td><span class="tag-pill" style="color:var(--amber)">medium</span></td></tr>
+              <tr><td><b>OpenObserve</b> (logs / métriques)</td><td><span class="tag-pill" style="color:var(--amber)">medium</span></td></tr>
+              <tr><td><b>Moshi</b> (conversations)</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
+              <tr><td><b>OpenBao/Vault</b> (secrets)</td><td><span class="tag-pill" style="color:var(--magenta)">critical</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px; align-items:start;">
+        <div class="manga-panel" style="border-left-color:var(--emerald)">
+          <h3 class="h3t" style="color:var(--emerald)"><i class="fa-solid fa-key"></i> SÉCURITÉ DE LA DONNÉE — TAGS &amp; GARDES</h3>
+          <ul class="cyber-list">
+            <li><b>Tagging</b> : <span class="tag-pill" style="color:var(--emerald)">low</span> <span class="tag-pill" style="color:var(--amber)">medium</span> <span class="tag-pill" style="color:var(--magenta)">high</span> <span class="tag-pill" style="color:var(--rose)">critical</span> — niveaux <code>Mnemosyne</code> (public · interne · sensible · critique), consultés avant sélection d'agent (&lt; 180 ms).</li>
+            <li><b>PII sémantique</b> : classifieur + anonymisation réversible avant tout appel cloud (Pylos#237).</li>
+            <li><b>Routage CEL</b> : sensible/complexe → GPU local, simple non-sensible → cloud filtré (Pylos#238).</li>
+            <li><b>Guardrails</b> : validation Pydantic/JSON des sorties locales (Pylos#239).</li>
+            <li><b>Virtual Keys</b> : <code>sk-pylos-*</code>, budget &amp; rate-limit par agent (Pylos#236).</li>
+            <li><b>Secret-Guard + Gitleaks</b> : aucun secret en clair dans le code (tous les dépôts).</li>
+            <li><b>Kyverno + Cilium</b> : politiques et micro-segmentation réseau.</li>
+          </ul>
+        </div>
+        <div class="manga-panel" style="border-left-color:var(--magenta)">
+          <h3 class="h3t" style="color:var(--magenta)"><i class="fa-solid fa-clipboard-check"></i> PLAN D'ACTION SÉCURITÉ</h3>
+          <table class="tbl"><tbody>
+            <tr><td><b>P0</b></td><td>Configurer <code>AMARAKI_API_KEY</code> — l'API gouvernance Mnemosyne est ouverte en cluster</td></tr>
+            <tr><td><b>P1</b></td><td>Clé obligatoire sur <code>/v1/chat/completions</code> hors loopback</td></tr>
+            <tr><td><b>P1</b></td><td>Cilium NetworkPolicies entre namespaces (micro-segmentation)</td></tr>
+            <tr><td><b>P1</b></td><td>Tag systématique + budget par clé dans Mnemosyne</td></tr>
+            <tr><td><b>P1</b></td><td>Journaliser les tentatives d'exfiltration (guardrails) → OpenObserve</td></tr>
+            <tr><td><b>P2</b></td><td>mTLS service-to-service (cert-manager)</td></tr>
+            <tr><td><b>P2</b></td><td>Durcir les MCP sortants : domaines autorisés, zéro PAT en clair</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="manga-panel" style="margin-top:14px; border-left-color:var(--amber)">
+        <h3 class="h3t" style="color:var(--amber)"><i class="fa-solid fa-bolt"></i> FLUX D'UNE REQUÊTE CLIENT (animé)</h3>
+        <div class="req-flow">
+          <div class="req-node"><div class="rk">01 · ENTRÉE</div><b>Client</b><br/>Slack / Moshi / MCP / HTTP</div>
+          <div class="req-node"><div class="rk">02 · GARDE</div><b>Gatekeeper</b><br/>intention + autorisation</div>
+          <div class="req-node"><div class="rk">03 · TAG</div><b>Mnemosyne</b><br/>sensibilité &lt; 180 ms</div>
+          <div class="req-node"><div class="rk">04 · ROUTE</div><b>Pylos CEL</b><br/>local vs cloud</div>
+          <div class="req-node gpu"><div class="rk">05 · LOCAL</div><b>GPU vm168/169</b><br/>high/critical → local</div>
+          <div class="req-node"><div class="rk">06 · RESTITUTION</div><b>Réponse</b><br/>Slack / TTS Moshi</div>
+        </div>
+        <p style="font-size:10.5px; color:var(--muted); margin-top:8px;">Branche <span style="color:var(--cyan)">non-sensible complexe → cloud filtré</span> (PII anonymisée) en parallèle ; aucune donnée <b>high/critical</b> ne quitte le GPU local.</p>
+      </div>
+
+      <div class="manga-panel" style="margin-top:14px; border-left-color:var(--cyan); background:linear-gradient(90deg, rgba(0,255,136,.06), transparent);">
+        <h3 class="h3t" style="color:var(--cyan)"><i class="fa-solid fa-microchip"></i> GPU LOCAL — ZÉRO EXFILTRATION (l'intérêt)</h3>
+        <p style="font-size:12px; color:#c7dbf5; line-height:1.6;">
+          Requête → <b>Gatekeeper</b> → <b>Mnemosyne</b> (sensibilité) → <b>Pylos CEL</b> : <span style="color:var(--emerald)">sensible → GPU local</span> (ollama-jo3 / 2 GPUs, jamais de sortie réseau), <span style="color:var(--cyan)">non-sensible complexe → cloud filtré</span> (PII anonymisée). Virtual Keys, budgets et cache sémantique Qdrant réduisent le coût cloud tout en gardant la donnée sur site.
+        </p>
+      </div>
+    </section>
+
+    <!-- 09 REVUE DES PROJETS — 29/11/2026 -->
+    <section class="slide">
+      <div class="manga-panel" style="margin-bottom:14px; border-left-color:var(--rose);">
+        <div class="section-kicker" style="color:var(--rose);">
+          <span><i class="fa-solid fa-clipboard-list"></i> BRIEFING 09 // REVUE TECHNIQUE — 29/11/2026</span>
+          <span class="jp" style="color:var(--rose);">「技術審査」</span>
+        </div>
+        <h2 class="section-title">REVUE TECHNIQUE : INCIDENTS, PIPELINES &amp; RECOMMANDATIONS</h2>
+        <p style="font-size:12px; color:#c7dbf5; line-height:1.55;">
+          Périmètre : amaraki, kusanagi, mnemosyne, pylos, iris, moshi, jo3, leclerc-mcp, alexa-mcp.<br/>
+          Sources : API GitHub (issues, workflow runs, logs de jobs), dépôts locaux — <a class="ref" href="https://github.com/JZacharie/Amaraki/issues/17" target="_blank">EPIC Amaraki#17</a>
+        </p>
+      </div>
+
+      <!-- Résumé exécutif -->
+      <div class="manga-panel amber" style="margin-bottom:14px;">
+        <h3 class="h3t" style="color:var(--amber);"><i class="fa-solid fa-triangle-exclamation"></i> RÉSUMÉ EXÉCUTIF — 5 CONSTATS</h3>
+        <table class="tbl"><thead><tr><th>#</th><th>CONSTAT</th><th>GRAVITÉ</th></tr></thead><tbody>
+          <tr><td><b>1</b></td><td><b>main Pylos vert</b> — race SQLite dans <code>section9_sit.rs</code> corrigée (commit <code>63a57e5</code>, run <code>46828197258</code> vert le 02/12).</td><td><span class="st" style="color:var(--emerald)">✓ RÉSOLU</span></td></tr>
+          <tr><td><b>2</b></td><td><b><code>cargo test</code> ajouté aux CI</b> : workflows mis à jour sur Amaraki (52 tests), Kusanagi, Mnemosyne (51 tests, auto-commit supprimé), leclerc-mcp et alexa-mcp (à pousser).</td><td><span class="st" style="color:var(--emerald)">✓ CORRIGÉ</span></td></tr>
+          <tr><td><b>3</b></td><td><b>Auth inférence appliquée</b> : <code>virtual_key_middleware</code> respecte désormais <code>server.enforce_auth_on_inference</code> (<code>true</code> dans <code>jo3</code>) et rejette en 401 sans Virtual Key.</td><td><span class="st" style="color:var(--emerald)">✓ CORRIGÉ</span></td></tr>
+          <tr><td><b>4</b></td><td><b>SIT jo3 réel</b> : <code>section9-sit.yml</code> sonde désormais les endpoints live (<code>mnemosyne</code>, <code>amaraki</code>, <code>kusanagi</code>, <code>pylos</code> + test 401, <code>moshi</code>).</td><td><span class="st" style="color:var(--emerald)">✓ CORRIGÉ</span></td></tr>
+          <tr><td><b>5</b></td><td><b>Traçabilité EPIC mise à jour</b> : Amaraki#17 mis à jour (#12–#15, #10, jo3#100, Pylos#243–#244 cochés). Reste #16 (quota image) et Pylos#47 (ouverte).</td><td><span class="st" style="color:var(--cyan)">P2 · SUIVI</span></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <!-- État des pipelines -->
+        <div class="manga-panel">
+          <h3 class="h3t" style="color:var(--cyan);"><i class="fa-solid fa-code-branch"></i> ÉTAT DES PIPELINES (dernier run)</h3>
+          <table class="tbl"><thead><tr><th>DÉPÔT</th><th>ÉTAT</th><th>TESTS CI</th></tr></thead><tbody>
+            <tr><td><b>Pylos</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test</span></td></tr>
+            <tr><td><b>Amaraki</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
+            <tr><td><b>Kusanagi</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
+            <tr><td><b>Mnemosyne</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
+            <tr><td><b>Iris</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test</span></td></tr>
+            <tr><td><b>Moshi</b></td><td><span class="st" style="color:var(--muted)">— (privé)</span></td><td><span class="st" style="color:var(--emerald)">✓ pytest (2)</span></td></tr>
+            <tr><td><b>leclerc-mcp</b></td><td><span class="st" style="color:var(--muted)">— (privé)</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
+            <tr><td><b>alexa-mcp</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
+          </tbody></table>
+        </div>
+
+        <!-- Couverture réelle des tests -->
+        <div class="manga-panel magenta">
+          <h3 class="h3t" style="color:var(--magenta);"><i class="fa-solid fa-vial-xmark"></i> COUVERTURE RÉELLE — LE POINT NOIR</h3>
+          <table class="tbl"><thead><tr><th>DÉPÔT</th><th>TESTS ÉCRITS</th><th>CI CONFIGURÉE</th><th>STATUT</th></tr></thead><tbody>
+            <tr><td>Amaraki</td><td>52</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">52/52 OK local</b></td></tr>
+            <tr><td>Kusanagi</td><td>340</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">29/29 lib OK</b></td></tr>
+            <tr><td>Mnemosyne</td><td>51</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">51/51 OK local</b></td></tr>
+            <tr><td>leclerc-mcp</td><td>27</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--cyan)">à valider CI</b></td></tr>
+            <tr><td>alexa-mcp</td><td>14</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--cyan)">à valider CI</b></td></tr>
+            <tr><td>Pylos</td><td>190</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">OK (CI verte)</b></td></tr>
+            <tr><td>Iris</td><td>34</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">OK (CI verte)</b></td></tr>
+          </tbody></table>
+          <p style="font-size:10.5px; color:var(--muted); margin-top:8px;"><i class="fa-solid fa-triangle-exclamation"></i> Risque : une régression de comportement (Gatekeeper, routage, budget) passe en production sans qu'aucun test ne l'ait vue.</p>
+        </div>
+      </div>
+
+      <!-- Incidents -->
+      <div class="manga-panel" style="margin-bottom:14px; border-left-color:#ef4444; background:rgba(239,68,68,0.06);">
+        <h3 class="h3t" style="color:#ff6b6b;"><i class="fa-solid fa-bug"></i> INCIDENT P0 — PYLOS main ROUGE : RACE SQLite DANS section9_sit.rs</h3>
+        <div class="grid-2">
+          <div>
+            <ul class="cyber-list">
+              <li><b>Run</b> : <a class="ref" href="https://github.com/JZacharie/Pylos/actions/runs/46284545753" target="_blank">46284545753</a>, commit <code>7e09f8c</code> (#244)</li>
+              <li><b>Symptôme</b> : <code>sit_gpu_model_piloting_and_policy_hot_reload</code> échoue à <code>section9_sit.rs:140</code> — UNIQUE constraint failed: <code>_sqlx_migrations.version</code></li>
+              <li><b>Cause</b> : deux tests appellent <code>AppState::from_config(None)</code> en parallèle sur le même répertoire SQLite, rejouant les migrations simultanément</li>
+              <li><b>Conséquence</b> : Build, Push et Deploy Dev <i>skipped</i> — aucune image publiée depuis 16:32 alors que l'issue #244 a été fermée à 16:34</li>
+            </ul>
+          </div>
+          <div>
+            <div style="background:rgba(3,8,16,0.9); border:1px solid #ef4444; padding:12px; font-size:11px; font-family:'JetBrains Mono',monospace; line-height:1.6; color:#fbb;">
+              <b style="color:#ef4444">// Correctif appliqué (local, non commité)</b><br/>
+              async fn sit_state() -&gt; (AppState, TempDir) {<br/>
+              &nbsp;&nbsp;let dir = tempdir();<br/>
+              &nbsp;&nbsp;let state = AppState::from_config_with_dir(<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;None, Some(dir.path().to_path_buf())<br/>
+              &nbsp;&nbsp;).await.expect("AppState SIT");<br/>
+              &nbsp;&nbsp;(state, dir)<br/>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan d'action recommandé -->
+      <div class="manga-panel emerald">
+        <h3 class="h3t" style="color:var(--emerald);"><i class="fa-solid fa-list-check"></i> PLAN D'ACTION POST-REVUE</h3>
+        <table class="tbl"><thead><tr><th>PRIO</th><th>ACTION</th><th>CRITÈRE DE SORTIE</th><th>EFFORT</th></tr></thead><tbody>
+          <tr><td><span class="pbadge" style="color:#ff3399">P0</span></td><td>Valider le correctif <code>section9_sit.rs</code> et repasser <code>main</code> vert<br/><a class="ref" href="https://github.com/JZacharie/Pylos/actions" target="_blank">Pylos CI</a></td><td>Run « 02 · Main » success + image poussée</td><td>10 min</td></tr>
+          <tr><td><span class="pbadge" style="color:#ff3399">P0</span></td><td>Ajouter <code>cargo test</code> + <code>fmt --check</code> + <code>clippy</code> aux CI Amaraki, Kusanagi, Mnemosyne, leclerc-mcp, alexa-mcp</td><td>Job PR requis, rouge si un test casse</td><td>½ j</td></tr>
+          <tr><td><span class="pbadge" style="color:var(--amber)">P1</span></td><td>Trancher l'auth <code>/v1/chat/completions</code> (clé obligatoire hors loopback, ou quota anonyme explicite)<br/><a class="ref" href="https://github.com/JZacharie/Pylos/issues/243" target="_blank">Pylos#243</a></td><td>SIT-4 rejoué et vert</td><td>½ j</td></tr>
+          <tr><td><span class="pbadge" style="color:var(--amber)">P1</span></td><td>Remplacer le faux SIT jo3 par des appels réels (<code>/health</code>, <code>/api/agents</code>, <code>/api/v1/fleet/status</code>)</td><td>Workflow rouge si un endpoint tombe</td><td>2 h</td></tr>
+          <tr><td><span class="pbadge" style="color:var(--amber)">P1</span></td><td>Arrêter l'auto-commit Mnemosyne sur <code>main</code> (<code>permissions: contents: read</code>, <code>fmt --check</code>)</td><td>Workflow non-modifiant</td><td>1 h</td></tr>
+          <tr><td><span class="pbadge" style="color:var(--cyan)">P2</span></td><td>Mettre à jour EPIC Amaraki#17 et re-prioriser Pylos#47<br/><a class="ref" href="https://github.com/JZacharie/Amaraki/issues/17" target="_blank">Amaraki#17</a></td><td>Cases cochées, #47 planifiée ou fermée</td><td>30 min</td></tr>
+          <tr><td><span class="pbadge" style="color:var(--cyan)">P2</span></td><td>Secret-Guard sur Moshi + Renovate sur Amaraki, Iris, leclerc-mcp, alexa-mcp</td><td>Workflows présents</td><td>2 h</td></tr>
+        </tbody></table>
+      </div>
+
+      <!-- Métriques -->
+      <div class="manga-panel" style="margin-top:14px;">
+        <h3 class="h3t" style="color:var(--muted);"><i class="fa-solid fa-table"></i> ANNEXE — MÉTRIQUES PAR DÉPÔT</h3>
+        <table class="tbl"><thead><tr><th>DÉPÔT</th><th>Fichiers .rs</th><th>LOC prod</th><th>Tests</th><th>unwrap prod</th><th>expect prod</th><th>Docs .md</th></tr></thead><tbody>
+          <tr><td><b>Amaraki</b></td><td>14</td><td>9 232</td><td>49</td><td>1</td><td>0</td><td>4</td></tr>
+          <tr><td><b>Kusanagi</b></td><td>168</td><td>32 021</td><td>340</td><td>8</td><td>11</td><td>27</td></tr>
+          <tr><td><b>Mnemosyne</b></td><td>30</td><td>3 740</td><td>47</td><td>1</td><td>2</td><td>4</td></tr>
+          <tr><td><b>Pylos</b></td><td>131</td><td>35 783</td><td>189</td><td>0</td><td>20*</td><td>64</td></tr>
+          <tr><td><b>Iris</b></td><td>30</td><td>10 496</td><td>34</td><td>0</td><td>0</td><td>5</td></tr>
+          <tr><td><b>Moshi</b></td><td>—</td><td>921 (Python)</td><td>2</td><td>—</td><td>—</td><td>1</td></tr>
+          <tr><td><b>leclerc-mcp</b></td><td>16</td><td>3 892</td><td>27</td><td>0</td><td>2</td><td>4</td></tr>
+          <tr><td><b>alexa-mcp</b></td><td>9</td><td>1 946</td><td>14</td><td>0</td><td>3</td><td>4</td></tr>
+        </tbody></table>
+        <p style="font-size:10px; color:var(--muted); margin-top:6px;">* Pylos : 20 <code>expect</code> statiques dans <code>metrics.rs</code> (assumés) — Kusanagi : 377 <code>unwrap</code>/<code>expect</code> supplémentaires dans <code>tests/</code>. Revue générée le 29/11/2026 à 18:20.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="hud-bottom">
+    <div>
+      <span class="pulse-dot"></span><b>JO3 LIVE:</b>
+      <a class="ref" href="https://amaraki.p.zacharie.org" target="_blank" rel="noopener">Amaraki</a>
+      <a class="ref" href="https://pylos.p.zacharie.org" target="_blank" rel="noopener">Pylos</a>
+      <a class="ref" href="https://kusanagi.p.zacharie.org" target="_blank" rel="noopener">Kusanagi</a>
+      <a class="ref" href="https://iris.zacharie.org" target="_blank" rel="noopener">Iris</a>
+      <a class="ref" href="https://o2-openobserve.p.zacharie.org" target="_blank" rel="noopener">OpenObserve</a>
+      <span id="liveTelemetry" style="margin-left:8px; color:var(--emerald);"></span>
+    </div>
+    <div style="font-family:'Orbitron'; color:var(--cyan);">SECTION 9 // GHOST IN THE CLUSTER — <span id="footStats"></span></div>
+  </footer>
+
+  <div class="agent-modal-overlay" id="agentModal">
+    <div class="agent-modal" id="agentModalContent"></div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 0. MODÈLE DE DONNÉES UNIQUE (acteurs, statuts, roadmap, plan)
+    // =====================================================
+    const ORG = "https://github.com/JZacharie";
+    const STATUS = {
+      live:   { label: "EN PROD",           color: "#00ff88", icon: "fa-circle-check" },
+      merged: { label: "MERGÉ · À DÉPLOYER", color: "#00f0ff", icon: "fa-code-merge" },
+      verify: { label: "À CONFIRMER",        color: "#ffb800", icon: "fa-magnifying-glass" },
+      todo:   { label: "À FAIRE",            color: "#ff3399", icon: "fa-hourglass-half" }
+    };
+
+    const ACTORS = {
+      iris: {
+        name: "IRIS", jp: "イリス // ÉCRAN ADAPTATIF", color: "#ff3399", img: "assets/iris.jpg",
+        tag: "UI MOBILE", tagIcon: "fa-mobile-screen-button", icon: "fa-eye", layer: 1,
+        role: "Écran adaptatif & app mobile", stack: "Rust + PWA", repo: "Iris",
+        short: "Affiche l'état du cluster, le fil des actions Amaraki, notifie et ouvre le vocal Moshi.",
+        summary: "L'écran vivant du système sur téléphone et tablette : bascule selon la criticité (normal vs incident), affiche dashboards et dernières missions, notifie Joseph et ouvre le dialogue vocal.",
+        deploy: ["live", "Wave 2 déployée (29/11 15:10 · sha256:4f89b2b)"],
+        delivered: [
+          ["Affichage auto-adaptatif normal / incident (MQTT, webhook)", ["Iris#1"]],
+          ["Fil d'actions temps réel : dernières missions Amaraki et résultats ODI", ["Iris#2"]],
+          ["Notifications push : incidents critiques et validations DevOps", ["Iris#3"]],
+          ["Bouton vocal relié à Moshi (proxy /ws/moshi)", ["Iris#4"]],
+          ["Télémétrie OctoPrint et interface d'impression 3D", []]
+        ],
+        next: [
+          ["Déployer l'image de la Wave 2", ["Amaraki#12"]],
+          ["Valider le parcours vocal Iris → Moshi → Amaraki", ["Amaraki#13"]]
+        ]
+      },
+      moshi: {
+        name: "MOSHI", jp: "もしもし // LE TÉLÉPHONE DU CHEF", color: "#00f0ff", img: "assets/moshi.jpg",
+        tag: "VOIX", tagIcon: "fa-microphone-lines", icon: "fa-phone-volume", layer: 1,
+        role: "Dialogue vocal full-duplex & mémoire", stack: "Python aiohttp + asyncpg (ghcr.io/jzacharie/moshi)", repo: "Moshi",
+        short: "Dialogue vocal avec mémoire persistante pour appeler Amaraki et garder le fil.",
+        summary: "Le téléphone intelligent du Chef : pipeline vocal WebSocket (STT, LLM, TTS), mémoire conversationnelle persistante, catalogue d'agents tiré d'Amaraki et restitution vocale des résultats.",
+        deploy: ["live", "Pod du 29/11 08:03"],
+        delivered: [
+          ["Mémoire conversationnelle persistante (PostgreSQL), fin de l'historique en RAM", ["jo3#95"]],
+          ["Catalogue d'agents dynamique depuis l'API Amaraki, fin du catalogue codé en dur", ["jo3#96"]],
+          ["Appel de POST /api/v1/trigger, fin du faux événement Slack U_JOE", ["jo3#97"]],
+          ["Réception du callback de fin de mission", ["Amaraki#4"]]
+        ],
+        next: [
+          ["Extraire le code du ConfigMap vers un dépôt dédié avec CI", ["jo3#100"]],
+          ["Test E2E vocal complet", ["Amaraki#13"]]
+        ]
+      },
+      amaraki: {
+        name: "AMARAKI", jp: "荒巻 大輔 // CHEF ORCHESTRATEUR", color: "#ffb800", img: "assets/amaraki.jpg",
+        tag: "CHEF", tagIcon: "fa-chess-king", icon: "fa-network-wired", layer: 2,
+        role: "Chef orchestrateur", stack: "Rust / Axum", repo: "Amaraki",
+        short: "Pilote 9 agents ODI : Gatekeeper, consultation Mnemosyne, routage Pylos, Jobs K8s.",
+        summary: "Reçoit les ordres (Slack, Moshi, audio), consulte Mnemosyne (règles et droits) et Kusanagi (vision technique), choisit l'agent et le routage, lance le Job K8s et restitue le résultat.",
+        deploy: ["live", "Waves 1–4 déployées (29/11 15:10 · sha256:4ed7f94)"],
+        delivered: [
+          ["Registre dynamique d'agents et persistance dans Mnemosyne", ["Amaraki#1", "Amaraki#2"]],
+          ["API de déclenchement authentifiée", ["Amaraki#3"]],
+          ["Callback de fin de mission vers Moshi + TTS", ["Amaraki#4"]],
+          ["Consultation Mnemosyne avant sélection d'agent (< 180 ms)", ["Amaraki#5"]],
+          ["Décision de routage Pylos : GET /api/agents/:name/routing", ["Amaraki#6"]],
+          ["Gate Slack anti-simplification", ["Amaraki#7"]],
+          ["Gatekeeper, Whisper, 9 agents seed multi-moteurs (opencode, antigravity, google)", []]
+        ],
+        next: [
+          ["Déployer les Waves 1 à 4", ["Amaraki#12"]],
+          ["Peupler Mnemosyne", ["Amaraki#14"]],
+          ["Boucle d'auto-évolution ODI", ["Amaraki#15"]],
+          ["Statut live pour le site", ["Amaraki#10"]]
+        ],
+        doctrine: [
+          {
+            title: "STRATÉGIE",
+            icon: "fa-chess",
+            text: "Orchestration souveraine et modulaire : Amaraki arbitre, Mnemosyne gouverne, Pylos route en priorité vers le local avant tout débordement Cloud, et chaque agent s'exécute dans un Job Kubernetes éphémère isolé sous contrôle GitOps."
+          },
+          {
+            title: "ÉTHIQUE",
+            icon: "fa-scale-balanced",
+            text: "Confidentialité par conception : identifiants isolés dans Vault, filtrage des données sensibles avant toute sortie externe, aucune action destructive ou envoi sans accord explicite, et traçabilité complète des décisions dans OpenObserve."
+          },
+          {
+            title: "PRIMAUTÉ DE L'ESPRIT HUMAIN",
+            icon: "fa-brain",
+            text: "La technologie reste un levier au service du discernement humain, jamais son substitut : Gatekeeper de validation humaine sur Slack, synthèses concises orientées décision et maintien permanent du contrôle final entre les mains de Joseph ZACHARIE."
+          }
+        ]
+      },
+      kusanagi: {
+        name: "KUSANAGI", jp: "草薙 素子 // AGENT PRINCIPAL SONDE", color: "#ff007f", img: "assets/kusanagi.jpg",
+        tag: "SONDE", tagIcon: "fa-satellite-dish", icon: "fa-satellite-dish", layer: 3,
+        role: "Sonde continue & vision", stack: "Rust / Axum", repo: "Kusanagi",
+        short: "Sonde K8s, Trivy, GPU, MQTT, Prometheus, Home Assistant ; briefing unifié pour Amaraki.",
+        summary: "Agent principal de sonde piloté par Amaraki : surveille l'infrastructure, fédère MQTT, Prometheus et Home Assistant, peuple les MCP et expose des APIs de vision globale.",
+        deploy: ["live", "Wave 3 déployée (29/11 15:10 · sha256:27e48c7)"],
+        delivered: [
+          ["Enregistrement comme agent principal de sonde", ["Kusanagi#181"]],
+          ["GET /api/agent/briefing : ArgoCD, Trivy, GPU, alertes", ["Kusanagi#182"]],
+          ["Fédération MQTT, Prometheus GPU et Home Assistant", ["Kusanagi#183"]],
+          ["Recommandation GPU : /api/k8s/gpu/recommendation", ["Kusanagi#184"]],
+          ["Panneau Section 9 et /api/section9/status", ["Kusanagi#185"]],
+          ["Surveillance des pipelines Amaraki, Iris et jo3 ; correctifs RUSTSEC", []]
+        ],
+        next: [
+          ["Confirmer le déploiement du dernier build", ["Amaraki#12"]],
+          ["Seuils de recommandation des modèles GPU", ["Pylos#244"]],
+          ["Alimenter le statut live du site", ["Amaraki#10"]]
+        ]
+      },
+      mnemosyne: {
+        name: "MNEMOSYNE", jp: "ムネモシュネ // MÉMOIRE STRATÉGIQUE", color: "#a855f7", img: "assets/mnemosyne.jpg",
+        tag: "MÉMOIRE", tagIcon: "fa-book-atlas", icon: "fa-brain", layer: 2,
+        role: "Base stratégique & gouvernance", stack: "Rust + PostgreSQL + Qdrant", repo: "Mnemosyne",
+        short: "Règles de gestion, identité et droits des agents, capacités ; consultée par Amaraki en < 180 ms.",
+        summary: "Mémoire long terme du cluster : ce qu'il sait faire, ce qu'il a le droit de faire, et l'historique des évolutions d'agents.",
+        deploy: ["live", "Wave 1 déployée (29/11 15:10 · sha256:35ad1d9)"],
+        delivered: [
+          ["Tables de gouvernance : acteurs, règles, capacités, historique d'évolution", ["Mnemosyne#60"]],
+          ["API REST/MCP de lecture et de peuplement pour Amaraki", ["Mnemosyne#61"]],
+          ["Collection Qdrant : recherche sémantique des capacités et règles", ["Mnemosyne#62"]],
+          ["Client intégré dans Amaraki (AgentSelectionResult)", ["Amaraki#5"]]
+        ],
+        next: [
+          ["Peupler les 14 acteurs, règles et capacités", ["Amaraki#14"]],
+          ["Déployer la Wave 1", ["Amaraki#12"]],
+          ["Observabilité du pipeline Mnemosyne dans Pylos", ["Pylos#47"]]
+        ]
+      },
+      pylos: {
+        name: "PYLOS", jp: "ピュロス // PASSERELLE ANTI-EXFILTRATION", color: "#00ff88", img: "assets/pylos.jpg",
+        tag: "GATEWAY", tagIcon: "fa-shield-halved", icon: "fa-microchip", layer: 4,
+        role: "Souveraineté & 2 GPUs", stack: "Rust / Axum", repo: "Pylos",
+        short: "Filtre PII, validation Pydantic, caches, routage 2 GPUs locaux ↔ Cloud filtré.",
+        summary: "Bouclier souverain qui empêche l'exfiltration de données sensibles vers le cloud et route entre les deux GPUs locaux et les LLM cloud selon la sensibilité et la complexité.",
+        deploy: ["verify", "Waves 3-4 promues (29/11 15:13 · sha256:96e7887) — ⚠️ main rouge 16:32 (race SQLite sit) · correctif en cours"],
+        delivered: [
+          ["API de pilotage : GET /api/v1/fleet/status (modèles, VRAM, cache, budgets)", ["Pylos#235"]],
+          ["Virtual Keys sk-pylos-* provisionnées par agent", ["Pylos#236"]],
+          ["Classifieur PII sémantique et anonymisation réversible", ["Pylos#237"]],
+          ["Routage CEL : local pour simple/sensible, cloud pour complexe non sensible", ["Pylos#238"]],
+          ["Validation Pydantic / JSON Schema des sorties des modèles locaux", ["Pylos#239"]],
+          ["Campagne SIT : non-exfiltration, failover, budget, E2E", ["Pylos#240"]]
+        ],
+        next: [
+          ["Déployer et rejouer les SIT en cluster, lever le statut non-prod", ["Pylos#243"]],
+          ["Piloter l'évolution des modèles sur les 2 GPUs", ["Pylos#244"]],
+          ["Observabilité du pipeline Mnemosyne", ["Pylos#47"]]
+        ]
+      }
+    };
+
+    const PLATFORM = {
+      federators: { name: "FÉDÉRATEURS", color: "#38bdf8", icon: "fa-tower-broadcast",
+        short: "MQTT, Prometheus et Home Assistant alimentent Kusanagi et Iris." },
+      agents: { name: "9 AGENTS ODI", color: "#f97316", icon: "fa-robot", slide: 3,
+        short: "" },
+      devops: { name: "GIT + PIPELINES SIT", color: "#ef4444", icon: "fa-code-branch",
+        short: "Git comme mémoire d'état, SIT déterministes, non-régression, gate Slack." },
+      secrets: { name: "SECRETS", color: "#ffb800", icon: "fa-key",
+        short: "Vault / ExternalSecrets : aucun secret en clair dans le code, les prompts ou les bases." }
+    };
+
+    const LAYERS = [
+      { label: "COUCHE 1", sub: "INTERFACE & VOIX",          color: "#ff3399", icon: "fa-mobile-screen",   nodes: ["iris", "moshi"] },
+      { label: "COUCHE 2", sub: "ORCHESTRATION & STRATÉGIE", color: "#ffb800", icon: "fa-chess-king",      nodes: ["amaraki", "mnemosyne"] },
+      { label: "COUCHE 3", sub: "SONDES & FÉDÉRATEURS",      color: "#ff007f", icon: "fa-satellite-dish",  nodes: ["kusanagi", "federators"] },
+      { label: "COUCHE 4", sub: "INFÉRENCE & EXÉCUTION",     color: "#00ff88", icon: "fa-shield-halved",   nodes: ["pylos", "agents"] },
+      { label: "COUCHE 5", sub: "GITOPS, DEVOPS & SECRETS",  color: "#ef4444", icon: "fa-lock",            nodes: ["devops", "secrets"] }
+    ];
+
+    const ROADMAP = [
+      { badge: "PHASE 1 // SOCLE", color: "var(--violet)", cls: "violet", title: "MNEMOSYNE & MÉMOIRE", items: [
+        ["Tables de gouvernance PostgreSQL (acteurs, règles, capacités, évolutions)", "live", ["Mnemosyne#60"]],
+        ["API REST/MCP de lecture et de peuplement", "live", ["Mnemosyne#61"]],
+        ["Collection Qdrant : recherche sémantique", "live", ["Mnemosyne#62"]],
+        ["Mémoire conversationnelle persistante de Moshi", "live", ["jo3#95"]],
+        ["Peuplement initial : 9 agents, règles, capacités", "live", ["Amaraki#14"]]
+      ]},
+      { badge: "PHASE 2 // ORCHESTRATION", color: "var(--amber)", cls: "amber", title: "AMARAKI ↔ IRIS ↔ MOSHI", items: [
+        ["Registre dynamique d'agents + persistance Mnemosyne", "live", ["Amaraki#1", "Amaraki#2"]],
+        ["API de déclenchement authentifiée", "live", ["Amaraki#3", "jo3#97"]],
+        ["Callback de fin de mission vers Moshi", "live", ["Amaraki#4"]],
+        ["Consultation Mnemosyne avant sélection d'agent", "live", ["Amaraki#5"]],
+        ["Catalogue d'agents dynamique côté Moshi", "live", ["jo3#96"]],
+        ["Iris : adaptatif, fil d'actions, push, bouton vocal", "live", ["Iris#1", "Iris#2", "Iris#3", "Iris#4"]],
+        ["Test E2E vocal complet", "live", ["Amaraki#13"]]
+      ]},
+      { badge: "PHASE 3 // SOUVERAINETÉ", color: "var(--emerald)", cls: "emerald", title: "PYLOS 2 GPUs & KUSANAGI", items: [
+        ["Kusanagi : enregistrement + briefing unifié", "live", ["Kusanagi#181", "Kusanagi#182"]],
+        ["Fédération MQTT / Prometheus / Home Assistant", "live", ["Kusanagi#183"]],
+        ["Sondes GPU et recommandation de modèles", "live", ["Kusanagi#184"]],
+        ["Pylos : fleet, Virtual Keys, PII sémantique, CEL, Pydantic", "live", ["Pylos#235", "Pylos#236", "Pylos#237", "Pylos#238", "Pylos#239"]],
+        ["Routage Pylos décidé par la sensibilité Mnemosyne", "live", ["Amaraki#6"]],
+        ["Pilotage des modèles locaux sur les 2 GPUs", "live", ["Pylos#244"]]
+      ]},
+      { badge: "PHASE 4 // DEVOPS & SIT", color: "#ff6b6b", cls: "", title: "AUTO-ÉVOLUTION SÉCURISÉE", items: [
+        ["Campagne SIT : non-exfiltration, failover, budget, E2E", "live", ["Pylos#240", "jo3#98"]],
+        ["Gate Slack anti-simplification", "live", ["Amaraki#7", "jo3#99"]],
+        ["Déploiement des Waves 1 à 4", "live", ["Amaraki#12"]],
+        ["SIT en cluster et passage en prod Pylos ⚠️ main rouge 29/11 16:32", "verify", ["Pylos#243"]],
+        ["Boucle d'auto-évolution : PR → SIT → gate → remplacement atomique", "live", ["Amaraki#15"]]
+      ]},
+      { badge: "TRANSVERSE // SITE & OUTILS", color: "var(--cyan)", cls: "", title: "SITE SECTION 9, MOSHI, PORTRAITS", full: true, items: [
+        ["Site : 9 agents, orchestration, portraits SVG, plan restructuré", "live", ["Amaraki#8", "Amaraki#9", "Amaraki#11"]],
+        ["Statut live du site (compteurs, déploiements) via Kusanagi", "live", ["Amaraki#10"]],
+        ["Portraits IA des 5 agents restants (Borma, Ishikawa, Proto, Aramaki, Okonogi)", "live", ["Amaraki#16"]],
+        ["Moshi : dépôt dédié et CI", "live", ["jo3#100"]]
+      ]}
+    ];
+
+    const PLAN_STEPS = [
+      { n: "ÉTAPE 1", p: "P0 \u2705", color: "#00ff88", title: "RENDRE RÉEL", done: "Tous les pods tournent sur le dernier digest, l'E2E vocal passe, Mnemosyne contient les 14 acteurs." },
+      { n: "ÉTAPE 2", p: "P1 \u2705", color: "#00ff88", title: "FIABILISER & BOUCLER", done: "Pylos est en production après SIT en cluster, la boucle d'auto-évolution tourne, le site affiche le statut live." },
+      { n: "ÉTAPE 3", p: "P2", color: "#ffb800", title: "OPTIMISER", done: "Les modèles des 2 GPUs évoluent par PR GitOps, Moshi a son dépôt et sa CI, les portraits sont en IA." }
+    ];
+
+    const PLAN = [
+      { p: "P0", title: "Déployer les Waves 1 à 4 sur jo3", why: "Les pods Amaraki, Mnemosyne, Pylos et Iris sont antérieurs aux images mergées.", dep: "—", refs: ["Amaraki#12"] },
+      { p: "P0", title: "Peupler Mnemosyne (14 acteurs, règles, capacités)", why: "Sans données, la consultation avant sélection d'agent ne décide rien.", dep: "Déploiement", refs: ["Amaraki#14"] },
+      { p: "P0", title: "Test E2E vocal : Moshi → trigger → Job → callback → TTS", why: "Tous les maillons existent mais n'ont jamais été prouvés ensemble.", dep: "Déploiement", refs: ["Amaraki#13"] },
+      { p: "P1", title: "Pylos en production : SIT en cluster", why: "Le statut non-prod ne peut être levé qu'après la campagne SIT rejouée.", dep: "Déploiement", refs: ["Pylos#243", "Pylos#47"] },
+      { p: "P1", title: "Boucle d'auto-évolution ODI de bout en bout", why: "Assembler PR, SIT, gate Slack et remplacement atomique avec rollback.", dep: "Déploiement, Mnemosyne, SIT", refs: ["Amaraki#15"] },
+      { p: "P1", title: "Statut live du site (footer, roadmap)", why: "Remplacer les statuts écrits à la main par /api/section9/status.", dep: "Déploiement", refs: ["Amaraki#10"] },
+      { p: "P2", title: "Pilotage des modèles locaux sur les 2 GPUs", why: "Réduire les tokens cloud en boucle Kusanagi → Amaraki → Pylos.", dep: "Pylos prod, auto-évolution", refs: ["Pylos#244"] },
+      { p: "P2", title: "Moshi : dépôt dédié et CI", why: "Le code vit dans un ConfigMap avec un pip install au démarrage.", dep: "—", refs: ["jo3#100"] },
+      { p: "P2", title: "Portraits IA des 5 agents restants", why: "Remplacer les SVG quand le quota image revient.", dep: "Quota image", refs: ["Amaraki#16"] }
+    ];
+
+    const DEPLOY_STATE = [
+      { c: "amaraki",   pod: "29/11 15:10", ci: "sha256:4ed7f94", st: "live" },
+      { c: "mnemosyne", pod: "29/11 15:10", ci: "sha256:35ad1d9", st: "live" },
+      { c: "pylos",     pod: "29/11 15:13", ci: "sha256:96e7887 ⚠️", st: "verify" },
+      { c: "iris",      pod: "29/11 15:10", ci: "sha256:4f89b2b", st: "live" },
+      { c: "kusanagi",  pod: "29/11 15:10", ci: "sha256:27e48c7", st: "live" },
+      { c: "moshi",     pod: "29/11 08:03", ci: "via jo3",        st: "live" }
+    ];
+
+    const FLOW = [
+      { icon: "fa-brands fa-slack", color: "var(--rose)", t: "ENTRÉE", d: "Slack <code>@amaraki</code>, audio (Whisper), canal <code>#ai</code>, ou bouton vocal Iris → Moshi → <code>POST /api/v1/trigger</code>." },
+      { icon: "fa-solid fa-magnifying-glass", color: "var(--amber)", t: "GATEKEEPER", d: "Détection d'intention, consultation de <b>Mnemosyne</b> (&lt; 180 ms) : agent autorisé ? sensibilité ? route <code>pylos-local | pylos-cloud | cloud-direct</code>." },
+      { icon: "fa-solid fa-circle-check", color: "var(--violet)", t: "CONFIRMATION", d: "Validation sur Slack sauf canal de commande direct. États : <code>waiting_confirmation → confirmed → running</code>." },
+      { icon: "fa-brands fa-docker", color: "var(--emerald)", t: "JOB K8s", d: "Job éphémère avec l'agent choisi : clone Git, MCP locaux et distants, prompt du ConfigMap, Virtual Key Pylos." },
+      { icon: "fa-solid fa-reply", color: "var(--cyan)", t: "RÉSULTAT", d: "Callback <code>/api/agents/callback</code> → rapport Slack, restitution vocale via Moshi, commit de la mémoire dans <code>amaraki-agent-memory</code>." }
+    ];
+
+    const ENGINES = [
+      { icon: "fa-solid fa-code", color: "var(--cyan)", t: "engine: opencode", d: "OpenCode comme runner. Modèles : mimo-v2.5-free, deepseek-coder, claude-3-5-sonnet. MCP distants (Buzz, Leclerc)." },
+      { icon: "fa-solid fa-atom", color: "var(--violet)", t: "engine: antigravity", d: "Antigravity CLI (agy), Gemini 3.8 Flash. git, gh, helm, kubectl pré-authentifiés ; thinking configurable." },
+      { icon: "fa-brands fa-google", color: "var(--amber)", t: "engine: google", d: "Worker Gemini natif (ANTIGRAVITY_USER avec utilisateur de repli) pour le multimodal et le long contexte." }
+    ];
+
+    const GOV_PANELS = [
+      { cls: "violet", color: "var(--violet)", icon: "fa-database", title: "MNEMOSYNE : MODÈLE DE DONNÉES", items: [
+        ["<b>operational_actors</b> : identité, sensibilité <code>public|interne|sensible</code>, route, statut", []],
+        ["<b>business_rules</b> : règles, périmètre, statut <code>active|under_review|deprecated</code>", []],
+        ["<b>functional_capabilities</b> : capacités, droits, taux de succès, lacunes", []],
+        ["<b>evolution_history</b> : décisions d'Amaraki, lien PR et statut SIT", []]
+      ]},
+      { cls: "amber", color: "var(--amber)", icon: "fa-scale-balanced", title: "TECHNIQUE vs STRATÉGIQUE", html: `
+        <div style="font-size:12px; line-height:1.5;">
+          <div style="padding:8px; background:rgba(255,0,127,.08); border-left:3px solid var(--magenta); margin-bottom:8px;"><b style="color:var(--magenta)">KUSANAGI</b> répond à : <i>« Quel GPU est saturé ? Quelles CVE ou alertes MQTT sont actives ? »</i></div>
+          <div style="padding:8px; background:rgba(168,85,247,.1); border-left:3px solid var(--violet); margin-bottom:8px;"><b style="color:var(--violet)">MNEMOSYNE</b> répond à : <i>« Quel agent est autorisé à agir ? Quelles règles s'appliquent ? »</i></div>
+          <div style="padding:8px; background:rgba(0,240,255,.08); border-left:3px solid var(--cyan);"><b style="color:var(--cyan)">AMARAKI</b> croise les deux pour choisir l'acteur optimal sans régresser.</div>
+        </div>` },
+      { cls: "emerald", color: "var(--emerald)", icon: "fa-user-secret", title: "PYLOS : ZÉRO EXFILTRATION", items: [
+        ["Classifieur PII sémantique et anonymisation réversible avant tout appel externe", ["Pylos#237"]],
+        ["Validation <b>Pydantic / JSON Schema</b> des sorties des modèles locaux", ["Pylos#239"]],
+        ["Routage CEL : simple ou sensible → GPU local, complexe non sensible → cloud", ["Pylos#238"]]
+      ]},
+      { cls: "", color: "var(--cyan)", icon: "fa-coins", title: "PYLOS : FINOPS & PILOTAGE", items: [
+        ["<b>TinyLFU</b> + cache sémantique <b>Qdrant</b> : économie de tokens cloud", []],
+        ["Virtual Keys <code>sk-pylos-*</code> et budgets par agent", ["Pylos#236"]],
+        ["<code>GET /api/v1/fleet/status</code> : modèles, VRAM, cache, budgets", ["Pylos#235"]]
+      ]},
+      { cls: "", color: "#ef4444", icon: "fa-code-branch", title: "DEVOPS : 4 PRINCIPES", items: [
+        ["<b>Git = mémoire d'état</b> : toute évolution est versionnée (jo3 GitOps)", []],
+        ["<b>Pipelines asynchrones + SIT</b> déterministes, jamais auto-validés par un agent", ["jo3#98"]],
+        ["<b>Zéro remplacement prématuré</b> : un agent actif n'est remplacé qu'après 100 % OK", []],
+        ["<b>Gate Slack anti-simplification</b> : approbation explicite de Joseph", ["Amaraki#7", "jo3#99"]]
+      ]},
+      { cls: "", color: "var(--amber)", icon: "fa-key", title: "SECRETS", items: [
+        ["Vault / ExternalSecrets / K8s : aucun secret en clair dans le code, les prompts ou les bases", []],
+        ["Secret-Guard en CI sur chaque dépôt", []]
+      ]}
+    ];
+
+    // =====================================================
+    // 1. HELPERS FACTORISÉS
+    // =====================================================
+    const refUrl = (r) => { const m = /^([\w-]+)#(\d+)$/.exec(r); return m ? `${ORG}/${m[1]}/issues/${m[2]}` : null; };
+    const refs = (list) => (list || []).map(r => `<a class="ref" href="${refUrl(r)}" target="_blank" rel="noopener">${r}</a>`).join("");
+    const badge = (st) => { const s = STATUS[st]; return `<span class="st" style="color:${s.color}"><i class="fa-solid ${s.icon}"></i> ${s.label}</span>`; };
+    const items = (list) => `<ul class="cyber-list">${list.map(([t, r]) => `<li>${t}${refs(r)}</li>`).join("")}</ul>`;
+    const legend = () => Object.keys(STATUS).map(badge).join(" ");
+    const setHTML = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+    const agentsNames = () => AGENTS.map(a => a.codename).join(" · ");
+
+    // =====================================================
+    // 2. AGENTS (9 agents Amaraki)
+    // =====================================================
+    const AGENTS = [
+      {
+        id: "agent-code-reviewer",
+        codename: "TACHIKOMA",
+        jp: "タチコマ // CODE SENTINEL",
+        color: "#00f0ff",
+        icon: "fa-solid fa-code",
+        tag: "CODE",
+        engine: "opencode",
+        model: "opencode/free-default",
+        role: "Revue de Code & Sécurité K8s",
+        mcp: ["filesystem", "git"],
+        maxIter: 5,
+        skills: ["find-skills"],
+        desc: "Analyse les pull requests et le code source. Vérifie les bonnes pratiques K8s (secrets, RBAC, non-root, limites CPU/mémoire) et produit des revues claires et actionnables.",
+        capabilities: [
+          "Revue de code multi-langage (Rust, Python, TypeScript)",
+          "Détection de secrets et mauvaises pratiques de sécurité",
+          "Validation RBAC et configurations K8s",
+          "Propositions d'optimisations architecturales (ADR)"
+        ],
+        img: "assets/agent-code-reviewer.jpg"
+      },
+      {
+        id: "agent-k8s-diagnostician",
+        codename: "BATOU",
+        jp: "バトー // K8s HUNTER",
+        color: "#00ff88",
+        icon: "fa-solid fa-stethoscope",
+        tag: "K8s",
+        engine: "opencode",
+        model: "deepseek-ai/deepseek-coder",
+        role: "Diagnostic Cluster Kubernetes",
+        mcp: ["k8s-api", "openobserve"],
+        maxIter: 10,
+        skills: [],
+        desc: "Diagnostique les pods en crashloop, analyse les anomalies cluster, consulte les logs OpenObserve et propose des plans de remédiation précis.",
+        capabilities: [
+          "Analyse crashloop et OOMKilled",
+          "Inspection pods/nœuds/events K8s",
+          "Corrélation logs OpenObserve + métriques Prometheus",
+          "Plans de remédiation actionnables"
+        ],
+        img: "assets/agent-k8s-diagnostician.jpg"
+      },
+      {
+        id: "agent-incident-responder",
+        codename: "TOGUSA",
+        jp: "トグサ // INCIDENT COMMANDER",
+        color: "#ff007f",
+        icon: "fa-solid fa-triangle-exclamation",
+        tag: "INCIDENT",
+        engine: "opencode",
+        model: "anthropic/claude-3-5-sonnet",
+        role: "Réponse aux Incidents Critiques",
+        mcp: ["slack", "k8s-api"],
+        maxIter: 8,
+        skills: [],
+        desc: "Coordonne les alertes critiques et interventions Section 9. Triage, escalade Slack, coordination des acteurs et rapport post-mortem.",
+        capabilities: [
+          "Triage et classification des incidents (P0/P1/P2)",
+          "Coordination des équipes via Slack",
+          "Runbook d'intervention automatisé",
+          "Post-mortem et plan de prévention"
+        ],
+        img: "assets/agent-incident-responder.jpg"
+      },
+      {
+        id: "antigravity-mail",
+        codename: "SAITO",
+        jp: "サイトー // MAIL SNIPER",
+        color: "#ffb800",
+        icon: "fa-solid fa-envelope",
+        tag: "MAIL",
+        engine: "antigravity",
+        model: "Gemini 4 Hydrogen (Medium)",
+        role: "Assistant Mails & Urgences Gmail",
+        mcp: ["buzz"],
+        maxIter: 5,
+        skills: [],
+        desc: "Trieur de mails de précision pour Joseph ZACHARIE. Lit les mails Gmail non lus depuis la veille 18h, classe les urgences (🔴/🟠/⚪) et produit une synthèse en 5 lignes.",
+        capabilities: [
+          "Lecture Gmail via IMAP/SMTP sécurisé ($GMAIL_LOGIN/$SMTP_PASSWORD)",
+          "Classification urgences: administratif/juridique/sécurité/personnel",
+          "Synthèse 5 lignes max avec actions et délais critiques",
+          "Rapport via Buzz MCP (canal Slack)"
+        ],
+        img: "assets/opencode-mail.jpg"
+      },
+      {
+        id: "opencode-leclerc",
+        codename: "BORMA",
+        jp: "ボーマ // SUPPLY OFFICER",
+        color: "#00ff88",
+        icon: "fa-solid fa-cart-shopping",
+        tag: "COURSES",
+        engine: "opencode",
+        model: "opencode/mimo-v2.5-free",
+        role: "Gestionnaire Courses Leclerc Drive",
+        mcp: ["leclerc-drive"],
+        maxIter: 5,
+        skills: [],
+        desc: "Gestionnaire logistique du panier Leclerc Drive. Vérifie l'état du panier, liste les articles/quantités/montants et exécute les ajouts ou modifications demandés.",
+        capabilities: [
+          "Consultation et gestion du panier Leclerc Drive",
+          "Recherche et ajout de produits",
+          "Synthèse claire pour validation humaine",
+          "Rapport Slack avant toute validation de commande"
+        ],
+        img: "assets/opencode-leclerc.jpg"
+      },
+      {
+        id: "antigravity-pr-updater",
+        codename: "ISHIKAWA",
+        jp: "石川 // PR INTELLIGENCE",
+        color: "#a855f7",
+        icon: "fa-solid fa-code-pull-request",
+        tag: "PR",
+        engine: "antigravity",
+        model: "Gemini 4 Hydrogen",
+        role: "Mise à Jour PRs GitHub JZacharie",
+        mcp: ["git", "gh", "agy"],
+        maxIter: 12,
+        skills: ["find-skills"],
+        desc: "Agent Antigravity CLI spécialisé dans la mise à jour des Pull Requests GitHub. Rebase, vérifications, push et compte-rendu structuré Slack sur jo3, helmscharts et dépôts dynamiques.",
+        capabilities: [
+          "Rebase et mise à jour PRs (jo3, helmscharts, dépôts JZacharie)",
+          "Exécution de vérifications (CI, linters, tests)",
+          "Clone dynamique de tout dépôt JZacharie/<repo>",
+          "Rapport structuré Slack en fin de mission",
+          "Git memory auto-commit dans amaraki-agent-memory"
+        ],
+        img: "assets/antigravity-pr-updater.jpg"
+      },
+      {
+        id: "antigravity-dev",
+        codename: "PROTO",
+        jp: "プロト // AUTONOMOUS DEVELOPER",
+        color: "#ff3399",
+        icon: "fa-solid fa-terminal",
+        tag: "DEV",
+        engine: "antigravity",
+        model: "Gemini 4 Hydrogen",
+        role: "Développement Autonome sur JZacharie",
+        mcp: ["git", "gh", "agy"],
+        maxIter: 15,
+        skills: ["find-skills"],
+        desc: "Agent développeur autonome Antigravity CLI. Développe des features et correctifs sur les dépôts JZacharie, lance tests/linters, ouvre ou met à jour des PRs et rédige un rapport Slack concis.",
+        capabilities: [
+          "Développement features et correctifs multi-repos",
+          "Exécution tests et linters (cargo, pytest, eslint)",
+          "Ouverture et mise à jour de Pull Requests GitHub",
+          "Rapport concis Slack + skills dynamiques (find-skills)",
+          "Thinking level Medium pour tâches complexes"
+        ],
+        img: "assets/antigravity-dev.jpg"
+      },
+      {
+        id: "antigravity-cli",
+        codename: "ARAMAKI",
+        jp: "荒巻 // CLI COMMANDER",
+        color: "#ffb800",
+        icon: "fa-solid fa-terminal",
+        tag: "CLI",
+        engine: "antigravity",
+        model: "Gemini 4 Hydrogen",
+        role: "Agent CLI Général Section 9",
+        mcp: ["git", "gh", "agy"],
+        maxIter: 8,
+        skills: ["find-skills"],
+        desc: "Agent Antigravity CLI polyvalent opérant sur ~/workspace/jo3, helmscharts et les dépôts JZacharie. Exécution de tâches générales d'administration et d'automatisation.",
+        capabilities: [
+          "Exécution de tâches CLI sur jo3/helmscharts",
+          "Administration GitOps et ArgoCD",
+          "Scripts d'automatisation Section 9",
+          "Interface générale Antigravity CLI (agy)"
+        ],
+        img: "assets/antigravity-cli.jpg"
+      },
+      {
+        id: "worker-google",
+        codename: "OKONOGI",
+        jp: "オコノギ // GOOGLE WORKER",
+        color: "#38bdf8",
+        icon: "fa-brands fa-google",
+        tag: "GOOGLE",
+        engine: "google",
+        model: "Gemini 4 Hydrogen",
+        role: "Worker Google Natif (Gemini)",
+        mcp: ["git", "gh", "agy"],
+        maxIter: 8,
+        skills: ["find-skills"],
+        desc: "Worker Google natif utilisant le moteur Gemini directement. Idéal pour les tâches exploitant les capacités spécifiques de Gemini (multimodal, long context) sur les dépôts JZacharie.",
+        capabilities: [
+          "Exécution via Antigravity (engine=google, ANTIGRAVITY_USER)",
+          "Accès multimodal et long-context Gemini",
+          "Développement et analyse sur dépôts JZacharie",
+          "Fallback ANTIGRAVITY_FALLBACK_USER configuré"
+        ],
+        img: "assets/worker-google.jpg"
+      }
+    ];
+
+    function renderAgentsGrid() {
+      const grid = document.getElementById('agentsGrid');
+      if (!grid) return;
+      grid.innerHTML = AGENTS.map(a => `
+        <div class="agent-card" onclick="openAgentModal('${a.id}')" style="border-color:${a.color}33;">
+          <div class="agent-img-wrap">
+            <img src="${a.img}" alt="${a.codename}"
+              onerror="this.parentElement.innerHTML='<div class=\\'agent-img-placeholder\\' style=\\'background:rgba(5,11,22,0.9); color:${a.color};\\'><i class=\\'${a.icon}\\' style=\\'font-size:40px;\\'></i><span style=\\'font-family:Orbitron; font-size:11px; letter-spacing:2px;\\'>${a.codename}</span></div>'"
+            />
+            <span class="agent-tag" style="color:${a.color}"><i class="${a.icon}"></i> ${a.tag}</span>
+            <span class="agent-engine-badge">${a.engine}</span>
+          </div>
+          <div class="agent-body">
+            <div class="agent-codename" style="color:${a.color}">${a.codename}</div>
+            <div class="agent-id">${a.id}</div>
+            <div class="agent-role" style="color:${a.color}">${a.role}</div>
+            <div class="agent-mcp-list">
+              ${a.mcp.map(m => `<span class="agent-mcp">${m}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAgentModal(id) {
+      const a = AGENTS.find(x => x.id === id);
+      if (!a) return;
+      const overlay = document.getElementById('agentModal');
+      const content = document.getElementById('agentModalContent');
+      content.style.borderLeftColor = a.color;
+      content.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <div>
+            <div style="font-family:'Orbitron'; font-size:22px; font-weight:900; color:${a.color};">${a.codename}</div>
+            <div style="font-family:'Noto Sans JP'; font-size:11px; color:${a.color}; opacity:0.8; margin-top:2px;">${a.jp}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px; font-family:'JetBrains Mono';">${a.id}</div>
+          </div>
+          <button class="modal-close" onclick="closeAgentModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div style="display:grid; grid-template-columns: 160px 1fr; gap:14px; margin-bottom:14px; align-items:start;">
+          <div>
+            <div style="width:100%; aspect-ratio:1/1; overflow:hidden; border:2px solid ${a.color}; box-shadow:0 0 20px ${a.color}44; clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); background:#060b18;">
+              <img src="${a.img}" alt="${a.codename}" style="width:100%;height:100%;object-fit:cover;"
+                onerror="this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:${a.color};font-size:48px;\\'><i class=\\'${a.icon}\\'></i></div>'"
+              />
+            </div>
+            <div style="margin-top:8px; font-size:10px; display:flex; flex-direction:column; gap:4px;">
+              <div style="padding:4px 8px; border:1px solid ${a.color}44; background:rgba(5,11,22,0.8);">
+                <span style="color:var(--muted)">ENGINE</span> <b style="color:${a.color}">${a.engine}</b>
+              </div>
+              <div style="padding:4px 8px; border:1px solid ${a.color}44; background:rgba(5,11,22,0.8);">
+                <span style="color:var(--muted)">MODEL</span><br/><b style="color:${a.color}; font-size:9px;">${a.model}</b>
+              </div>
+              <div style="padding:4px 8px; border:1px solid ${a.color}44; background:rgba(5,11,22,0.8);">
+                <span style="color:var(--muted)">MAX_ITER</span> <b style="color:${a.color}">${a.maxIter}</b>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="color:${a.color}; font-family:'Orbitron'; font-size:12px; margin-bottom:6px;"><i class="${a.icon}"></i> ${a.role}</div>
+            <p style="font-size:12px; color:#d6e6ff; line-height:1.6; margin-bottom:12px;">${a.desc}</p>
+            <div style="margin-bottom:10px;">
+              <div style="font-family:'Orbitron'; font-size:10px; color:var(--muted); margin-bottom:5px; letter-spacing:1px;">CAPACITÉS</div>
+              <ul class="cyber-list">
+                ${a.capabilities.map(c => `<li>${c}</li>`).join('')}
+              </ul>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div style="font-family:'Orbitron'; font-size:10px; color:var(--muted); margin-bottom:5px; letter-spacing:1px;">MCP SERVERS</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                ${a.mcp.map(m => `<span style="font-size:10px; padding:3px 8px; border:1px solid ${a.color}44; color:${a.color}; font-family:'JetBrains Mono';">${m}</span>`).join('')}
+              </div>
+            </div>
+            ${a.skills.length > 0 ? `
+            <div>
+              <div style="font-family:'Orbitron'; font-size:10px; color:var(--muted); margin-bottom:5px; letter-spacing:1px;">SKILLS</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                ${a.skills.map(s => `<span style="font-size:10px; padding:3px 8px; border:1px solid rgba(0,240,255,0.3); color:var(--cyan); font-family:'JetBrains Mono';">${s}</span>`).join('')}
+              </div>
+            </div>` : ''}
+          </div>
+        </div>
+        <div style="padding:10px 12px; background:rgba(5,11,22,0.8); border:1px solid ${a.color}33; font-family:'JetBrains Mono'; font-size:10px; color:var(--muted);">
+          <b style="color:${a.color}">K8s ConfigMap</b> → amaraki/${a.id} &nbsp;|&nbsp;
+          <a href="https://amaraki.p.zacharie.org" target="_blank" style="color:var(--cyan);">Dashboard Amaraki</a> &nbsp;|&nbsp;
+          <a href="https://github.com/JZacharie/Amaraki/issues/8" target="_blank" style="color:var(--cyan);">Issue #8</a>
+        </div>
+      `;
+      overlay.classList.add('open');
+    }
+
+    function closeAgentModal() {
+      document.getElementById('agentModal').classList.remove('open');
+    }
+    document.getElementById('agentModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('agentModal')) closeAgentModal();
+    });
+
+
+    // =====================================================
+    // ROUTAGE (simulateur)
+    // =====================================================
+    const SIM_MODES = {
+      local: `
+        <b style="color:var(--emerald)"><i class="fa-solid fa-check-circle"></i> ROUTE SÉLECTIONNÉE : AMARAKI → PYLOS → 2 GPUs LOCAUX (0 TOKEN CLOUD • 0 EXFILTRATION)</b><br/>
+        1. <b>Mnemosyne</b> indique : complexité = <code>simple</code>, sensibilité = <code>interne/confidentiel</code>.<br/>
+        2. <b>Amaraki</b> route la requête via <b>Pylos</b> avec une Virtual Key <code>local-only</code>.<br/>
+        3. <b>Pylos</b> vérifie le <b>Cache TinyLFU / Qdrant</b>, applique la validation <b>Pydantic / JSON Schema</b> et exécute sur les <b>2 GPUs locaux</b>.<br/>
+        4. Résultat : latence minimale, coût cloud = <b>0 $</b>, aucune donnée ne sort du cluster <code>jo3</code>.
+      `,
+      filtered: `
+        <b style="color:var(--amber)"><i class="fa-solid fa-shield-halved"></i> ROUTE SÉLECTIONNÉE : AMARAKI → PYLOS (FILTRAGE PII + PYDANTIC) → CLOUD ANONYMISÉ</b><br/>
+        1. <b>Mnemosyne</b> indique : sensibilité = <code>sensible</code>, mais complexité dépassant les modèles locaux actuels.<br/>
+        2. <b>Pylos</b> intercepte le prompt, masque/anonymise automatiquement les données sensibles (PII, secrets, IPs) et valide le schéma <b>Pydantic</b>.<br/>
+        3. Seul le payload <b>strictement anonymisé</b> est envoyé au LLM Cloud (après vérification du Cache Sémantique Qdrant).<br/>
+        4. <b>Kusanagi</b> enregistre cette escalade : si elle devient fréquente, Amaraki planifie un meilleur modèle sur les 2 GPUs.
+      `,
+      cloud: `
+        <b style="color:var(--cyan)"><i class="fa-solid fa-cloud-bolt"></i> ROUTE SÉLECTIONNÉE : AMARAKI → ODI ANTIGRAVITY / CLOUD DIRECT (SOUS SUIVI FINOPS)</b><br/>
+        1. <b>Mnemosyne</b> indique : sensibilité = <code>public / code open-source</code>, complexité = <code>haute (refactoring / PR multi-dépôts)</code>.<br/>
+        2. <b>Amaraki</b> délègue à un agent <b>ODI Antigravity</b> (PROTO, ISHIKAWA, ou ARAMAKI) utilisant directement la puissance des LLM Cloud.<br/>
+        3. Les tokens et coûts sont tracés dans <b>OpenObserve</b> ; toute modification produite passe obligatoirement par <b>Git + Pipeline DevOps + SIT</b>.
+      `
+    };
+
+    function setSimMode(mode) {
+      document.querySelectorAll('.sim-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.getElementById('simOutput').innerHTML = SIM_MODES[mode];
+    }
+    document.querySelectorAll('.sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => setSimMode(btn.dataset.mode));
+    });
+
+
+    // =====================================================
+    // 3. RENDUS FACTORISÉS (tout est généré depuis la section 0)
+    // =====================================================
+    function renderCast() {
+      setHTML("castGrid", Object.entries(ACTORS).map(([k, a]) => `
+        <div class="char-card" onclick="openDossier('${k}')">
+          <div class="char-img-wrap">
+            <img src="${a.img}" alt="${a.name}" />
+            <span class="char-tag" style="color:${a.color}"><i class="fa-solid ${a.tagIcon}"></i> ${a.tag}</span>
+          </div>
+          <div class="char-body">
+            <div class="char-name"><span>${a.name}</span><i class="fa-solid ${a.icon}" style="color:${a.color}"></i></div>
+            <div class="char-role" style="color:${a.color}">${a.role}</div>
+            <div class="char-desc">${a.short}</div>
+            <div style="margin-top:8px">${badge(a.deploy[0])}</div>
+          </div>
+        </div>`).join(""));
+    }
+
+    function renderHLD() {
+      const node = (id) => {
+        const a = ACTORS[id];
+        if (a) return `<div class="hld-box" style="border-color:${a.color}; cursor:pointer" onclick="openDossier('${id}')">
+          <h4 style="color:${a.color}"><i class="fa-solid ${a.icon}"></i> ${a.name} — ${a.role}</h4>${a.short}</div>`;
+        const p = PLATFORM[id];
+        const short = id === "agents" ? agentsNames() : p.short;
+        const click = p.slide !== undefined ? `style="border-color:${p.color}; cursor:pointer" onclick="goToSlide(${p.slide})"` : `style="border-color:${p.color}"`;
+        return `<div class="hld-box" ${click}><h4 style="color:${p.color}"><i class="fa-solid ${p.icon}"></i> ${p.name}</h4>${short}</div>`;
+      };
+      setHTML("hldBox", LAYERS.map((l, i) => `
+        <div class="hld-layer" ${i === LAYERS.length - 1 ? 'style="margin-bottom:0"' : ""}>
+          <div class="hld-label" style="border-color:${l.color}; color:${l.color}">
+            <span><i class="fa-solid ${l.icon}"></i> ${l.label}</span>
+            <small style="color:var(--muted); margin-top:4px">${l.sub}</small>
+          </div>
+          <div class="hld-nodes">${l.nodes.map(node).join("")}</div>
+        </div>`).join(""));
+    }
+
+    function renderDossierTabs() {
+      setHTML("dossierTabs", Object.entries(ACTORS).map(([k, a], i) =>
+        `<button class="dossier-tab${i === 0 ? " active" : ""}" data-char="${k}"><i class="fa-solid ${a.icon}"></i> ${a.name}</button>`).join(""));
+      document.querySelectorAll(".dossier-tab").forEach(b => b.addEventListener("click", () => renderDossier(b.dataset.char)));
+    }
+
+    function renderDossier(key) {
+      const d = ACTORS[key];
+      document.querySelectorAll(".dossier-tab").forEach(b => b.classList.toggle("active", b.dataset.char === key));
+      setHTML("dossierContent", `
+        <div>
+          <img class="dossier-portrait" src="${d.img}" alt="${d.name}" style="border-color:${d.color}; box-shadow:0 0 25px ${d.color}55;" />
+          <div style="margin-top:10px; font-family:'Noto Sans JP'; font-size:11px; color:${d.color}; text-align:center;">${d.jp}</div>
+          <div style="margin-top:10px; font-size:11px; color:var(--muted); line-height:1.6;">
+            <div><b style="color:#d6e6ff">Stack</b> : ${d.stack}</div>
+            <div><b style="color:#d6e6ff">Dépôt</b> : <a class="ref" style="margin:0" href="${ORG}/${d.repo}" target="_blank" rel="noopener">${d.repo}</a></div>
+            <div style="margin-top:6px">${badge(d.deploy[0])}</div>
+            <div style="font-size:10px">${d.deploy[1]}</div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-family:'Orbitron'; font-size:22px; color:${d.color};">${d.name}</h3>
+            <span class="badge" style="color:${d.color}">${d.role}</span>
+          </div>
+          <p style="font-size:12.5px; color:#d6e6ff; line-height:1.55; margin-bottom:14px;">${d.summary}</p>
+          <div class="grid-2">
+            <div style="background:rgba(4,10,20,.75); border:1px solid rgba(0,255,136,.3); padding:12px;">
+              <h4 style="font-family:'Orbitron'; font-size:11px; color:var(--emerald); margin-bottom:8px;"><i class="fa-solid fa-circle-check"></i> LIVRÉ (${d.delivered.length})</h4>
+              ${items(d.delivered)}
+            </div>
+            <div style="background:rgba(0,240,255,.05); border:1px solid ${d.color}66; padding:12px;">
+              <h4 style="font-family:'Orbitron'; font-size:11px; color:${d.color}; margin-bottom:8px;"><i class="fa-solid fa-bolt"></i> PROCHAINES ÉTAPES (${d.next.length})</h4>
+              ${items(d.next)}
+            </div>
+          </div>
+          ${d.doctrine ? `
+          <div style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+            ${d.doctrine.map(p => `
+              <div style="background:rgba(255,184,0,.06); border:1px solid ${d.color}55; padding:11px;">
+                <h4 style="font-family:'Orbitron'; font-size:10.5px; color:${d.color}; margin-bottom:6px;"><i class="fa-solid ${p.icon}"></i> ${p.title}</h4>
+                <p style="font-size:11.5px; color:#d6e6ff; line-height:1.5; margin:0;">${p.text}</p>
+              </div>`).join("")}
+          </div>` : ""}
+        </div>`);
+      focus3DNode(key);
+    }
+
+    function openDossier(key) { setHudHidden(false); goToSlide(2); renderDossier(key); }
+
+    function renderFlow() {
+      setHTML("flowBox", `<h3 class="h3t" style="color:var(--cyan)"><i class="fa-solid fa-route"></i> FLUX COMPLET EN 5 ÉTAPES</h3>` +
+        FLOW.map((s, i) => `<div class="flow-step"><span class="flow-step-num">0${i + 1}</span>
+          <div><b style="color:${s.color}"><i class="${s.icon}"></i> ${s.t}</b> — ${s.d}</div></div>${i < FLOW.length - 1 ? '<div class="flow-arrow">↓</div>' : ""}`).join(""));
+      setHTML("engineBox", `<h3 class="h3t" style="color:var(--amber)"><i class="fa-solid fa-layer-group"></i> MOTEURS D'EXÉCUTION</h3>` +
+        ENGINES.map(e => `<div style="padding:8px; border-left:3px solid ${e.color}; background:rgba(255,255,255,.03); margin-bottom:8px; font-size:12px; line-height:1.5;">
+          <b style="color:${e.color}"><i class="${e.icon}"></i> ${e.t}</b><br/>${e.d}</div>`).join(""));
+    }
+
+    function renderGov() {
+      setHTML("govGrid", GOV_PANELS.map(p => `
+        <div class="manga-panel ${p.cls}">
+          <h3 class="h3t" style="color:${p.color}; font-size:12px;"><i class="fa-solid ${p.icon}"></i> ${p.title}</h3>
+          ${p.html ? p.html : items(p.items)}
+        </div>`).join(""));
+    }
+
+    function renderRoadmap() {
+      const all = ROADMAP.flatMap(p => p.items);
+      const count = (st, list) => list.filter(i => i[1] === st).length;
+      const bar = (list) => `<div class="pbar">${Object.keys(STATUS).map(st =>
+        `<span style="width:${(count(st, list) / list.length) * 100}%; background:${STATUS[st].color}"></span>`).join("")}</div>`;
+      setHTML("roadSummary", `<div style="font-size:12px; color:#c7dbf5;"><b>${all.length}</b> chantiers : ` +
+        Object.keys(STATUS).map(st => `<b style="color:${STATUS[st].color}">${count(st, all)}</b> ${STATUS[st].label.toLowerCase()}`).join(" · ") + `</div>${bar(all)}`);
+      setHTML("roadGrid", ROADMAP.map(p => `
+        <div class="manga-panel ${p.cls}" ${p.full ? 'style="grid-column:1/-1"' : ""}>
+          <div class="badge" style="color:${p.color}; margin-bottom:6px;">${p.badge}</div>
+          <h4 style="font-family:'Orbitron'; font-size:13px; margin-bottom:4px;">${p.title}</h4>
+          ${bar(p.items)}
+          ${p.items.map(([t, st, r]) => `<div class="road-item"><span>${t}${refs(r)}</span>${badge(st)}</div>`).join("")}
+        </div>`).join(""));
+    }
+
+    function renderPlan() {
+      setHTML("stepFlow", PLAN_STEPS.map(s => `
+        <div class="manga-panel" style="border-left-color:${s.color}">
+          <div class="badge" style="color:${s.color}">${s.n} · ${s.p}</div>
+          <h4 style="font-family:'Orbitron'; font-size:14px; margin:8px 0 6px;">${s.title}</h4>
+          <p style="font-size:11.5px; color:var(--muted); line-height:1.5;"><b style="color:#d6e6ff">Terminé quand :</b> ${s.done}</p>
+        </div>`).join(""));
+      const pc = { P0: "#ff3399", P1: "#ffb800", P2: "#00ff88" };
+      setHTML("planTable", `<table class="tbl"><thead><tr><th>PRIO</th><th>ACTION</th><th>DÉPEND DE</th><th>ISSUES</th></tr></thead><tbody>` +
+        PLAN.map(a => `<tr><td><span class="pbadge" style="color:${pc[a.p]}">${a.p}</span></td>
+          <td><b>${a.title}</b><br/><span style="color:var(--muted)">${a.why}</span></td><td>${a.dep}</td><td>${refs(a.refs)}</td></tr>`).join("") + `</tbody></table>`);
+      setHTML("deployTable", `<table class="tbl"><thead><tr><th>COMPOSANT</th><th>POD DÉMARRÉ</th><th>DERNIÈRE CI</th><th>ÉTAT</th><th>REGISTRE LIVE</th></tr></thead><tbody>` +
+        DEPLOY_STATE.map(r => `<tr><td><b>${r.c}</b></td><td>${r.pod}</td><td>${r.ci}</td><td>${badge(r.st)}</td><td>${registryCell(r.c)}</td></tr>`).join("") +
+        `</tbody></table><p style="font-size:10px; color:var(--muted); margin-top:8px;">Relevé kubectl du 29/11/2026 15:15. Tous les composants tournent sur leurs derniers builds Waves 1–4. ${liveFootnote()}</p>`);
+    }
+
+    // =====================================================
+    // 3bis. STATUT LIVE — Kusanagi /api/section9/status
+    // =====================================================
+    const SECTION9_STATUS_URL = "https://kusanagi.p.zacharie.org/api/section9/status";
+    const PYLOS_FLEET_URL = "https://pylos.p.zacharie.org/api/v1/fleet/status";
+    const LIVE = {
+      state: "init",          // init | ok | off
+      at: null,               // horodatage serveur
+      reason: "",             // motif du repli
+      amaraki: null,
+      mnemosyne: null,
+      agents: [],
+      jobs: [],
+      missions: [],
+      fleet: null
+    };
+
+    const hhmm = (iso) => {
+      try { return new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+      catch (_) { return "—"; }
+    };
+
+    const fetchJSON = async (url, timeoutMs = 7000) => {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, {
+          signal: ctl.signal,
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const liveCell = (k, v, sub, cls = "") =>
+      `<div class="live-cell ${cls}"><div class="live-k">${k}</div><div class="live-v">${v}</div><div class="live-sub">${sub || "&nbsp;"}</div></div>`;
+
+    // Le registre live ne dit pas "déployé" : il dit "vu par Amaraki".
+    function registryCell(component) {
+      if (LIVE.state !== "ok") return `<span class="st" style="color:var(--muted)" title="Télémétrie live indisponible"><i class="fa-solid fa-minus"></i> —</span>`;
+      if (component === "amaraki") {
+        return LIVE.amaraki
+          ? `<span class="st" style="color:var(--emerald)" title="/api/agents d'Amaraki répond"><i class="fa-solid fa-circle-check"></i> API OK</span>`
+          : `<span class="st" style="color:var(--magenta)" title="API Amaraki injoignable"><i class="fa-solid fa-plug-circle-xmark"></i> KO</span>`;
+      }
+      if (component === "mnemosyne") {
+        return LIVE.mnemosyne
+          ? `<span class="st" style="color:var(--emerald)" title="Décisions Mnemosyne lisibles"><i class="fa-solid fa-circle-check"></i> OK</span>`
+          : `<span class="st" style="color:var(--amber)" title="Mnemosyne injoignable"><i class="fa-solid fa-triangle-exclamation"></i> KO</span>`;
+      }
+      const names = LIVE.agents.map(a => String((a && (a.name || a.agent || a.id)) || "").toLowerCase());
+      return names.includes(component)
+        ? `<span class="st" style="color:var(--emerald)" title="Agent enregistré dans le registre Amaraki"><i class="fa-solid fa-circle-check"></i> VU</span>`
+        : `<span class="st" style="color:var(--amber)" title="Absent du registre Amaraki"><i class="fa-solid fa-circle-question"></i> NON VU</span>`;
+    }
+
+    function liveFootnote() {
+      if (LIVE.state === "ok") {
+        return `<span style="color:var(--emerald)">Registre live synchronisé à ${hhmm(LIVE.at)} (${LIVE.agents.length} agents, ${LIVE.jobs.length} job(s) actif(s)).</span>`;
+      }
+      if (LIVE.state === "off") {
+        return `<span style="color:var(--amber)">Live indisponible (${LIVE.reason}) — snapshot statique affiché.</span>`;
+      }
+      return `<span style="color:var(--muted)">Connexion au registre live…</span>`;
+    }
+
+    function renderLive() {
+      const grid = document.getElementById("liveGrid");
+      const stamp = document.getElementById("liveStamp");
+      if (!grid) return;
+
+      if (stamp) {
+        stamp.innerHTML = LIVE.state === "ok"
+          ? `<span class="live-dot"></span>SYNC ${hhmm(LIVE.at)}`
+          : LIVE.state === "off"
+            ? `<span class="live-dot off"></span>HORS-LIGNE · ${LIVE.reason}`
+            : `<span class="live-dot off"></span>CONNEXION…`;
+      }
+
+      if (LIVE.state !== "ok") {
+        const liveComps = DEPLOY_STATE.filter(r => r.st === "live").length;
+        const chantiers = ROADMAP.flatMap(p => p.items);
+        grid.innerHTML =
+          liveCell("SOURCE", LIVE.state === "off" ? "SNAPSHOT" : "…", LIVE.state === "off" ? `live indisponible · ${LIVE.reason || "SSO requis"}` : "appel en cours…", "warn") +
+          liveCell("COMPOSANTS", `${liveComps}/${DEPLOY_STATE.length}`, "pods sur le dernier digest") +
+          liveCell("AGENTS ODI", String(AGENTS.length), "registre statique") +
+          liveCell("CHANTIERS", String(chantiers.length), `${chantiers.filter(i => i[1] === "live").length} en prod · 4 phases`) +
+          liveCell("RELEVÉ", "29/11 15:15", "kubectl get pods");
+        return;
+      }
+
+      const models = LIVE.fleet && Array.isArray(LIVE.fleet.models) ? LIVE.fleet.models.length : 0;
+      const reqs = LIVE.fleet && Array.isArray(LIVE.fleet.models)
+        ? LIVE.fleet.models.reduce((s, m) => s + (m.requests_last_hour || 0), 0)
+        : 0;
+      const budget = LIVE.fleet && typeof LIVE.fleet.cloud_budget_remaining === "number"
+        ? `budget cloud ${LIVE.fleet.cloud_budget_remaining} · cache ${Math.round((LIVE.fleet.cache_hit_rate || 0) * 100)} %`
+        : "fleet Pylos indisponible";
+
+      grid.innerHTML =
+        liveCell("AMARAKI", LIVE.amaraki ? "EN LIGNE" : "HORS LIGNE", LIVE.amaraki ? "registre d'agents" : "API injoignable", LIVE.amaraki ? "" : "off") +
+        liveCell("MNEMOSYNE", LIVE.mnemosyne ? "EN LIGNE" : "HORS LIGNE", LIVE.mnemosyne ? `${LIVE.missions.length} décision(s) récente(s)` : "décisions injoignables", LIVE.mnemosyne ? "" : "off") +
+        liveCell("AGENTS ODI", String(LIVE.agents.length), "enregistrés auprès d'Amaraki", LIVE.agents.length ? "" : "warn") +
+        liveCell("JOBS ACTIFS", String(LIVE.jobs.length), LIVE.jobs.length ? "missions en cours" : "aucune mission en cours", LIVE.jobs.length ? "" : "warn") +
+        liveCell("PYLOS", `${models} MODÈLE(S)`, `${reqs} req/h · ${budget}`, LIVE.fleet ? "" : "warn");
+    }
+
+    async function refreshLive() {
+      const [statusRes, fleetRes] = await Promise.allSettled([
+        fetchJSON(SECTION9_STATUS_URL),
+        fetchJSON(PYLOS_FLEET_URL, 5000)
+      ]);
+
+      if (statusRes.status === "fulfilled" && statusRes.value) {
+        const d = statusRes.value;
+        LIVE.state = "ok";
+        LIVE.reason = "";
+        LIVE.at = d.timestamp || new Date().toISOString();
+        LIVE.amaraki = Boolean(d.amaraki_available);
+        LIVE.mnemosyne = Boolean(d.mnemosyne_available);
+        LIVE.agents = Array.isArray(d.agents) ? d.agents : [];
+        LIVE.jobs = Array.isArray(d.active_jobs) ? d.active_jobs : [];
+        LIVE.missions = Array.isArray(d.missions) ? d.missions : [];
+      } else {
+        LIVE.state = "off";
+        LIVE.at = null;
+        const err = statusRes.status === "rejected" ? statusRes.reason : null;
+        const msg = err && err.name === "AbortError" ? "timeout" : String((err && err.message) || "indisponible");
+        LIVE.reason = msg.replace(/^Error:\s*/, "");
+        LIVE.agents = []; LIVE.jobs = []; LIVE.missions = [];
+        LIVE.amaraki = null; LIVE.mnemosyne = null;
+      }
+
+      LIVE.fleet = fleetRes.status === "fulfilled" ? fleetRes.value : null;
+
+      renderLive();
+      renderPlan();
+      renderFooterStats();
+    }
+
+    function renderFooterStats() {
+      const all = ROADMAP.flatMap(p => p.items);
+      setHTML("footStats", `${AGENTS.length} AGENTS ODI · ${all.filter(i => i[1] === "live").length} EN PROD · ${all.filter(i => i[1] === "merged").length} MERGÉS · ${all.filter(i => i[1] === "todo").length} À FAIRE`);
+      setHTML("legendMain", legend());
+      setHTML("legendRoad", legend());
+
+      const el = document.getElementById("liveTelemetry");
+      if (!el) return;
+      if (LIVE.state === "ok") {
+        const models = LIVE.fleet && Array.isArray(LIVE.fleet.models) ? LIVE.fleet.models.length : 0;
+        el.innerHTML = `<span class="live-dot"></span>LIVE ${LIVE.agents.length} agents · ${LIVE.jobs.length} jobs · ${models} modèles · ${hhmm(LIVE.at)}`;
+      } else if (LIVE.state === "off") {
+        el.innerHTML = `<span class="live-dot off"></span>SNAPSHOT 29/11 15:15 · live ${LIVE.reason}`;
+      } else {
+        el.textContent = "…";
+      }
+    }
+
+    let liveTimer = null;
+    function renderFooter() {
+      renderFooterStats();
+      if (!liveTimer) {
+        refreshLive();
+        liveTimer = setInterval(() => { if (!document.hidden) refreshLive(); }, 60000);
+      }
+    }
+
+    function renderAll() {
+      renderCast(); renderHLD(); renderDossierTabs(); renderDossier("amaraki");
+      renderAgentsGrid(); renderFlow(); setSimMode("local"); renderGov();
+      renderRoadmap(); renderPlan(); renderFooter();
+    }
+
+
+    // =====================================================
+    // 4. BRIDGE DOCK + NAVIGATION + MODES 3D
+    // =====================================================
+    function renderBridgeDock() {
+      const chips = Object.entries(ACTORS).map(([k, a]) =>
+        `<button class="dock-chip" style="border-color:${a.color}66" onclick="focus3DNode('${k}', true)" ondblclick="openDossier('${k}')">
+          <i class="fa-solid ${a.icon}" style="color:${a.color}"></i> ${a.name}
+        </button>`
+      ).join("") +
+      `<button class="dock-chip" style="border-color:#f9731688" onclick="focus3DNode('agents', true)">
+        <i class="fa-solid fa-robot" style="color:#f97316"></i> 9 AGENTS ODI
+      </button>
+      <button class="dock-chip" style="border-color:#ef444488" onclick="focus3DNode('devops', true)">
+        <i class="fa-solid fa-code-branch" style="color:#ef4444"></i> DEVOPS GATE
+      </button>
+      <button class="dock-chip" style="border-color:var(--cyan)" onclick="resetOrbit()">
+        <i class="fa-solid fa-compass" style="color:var(--cyan)"></i> RESET CAM
+      </button>`;
+      setHTML("bridgeDock", chips);
+    }
+
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const navPills = Array.from(document.querySelectorAll(".nav-pill"));
+    let currentSlide = 0;
+    let hudHidden = false;
+    let xrayMode = false;
+
+    const CAMERA_TARGETS = [
+      { pos: [0, 7.2, 18.5], look: [0, 1.2, 0] },     // 0: 00 BRIDGE (panoramic 3D avatars)
+      { pos: [0, 11.5, 19], look: [0, 0.5, 0] },      // 1: 01 VUE
+      { pos: [5.5, 4.5, 13], look: [0, 1.4, 0] },     // 2: 02 ACTEURS
+      { pos: [0, 7.8, 12.5], look: [0, 4.4, 0] },     // 3: 03 AGENTS (orbital ring!)
+      { pos: [-5.5, 5, 13.5], look: [-1, 1.2, 0] },   // 4: 04 FLUX
+      { pos: [1.5, 4.5, 13.5], look: [1.5, 1, 2] },   // 5: 05 RÈGLES
+      { pos: [8.5, 8.5, 16.5], look: [0, 1.0, 0] },   // 6: 06 ROADMAP
+      { pos: [-7, 8, 15.5], look: [0, 0.8, -4.5] },   // 7: 07 PLAN
+      { pos: [0, 12, 22], look: [0, 0, 0] },            // 8: 08 SÉCURITÉ
+      { pos: [6, 9, 20], look: [0, 0.5, 0] }           // 9: 09 REVUE
+    ];
+
+    function setHudHidden(v) {
+      hudHidden = v;
+      document.body.classList.toggle("hud-free", hudHidden);
+      document.getElementById("btnFree3d").classList.toggle("active-mode", hudHidden);
+    }
+
+    function toggleXray() {
+      xrayMode = !xrayMode;
+      document.getElementById("btnXray").classList.toggle("active-mode", xrayMode);
+      scene.traverse(obj => {
+        if (obj.isMesh && obj.userData.xrayTarget && obj.material && "wireframe" in obj.material) {
+          obj.material.wireframe = xrayMode ? true : Boolean(obj.userData.defaultWireframe);
+        }
+      });
+    }
+
+    function goToSlide(idx) {
+      currentSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      navPills.forEach((p, i) => p.classList.toggle("active", i === currentSlide));
+      document.getElementById("slideCounter").textContent =
+        `${String(currentSlide + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      orbitYaw = 0; orbitPitch = 0; orbitZoom = 1;
+      targetCamPos.set(...CAMERA_TARGETS[currentSlide].pos);
+      targetLookAt.set(...CAMERA_TARGETS[currentSlide].look);
+    }
+
+    navPills.forEach(p => p.addEventListener("click", () => { setHudHidden(false); goToSlide(Number(p.dataset.slide)); }));
+    document.getElementById("btnPrev").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("btnNext").addEventListener("click", () => goToSlide(currentSlide + 1));
+    document.getElementById("btnFree3d").addEventListener("click", () => setHudHidden(!hudHidden));
+    document.getElementById("btnXray").addEventListener("click", toggleXray);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") goToSlide(currentSlide + 1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") goToSlide(currentSlide - 1);
+      if (e.key === "Escape") { closeAgentModal(); if (hudHidden) setHudHidden(false); }
+      if (e.key === " ") { e.preventDefault(); setHudHidden(!hudHidden); }
+      if (e.key === "x" || e.key === "X") toggleXray();
+    });
+
+    // =====================================================
+    // 5. THREE.JS — AVATARS 3D HOLOGRAPHIQUES & SCÈNE CYBERPUNK
+    // =====================================================
+    const canvas = document.getElementById("bg3d");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x040812, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(0, 7.2, 18.5);
+    const targetCamPos = new THREE.Vector3(0, 7.2, 18.5);
+    const targetLookAt = new THREE.Vector3(0, 1.2, 0);
+    const currentLookAt = new THREE.Vector3(0, 1.2, 0);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0x2b3e66, 1.7));
+    const keyLight = new THREE.PointLight(0x00f0ff, 2.5, 48);
+    keyLight.position.set(10, 12, 10);
+    scene.add(keyLight);
+    const rimLight = new THREE.PointLight(0xff007f, 2.2, 48);
+    rimLight.position.set(-12, 8, -8);
+    scene.add(rimLight);
+    const goldLight = new THREE.PointLight(0xffb800, 1.8, 30);
+    goldLight.position.set(0, 6, 4);
+    scene.add(goldLight);
+
+    // Reflective Cyberpunk Grid Floor + Center Platform
+    const grid = new THREE.GridHelper(72, 48, 0x00f0ff, 0x0a1e38);
+    grid.position.y = -2.6;
+    grid.material.opacity = 0.48;
+    grid.material.transparent = true;
+    scene.add(grid);
+
+    const floorDisk = new THREE.Mesh(
+      new THREE.RingGeometry(2.2, 10.5, 64),
+      new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.08 })
+    );
+    floorDisk.rotation.x = -Math.PI / 2;
+    floorDisk.position.y = -2.58;
+    scene.add(floorDisk);
+
+    // Procedural Lit Neon Skyscraper Texture
+    function makeBuildingTexture(accentHex) {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#060d1c";
+      ctx.fillRect(0, 0, 64, 128);
+      for (let y = 6; y < 122; y += 8) {
+        for (let x = 6; x < 58; x += 10) {
+          if (Math.random() > 0.42) {
+            ctx.fillStyle = Math.random() > 0.78 ? accentHex : "#153054";
+            ctx.fillRect(x, y, 6, 4);
+          }
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    const cityGroup = new THREE.Group();
+    const bTexCyan = makeBuildingTexture("#00f0ff");
+    const bTexMag  = makeBuildingTexture("#ff007f");
+    const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+    for (let i = 0; i < 46; i++) {
+      const h = 3.5 + Math.random() * 12;
+      const angle = (i / 46) * Math.PI * 2;
+      const radius = 17 + Math.random() * 14;
+      const mat = new THREE.MeshBasicMaterial({
+        map: i % 2 === 0 ? bTexCyan : bTexMag,
+        transparent: true,
+        opacity: 0.34
+      });
+      const mesh = new THREE.Mesh(boxGeo, mat);
+      mesh.scale.set(1.1 + Math.random() * 1.6, h, 1.1 + Math.random() * 1.6);
+      mesh.position.set(Math.cos(angle) * radius, -2.6 + h / 2, Math.sin(angle) * radius);
+      mesh.userData = { xrayTarget: true, defaultWireframe: false };
+      cityGroup.add(mesh);
+    }
+    scene.add(cityGroup);
+
+    // Custom GLSL Hologram Shader (Portrait + Scanlines + Fresnel Rim + Glitch)
+    const texLoader = new THREE.TextureLoader();
+    const holoUniformsList = [];
+
+    function createHoloPortraitMat(imgUrl, hexColor) {
+      const tex = texLoader.load(imgUrl);
+      tex.minFilter = THREE.LinearFilter;
+      const uniforms = {
+        uMap: { value: tex },
+        uColor: { value: new THREE.Color(hexColor) },
+        uTime: { value: 0 },
+        uHover: { value: 0 }
+      };
+      holoUniformsList.push(uniforms);
+      return new THREE.ShaderMaterial({
+        uniforms,
+        transparent: true,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec2 vUv;
+          uniform float uTime;
+          void main() {
+            vUv = uv;
+            vec3 pos = position;
+            float glitch = step(0.985, sin(uTime * 3.7 + pos.y * 6.0)) * 0.04;
+            pos.x += glitch;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uMap;
+          uniform vec3 uColor;
+          uniform float uTime;
+          uniform float uHover;
+          varying vec2 vUv;
+          void main() {
+            vec4 tex = texture2D(uMap, vUv);
+            float scan = 0.88 + 0.12 * sin(vUv.y * 140.0 - uTime * 7.0);
+            vec2 edge = min(vUv, 1.0 - vUv);
+            float rim = smoothstep(0.0, 0.14, min(edge.x, edge.y));
+            vec3 col = mix(uColor * 1.35, tex.rgb * scan, rim);
+            col += uColor * (0.12 + uHover * 0.25);
+            float alpha = mix(0.95, 0.88 + uHover * 0.12, rim);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `
+      });
+    }
+
+    // Floating 3D Sprite Label
+    function makeLabelSprite(title, subtitle, hexColor) {
+      const c = document.createElement("canvas");
+      c.width = 320; c.height = 84;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "rgba(4, 10, 22, 0.84)";
+      ctx.fillRect(6, 6, 308, 72);
+      ctx.strokeStyle = hexColor;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(6, 6, 308, 72);
+      ctx.fillStyle = hexColor;
+      ctx.font = "900 26px Orbitron, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(title, 160, 38);
+      ctx.fillStyle = "#c7dbf5";
+      ctx.font = "600 15px JetBrains Mono, monospace";
+      ctx.fillText(subtitle.slice(0, 28), 160, 62);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+      sp.scale.set(2.9, 0.76, 1);
+      return sp;
+    }
+
+    // Interactive raycast targets
+    const interactables = [];
+    const animatedParts = [];
+    const NODE_DEFS = {
+      amaraki:   { pos: [0, 0.4, 0],       color: 0xffb800, hex: "#ffb800", size: 1.55 },
+      iris:      { pos: [-7.2, 0.9, 4.8],  color: 0xff3399, hex: "#ff3399", size: 1.15 },
+      moshi:     { pos: [-4.4, 0.5, 2.2],  color: 0x00f0ff, hex: "#00f0ff", size: 1.15 },
+      kusanagi:  { pos: [-5.6, 0.4, -3.4], color: 0xff007f, hex: "#ff007f", size: 1.25 },
+      mnemosyne: { pos: [5.6, 0.6, -3.2],  color: 0xa855f7, hex: "#a855f7", size: 1.25 },
+      pylos:     { pos: [4.2, 0.2, 3.8],   color: 0x00ff88, hex: "#00ff88", size: 1.25 },
+      devops:    { pos: [0, 0.3, -6.8],    color: 0xef4444, hex: "#ef4444", size: 1.15 },
+      agents:    { pos: [0, 5.1, 0],       color: 0xf97316, hex: "#f97316", size: 1.0 }
+    };
+
+    const nodeGroups = {};
+    const billboardingPortraits = [];
+
+    function buildPedestal(color, radius) {
+      const g = new THREE.Group();
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius * 0.95, radius * 1.15, 0.26, 6),
+        new THREE.MeshPhongMaterial({ color: 0x0a1628, emissive: color, emissiveIntensity: 0.28, flatShading: true })
+      );
+      base.position.y = -1.35;
+      base.userData = { xrayTarget: true, defaultWireframe: false };
+      g.add(base);
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(radius * 1.05, 0.035, 8, 36),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = -1.2;
+      g.add(ring);
+
+      const beam = new THREE.Mesh(
+        new THREE.ConeGeometry(radius * 0.95, 1.5, 6, 1, true),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.11, side: THREE.DoubleSide })
+      );
+      beam.rotation.x = Math.PI;
+      beam.position.y = -0.45;
+      g.add(beam);
+      return g;
+    }
+
+    function addHoloAvatarCard(parent, imgUrl, hexColor, w, h, meta) {
+      const cardGroup = new THREE.Group();
+      const mat = createHoloPortraitMat(imgUrl, hexColor);
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+      plane.userData = { ...meta, holoUniforms: mat.uniforms, baseScale: 1 };
+      cardGroup.add(plane);
+      interactables.push(plane);
+
+      const frame = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.PlaneGeometry(w + 0.12, h + 0.12)),
+        new THREE.LineBasicMaterial({ color: hexColor, transparent: true, opacity: 0.95 })
+      );
+      cardGroup.add(frame);
+      cardGroup.position.y = 0.65;
+      parent.add(cardGroup);
+      billboardingPortraits.push(cardGroup);
+      return cardGroup;
+    }
+
+    // Build bespoke 3D avatar + resource sculpture for each main actor
+    Object.entries(NODE_DEFS).forEach(([key, def]) => {
+      if (key === "agents") return; // Built below as orbital ring of 9 real avatars
+      const g = new THREE.Group();
+      g.position.set(...def.pos);
+      g.add(buildPedestal(def.color, def.size * 0.85));
+
+      const actor = ACTORS[key];
+      if (actor) {
+        addHoloAvatarCard(g, actor.img, def.hex, def.size * 1.35, def.size * 1.35, {
+          kind: "actor", key, title: actor.name, subtitle: actor.role, status: STATUS[actor.deploy[0]].label, color: def.hex
+        });
+        const lbl = makeLabelSprite(actor.name, STATUS[actor.deploy[0]].label, def.hex);
+        lbl.position.y = def.size * 1.35 + 0.35;
+        g.add(lbl);
+      }
+
+      // Bespoke 3D resource geometry per role
+      if (key === "amaraki") {
+        // Multi-ring gyroscopic command citadel
+        for (let r = 0; r < 3; r++) {
+          const tor = new THREE.Mesh(
+            new THREE.TorusGeometry(2.15 + r * 0.32, 0.03, 8, 48),
+            new THREE.MeshBasicMaterial({ color: r === 1 ? 0x00f0ff : def.color, transparent: true, opacity: 0.55 })
+          );
+          tor.rotation.set(r * 0.7, r * 0.9, 0);
+          g.add(tor);
+          animatedParts.push({ mesh: tor, rx: 0.004 * (r + 1), ry: 0.006 * (r % 2 === 0 ? 1 : -1) });
+        }
+      } else if (key === "pylos") {
+        // Dual 3D GPU server blades + emerald shield dome
+        for (const xOff of [-0.68, 0.68]) {
+          const gpu = new THREE.Mesh(
+            new THREE.BoxGeometry(0.45, 0.85, 0.95),
+            new THREE.MeshPhongMaterial({ color: 0x07241a, emissive: 0x00ff88, emissiveIntensity: 0.35 })
+          );
+          gpu.position.set(xOff, -0.78, 0.55);
+          gpu.userData = { xrayTarget: true, defaultWireframe: false };
+          g.add(gpu);
+          const fan = new THREE.Mesh(
+            new THREE.TorusGeometry(0.18, 0.03, 6, 12),
+            new THREE.MeshBasicMaterial({ color: 0x00ff88 })
+          );
+          fan.position.set(xOff, -0.78, 1.05);
+          g.add(fan);
+          animatedParts.push({ mesh: fan, rz: 0.09 });
+        }
+        const shield = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.75, 1),
+          new THREE.MeshBasicMaterial({ color: 0x00ff88, wireframe: true, transparent: true, opacity: 0.18 })
+        );
+        shield.position.y = 0.35;
+        g.add(shield);
+        animatedParts.push({ mesh: shield, ry: 0.005 });
+      } else if (key === "kusanagi") {
+        // Rotating orbital radar ring + 3 telemetry satellites (MQTT/Prom/HA)
+        const radar = new THREE.Mesh(
+          new THREE.TorusGeometry(1.65, 0.03, 8, 42),
+          new THREE.MeshBasicMaterial({ color: 0xff007f, transparent: true, opacity: 0.65 })
+        );
+        radar.rotation.x = Math.PI / 2.6;
+        radar.position.y = -0.35;
+        g.add(radar);
+        animatedParts.push({ mesh: radar, rz: 0.025 });
+        for (let s = 0; s < 3; s++) {
+          const sat = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.16, 0),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+          );
+          sat.position.set(Math.cos(s * 2.1) * 1.65, -0.35, Math.sin(s * 2.1) * 1.65);
+          radar.add(sat);
+        }
+      } else if (key === "mnemosyne") {
+        // Floating PostgreSQL + Qdrant crystal memory slabs
+        const helix = new THREE.Group();
+        for (let k = 0; k < 6; k++) {
+          const slab = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, 0.12, 0.55),
+            new THREE.MeshPhongMaterial({ color: 0x261046, emissive: 0xa855f7, emissiveIntensity: 0.6, transparent: true, opacity: 0.8 })
+          );
+          const a = (k / 6) * Math.PI * 2;
+          slab.position.set(Math.cos(a) * 1.45, -0.8 + k * 0.32, Math.sin(a) * 1.45);
+          slab.rotation.y = -a;
+          helix.add(slab);
+        }
+        g.add(helix);
+        animatedParts.push({ mesh: helix, ry: 0.01 });
+      } else if (key === "moshi") {
+        // Pulsing acoustic voice rings
+        for (let w = 0; w < 4; w++) {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.85 + w * 0.28, 0.024, 8, 36),
+            new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.65 - w * 0.12 })
+          );
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = -0.95 + w * 0.22;
+          g.add(ring);
+          animatedParts.push({ mesh: ring, pulsePhase: w * 0.8 });
+        }
+      } else if (key === "iris") {
+        // Tilted holographic smartphone glass slab
+        const phone = new THREE.Mesh(
+          new THREE.BoxGeometry(0.82, 1.35, 0.08),
+          new THREE.MeshPhongMaterial({ color: 0x1a0818, emissive: 0xff3399, emissiveIntensity: 0.35, transparent: true, opacity: 0.75 })
+        );
+        phone.position.set(0, -0.65, 0.65);
+        phone.rotation.set(-0.45, 0.25, 0);
+        g.add(phone);
+        animatedParts.push({ mesh: phone, ry: 0.008 });
+      } else if (key === "devops") {
+        // Hexagonal DevOps / GitOps Gate with rotating lock rings
+        const gate = new THREE.Mesh(
+          new THREE.TorusGeometry(1.45, 0.09, 6, 6),
+          new THREE.MeshPhongMaterial({ color: 0x2a0808, emissive: 0xef4444, emissiveIntensity: 0.7 })
+        );
+        gate.position.y = 0.5;
+        gate.userData = { kind: "slide", slide: 5, title: "DEVOPS & SIT GATE", subtitle: "GitOps + Gate Slack anti-simplification", status: "NON-RÉGRESSION", color: "#ef4444" };
+        g.add(gate);
+        interactables.push(gate);
+        animatedParts.push({ mesh: gate, rz: 0.008 });
+        const lbl = makeLabelSprite("DEVOPS GATE", "SIT + SLACK GATE", "#ef4444");
+        lbl.position.y = 2.4;
+        g.add(lbl);
+      }
+
+      scene.add(g);
+      nodeGroups[key] = g;
+    });
+
+    // Orbital Crown of the 9 ODI Agents (clickable 3D holographic portrait avatars!)
+    const agentsRingGroup = new THREE.Group();
+    agentsRingGroup.position.set(...NODE_DEFS.agents.pos);
+    const orbitTrack = new THREE.Mesh(
+      new THREE.TorusGeometry(4.2, 0.025, 8, 64),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.45 })
+    );
+    orbitTrack.rotation.x = Math.PI / 2;
+    agentsRingGroup.add(orbitTrack);
+
+    const agentAvatars = [];
+    AGENTS.forEach((ag, i) => {
+      const a = (i / AGENTS.length) * Math.PI * 2;
+      const r = 4.2;
+      const agGroup = new THREE.Group();
+      agGroup.position.set(Math.cos(a) * r, Math.sin(a * 2) * 0.22, Math.sin(a) * r);
+      const card = addHoloAvatarCard(agGroup, ag.img, ag.color, 1.05, 1.05, {
+        kind: "agent", id: ag.id, title: ag.codename, subtitle: ag.role, status: ag.engine.toUpperCase(), color: ag.color
+      });
+      card.position.y = 0;
+      const halo = new THREE.Mesh(
+        new THREE.RingGeometry(0.58, 0.66, 6),
+        new THREE.MeshBasicMaterial({ color: ag.color, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+      );
+      halo.rotation.x = Math.PI / 2;
+      halo.position.y = -0.62;
+      agGroup.add(halo);
+      agentsRingGroup.add(agGroup);
+      agentAvatars.push({ group: agGroup, angle: a, r });
+    });
+    scene.add(agentsRingGroup);
+    nodeGroups.agents = agentsRingGroup;
+
+    // 3D Energy Links & Flowing Data Packets
+    const LINKS = [
+      ["iris", "moshi", 0xff3399],
+      ["iris", "kusanagi", 0xff007f],
+      ["moshi", "amaraki", 0x00f0ff],
+      ["amaraki", "kusanagi", 0xff007f],
+      ["amaraki", "mnemosyne", 0xa855f7],
+      ["amaraki", "pylos", 0x00ff88],
+      ["amaraki", "devops", 0xef4444],
+      ["amaraki", "agents", 0xf97316],
+      ["kusanagi", "pylos", 0x00ff88],
+      ["mnemosyne", "devops", 0xa855f7],
+      ["agents", "pylos", 0xf97316]
+    ];
+
+    const packets = [];
+    LINKS.forEach(([a, b, col]) => {
+      const pA = new THREE.Vector3(...NODE_DEFS[a].pos);
+      const pB = new THREE.Vector3(...NODE_DEFS[b].pos);
+      const mid = pA.clone().lerp(pB, 0.5);
+      mid.y += 1.4;
+      const curve = new THREE.QuadraticBezierCurve3(pA, mid, pB);
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
+      scene.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.36 })));
+      for (let k = 0; k < 2; k++) {
+        const pkt = new THREE.Mesh(
+          new THREE.SphereGeometry(0.11, 8, 8),
+          new THREE.MeshBasicMaterial({ color: col })
+        );
+        scene.add(pkt);
+        packets.push({ mesh: pkt, curve, t: Math.random(), speed: 0.0032 + Math.random() * 0.003 });
+      }
+    });
+
+    // Cyberpunk Neon Digital Rain
+    const rainCount = 420;
+    const rainPos = new Float32Array(rainCount * 3);
+    for (let i = 0; i < rainCount; i++) {
+      rainPos[i * 3]     = (Math.random() - 0.5) * 44;
+      rainPos[i * 3 + 1] = Math.random() * 20 - 2;
+      rainPos[i * 3 + 2] = (Math.random() - 0.5) * 44;
+    }
+    const rainGeo = new THREE.BufferGeometry();
+    rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
+    const rain = new THREE.Points(
+      rainGeo,
+      new THREE.PointsMaterial({ color: 0x00f0ff, size: 0.1, transparent: true, opacity: 0.55 })
+    );
+    scene.add(rain);
+
+    // Camera Focus + Smooth Drag Orbit & Zoom
+    let orbitYaw = 0, orbitPitch = 0, orbitZoom = 1;
+    let isDragging = false, dragMoved = false, prevX = 0, prevY = 0;
+    let mouseX = 0, mouseY = 0;
+
+    function resetOrbit() {
+      orbitYaw = 0; orbitPitch = 0; orbitZoom = 1;
+      targetCamPos.set(...CAMERA_TARGETS[currentSlide].pos);
+      targetLookAt.set(...CAMERA_TARGETS[currentSlide].look);
+    }
+
+    function focus3DNode(key, closeUp) {
+      const def = NODE_DEFS[key];
+      if (!def) return;
+      orbitYaw = 0; orbitPitch = 0; orbitZoom = 1;
+      const dist = closeUp ? 6.2 : 9.2;
+      targetLookAt.set(def.pos[0], def.pos[1] + 0.6, def.pos[2]);
+      targetCamPos.set(def.pos[0] + dist * 0.45, def.pos[1] + 2.4, def.pos[2] + dist);
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true; dragMoved = false; prevX = e.clientX; prevY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { isDragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.9;
+      if (isDragging) {
+        const dx = e.clientX - prevX, dy = e.clientY - prevY;
+        if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+        orbitYaw -= dx * 0.0055;
+        orbitPitch = Math.max(-0.55, Math.min(0.65, orbitPitch + dy * 0.0045));
+        prevX = e.clientX; prevY = e.clientY;
+      }
+      updateRaycast(e);
+    });
+    canvas.addEventListener("wheel", (e) => {
+      orbitZoom = Math.max(0.5, Math.min(1.65, orbitZoom + e.deltaY * 0.0007));
+    }, { passive: true });
+
+    // Raycasting Hover Tooltip & Click-to-Inspect
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    const tooltip = document.getElementById("holoTooltip");
+    let hoveredMesh = null;
+
+    function updateRaycast(e) {
+      pointerNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(interactables, false);
+      if (hoveredMesh && hoveredMesh.userData.holoUniforms) hoveredMesh.userData.holoUniforms.uHover.value = 0;
+
+      if (hits.length > 0 && (currentSlide === 0 || hudHidden)) {
+        hoveredMesh = hits[0].object;
+        const m = hoveredMesh.userData;
+        if (m.holoUniforms) m.holoUniforms.uHover.value = 1;
+        document.body.classList.add("hover-3d");
+        tooltip.style.display = "block";
+        tooltip.style.borderColor = m.color;
+        tooltip.style.borderLeftColor = m.color;
+        tooltip.style.left = Math.min(window.innerWidth - 270, e.clientX + 16) + "px";
+        tooltip.style.top  = Math.min(window.innerHeight - 90, e.clientY + 14) + "px";
+        tooltip.innerHTML = `<div style="font-family:'Orbitron'; color:${m.color}; font-weight:900;">${m.title}</div>
+          <div style="color:#d6e6ff; margin:2px 0;">${m.subtitle}</div>
+          <div style="color:var(--muted); font-size:10px;">[${m.status}] · Cliquer pour ouvrir</div>`;
+      } else {
+        hoveredMesh = null;
+        document.body.classList.remove("hover-3d");
+        tooltip.style.display = "none";
+      }
+    }
+
+    canvas.addEventListener("click", () => {
+      if (dragMoved || !hoveredMesh) return;
+      const m = hoveredMesh.userData;
+      if (m.kind === "actor") openDossier(m.key);
+      else if (m.kind === "agent") openAgentModal(m.id);
+      else if (m.kind === "slide") { setHudHidden(false); goToSlide(m.slide); }
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Init UI + dismiss boot screen smoothly
+    renderAll();
+    renderBridgeDock();
+    goToSlide(0);
+    setTimeout(() => { const b = document.getElementById("bootOverlay"); if (b) { b.classList.add("done"); setTimeout(() => { b.style.display = "none"; }, 480); } }, 550);
+
+    // Render Loop
+    let clock = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      clock += 0.014;
+
+      holoUniformsList.forEach(u => { u.uTime.value = clock; });
+
+      // Apply orbit yaw/pitch/zoom around targetLookAt
+      const offset = targetCamPos.clone().sub(targetLookAt).multiplyScalar(orbitZoom);
+      offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbitYaw);
+      offset.y += orbitPitch * 8.0;
+      const desiredPos = targetLookAt.clone().add(offset);
+      desiredPos.x += mouseX;
+      desiredPos.y -= mouseY;
+
+      camera.position.lerp(desiredPos, 0.06);
+      currentLookAt.lerp(targetLookAt, 0.07);
+      camera.lookAt(currentLookAt);
+
+      // Keep holographic portraits gently facing the camera
+      billboardingPortraits.forEach(p => p.lookAt(camera.position));
+
+      // Orbit the 9 ODI agent avatars
+      agentsRingGroup.rotation.y = clock * 0.14;
+      agentAvatars.forEach((a, i) => {
+        a.group.position.y = Math.sin(clock * 1.4 + i) * 0.24;
+      });
+
+      // Animate bespoke resource sculptures
+      animatedParts.forEach(p => {
+        if (p.rx) p.mesh.rotation.x += p.rx;
+        if (p.ry) p.mesh.rotation.y += p.ry;
+        if (p.rz) p.mesh.rotation.z += p.rz;
+        if (p.pulsePhase !== undefined) {
+          const s = 1 + 0.12 * Math.sin(clock * 2.5 + p.pulsePhase);
+          p.mesh.scale.set(s, s, 1);
+        }
+      });
+
+      // Flowing data packets
+      packets.forEach(p => {
+        p.t = (p.t + p.speed) % 1;
+        p.mesh.position.copy(p.curve.getPoint(p.t));
+      });
+
+      // Falling neon rain
+      const arr = rainGeo.attributes.position.array;
+      for (let i = 0; i < rainCount; i++) {
+        arr[i * 3 + 1] -= 0.06;
+        if (arr[i * 3 + 1] < -2.5) arr[i * 3 + 1] = 18;
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+
+      cityGroup.rotation.y = clock * 0.008;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="BORMA">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0%" stop-color="#031a12"/><stop offset="100%" stop-color="#03060d"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a77b5c"/><stop offset="55%" stop-color="#a77b5c"/><stop offset="100%" stop-color="#4a3328"/></linearGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#00ff88"/><stop offset="100%" stop-color="#00ff88"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#03060d" stop-opacity="0"/><stop offset="100%" stop-color="#03060d" stop-opacity="0.9"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity="0.18"/></pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g>
+    <circle cx="184" cy="388" r="1.5" fill="#00ff88" opacity="0.19"/>
+    <circle cx="175" cy="287" r="2.5" fill="#00f0ff" opacity="0.43"/>
+    <circle cx="41" cy="210" r="2.5" fill="#ffffff" opacity="0.44"/>
+    <circle cx="119" cy="295" r="1.5" fill="#00f0ff" opacity="0.34"/>
+    <circle cx="389" cy="214" r="1.5" fill="#00ff88" opacity="0.26"/>
+    <circle cx="72" cy="350" r="3.5" fill="#00f0ff" opacity="0.20"/>
+    <circle cx="498" cy="254" r="3.5" fill="#ffffff" opacity="0.25"/>
+    <circle cx="159" cy="393" r="2" fill="#00ff88" opacity="0.26"/>
+    <circle cx="251" cy="414" r="2" fill="#00ff88" opacity="0.35"/>
+    <circle cx="341" cy="290" r="2.5" fill="#ffffff" opacity="0.38"/>
+    <circle cx="84" cy="313" r="2" fill="#00ff88" opacity="0.21"/>
+    <circle cx="477" cy="188" r="1.5" fill="#00f0ff" opacity="0.39"/>
+    <circle cx="368" cy="369" r="3.5" fill="#00f0ff" opacity="0.36"/>
+    <circle cx="189" cy="248" r="1.5" fill="#00ff88" opacity="0.16"/>
+    <circle cx="264" cy="427" r="3.5" fill="#ffffff" opacity="0.48"/>
+    <circle cx="56" cy="252" r="5" fill="#ffffff" opacity="0.23"/>
+    <circle cx="98" cy="317" r="3.5" fill="#00ff88" opacity="0.16"/>
+    <circle cx="127" cy="343" r="2" fill="#ffffff" opacity="0.46"/>
+    <circle cx="195" cy="387" r="2" fill="#ffffff" opacity="0.47"/>
+    <circle cx="221" cy="423" r="3.5" fill="#00ff88" opacity="0.43"/>
+    <circle cx="382" cy="317" r="2" fill="#00ff88" opacity="0.34"/>
+    <circle cx="454" cy="416" r="2.5" fill="#ffffff" opacity="0.43"/>
+    <circle cx="220" cy="331" r="1.5" fill="#ffffff" opacity="0.29"/>
+    <circle cx="361" cy="336" r="1.5" fill="#00f0ff" opacity="0.45"/>
+    <circle cx="118" cy="273" r="1.5" fill="#00f0ff" opacity="0.44"/>
+    <circle cx="166" cy="176" r="5" fill="#00ff88" opacity="0.15"/>
+    <circle cx="165" cy="330" r="3.5" fill="#ffffff" opacity="0.13"/>
+    <circle cx="71" cy="317" r="2.5" fill="#00f0ff" opacity="0.41"/>
+    <circle cx="437" cy="248" r="2" fill="#ffffff" opacity="0.30"/>
+    <circle cx="506" cy="394" r="3.5" fill="#ffffff" opacity="0.35"/>
+    <circle cx="493" cy="403" r="3.5" fill="#ffffff" opacity="0.26"/>
+    <circle cx="12" cy="381" r="2" fill="#ffffff" opacity="0.33"/>
+    <circle cx="394" cy="329" r="1.5" fill="#00f0ff" opacity="0.40"/>
+    <circle cx="391" cy="357" r="2" fill="#ffffff" opacity="0.30"/>
+    <circle cx="207" cy="213" r="2.5" fill="#00ff88" opacity="0.32"/>
+    <circle cx="460" cy="341" r="2" fill="#ffffff" opacity="0.43"/>
+    <circle cx="351" cy="341" r="3.5" fill="#00f0ff" opacity="0.17"/>
+    <circle cx="491" cy="251" r="1.5" fill="#00ff88" opacity="0.19"/>
+    <circle cx="91" cy="391" r="2.5" fill="#00f0ff" opacity="0.31"/>
+    <circle cx="166" cy="273" r="1.5" fill="#00f0ff" opacity="0.46"/>
+    <circle cx="287" cy="356" r="2.5" fill="#00f0ff" opacity="0.40"/>
+    <circle cx="150" cy="191" r="3.5" fill="#00ff88" opacity="0.31"/>
+    <circle cx="122" cy="355" r="2" fill="#00ff88" opacity="0.22"/>
+    <circle cx="380" cy="213" r="5" fill="#00f0ff" opacity="0.50"/>
+    <circle cx="213" cy="277" r="2.5" fill="#00ff88" opacity="0.29"/>
+    <circle cx="107" cy="357" r="2" fill="#00ff88" opacity="0.41"/>
+    <rect x="13" y="274" width="25" height="156" fill="#00ff88" opacity="0.06"/>
+    <rect x="45" y="311" width="19" height="119" fill="#00ff88" opacity="0.06"/>
+    <rect x="88" y="257" width="18" height="173" fill="#00ff88" opacity="0.06"/>
+    <rect x="122" y="327" width="19" height="103" fill="#00ff88" opacity="0.06"/>
+    <rect x="153" y="364" width="18" height="66" fill="#00ff88" opacity="0.06"/>
+    <rect x="199" y="325" width="23" height="105" fill="#00ff88" opacity="0.06"/>
+    <rect x="235" y="240" width="20" height="190" fill="#00ff88" opacity="0.06"/>
+    <rect x="269" y="339" width="19" height="91" fill="#00ff88" opacity="0.06"/>
+    <rect x="303" y="247" width="18" height="183" fill="#00ff88" opacity="0.06"/>
+    <rect x="335" y="377" width="30" height="53" fill="#00ff88" opacity="0.06"/>
+    <rect x="370" y="240" width="25" height="190" fill="#00ff88" opacity="0.06"/>
+    <rect x="407" y="304" width="23" height="126" fill="#00ff88" opacity="0.06"/>
+    <rect x="450" y="288" width="25" height="142" fill="#00ff88" opacity="0.06"/>
+    <rect x="488" y="299" width="18" height="131" fill="#00ff88" opacity="0.06"/>
+  </g>
+  <g filter="url(#glow)"><rect x="320" y="96" width="128" height="84" rx="4" fill="#020609" fill-opacity="0.72" stroke="#00ff88" stroke-width="1.6"/><rect x="320" y="96" width="128" height="14" fill="#00ff88" opacity="0.28"/><text x="328" y="107" fill="#00ff88" font-family="monospace" font-size="9" font-weight="bold">LECLERC DRIVE</text><line x1="330" y1="128" x2="400" y2="128" stroke="#00ff88" stroke-width="2" opacity="0.8"/><line x1="330" y1="140" x2="420" y2="140" stroke="#00ff88" stroke-width="2" opacity="0.8"/><line x1="330" y1="152" x2="384" y2="152" stroke="#00ff88" stroke-width="2" opacity="0.8"/><path d="M333 120 h12 l8 26 h38 l8 -20 h-52" fill="none" stroke="#00ff88" stroke-width="3"/><circle cx="360" cy="156" r="4" fill="#00ff88"/><circle cx="384" cy="156" r="4" fill="#00ff88"/></g><g filter="url(#glow)"><rect x="30" y="120" width="104" height="62" rx="4" fill="#020609" fill-opacity="0.72" stroke="#00f0ff" stroke-width="1.6"/><rect x="30" y="120" width="104" height="14" fill="#00f0ff" opacity="0.28"/><text x="38" y="131" fill="#00f0ff" font-family="monospace" font-size="9" font-weight="bold">PANIER</text><line x1="40" y1="152" x2="100" y2="152" stroke="#00f0ff" stroke-width="2" opacity="0.8"/><line x1="40" y1="164" x2="122" y2="164" stroke="#00f0ff" stroke-width="2" opacity="0.8"/><line x1="40" y1="176" x2="84" y2="176" stroke="#00f0ff" stroke-width="2" opacity="0.8"/></g>
+  <!-- Gilet tactique -->
+  <path d="M60 512 L84 396 Q112 352 188 336 L324 336 Q400 352 428 396 L452 512 Z" fill="#0b1612" stroke="#05080f" stroke-width="4"/>
+  <path d="M60 512 L84 396 Q112 352 188 336" fill="none" stroke="#00ff88" stroke-width="3" opacity="0.9" filter="url(#glow)"/>
+  <path d="M452 512 L428 396 Q400 352 324 336" fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.6"/>
+  <path d="M176 340 L196 396 L256 420 L316 396 L336 340 Q300 326 256 326 Q212 326 176 340 Z" fill="#070b12" stroke="#05080f" stroke-width="3"/>
+  <rect x="130" y="380" width="46" height="132" rx="8" fill="#0a0f18" stroke="#05080f" stroke-width="3"/>
+  <rect x="336" y="380" width="46" height="132" rx="8" fill="#0a0f18" stroke="#05080f" stroke-width="3"/>
+  <circle cx="153" cy="410" r="5" fill="#00ff88" opacity="0.8"/><circle cx="359" cy="410" r="5" fill="#00f0ff" opacity="0.8"/>
+  <!-- Cou + oreilles -->
+  <path d="M224 296 L222 340 Q256 356 290 340 L288 296 Z" fill="url(#skin)" stroke="#05080f" stroke-width="3"/>
+  <ellipse cx="194" cy="228" rx="9" ry="22" fill="#a77b5c" stroke="#05080f" stroke-width="3"/>
+  <ellipse cx="318" cy="228" rx="9" ry="22" fill="#6a4b3a" stroke="#05080f" stroke-width="3"/>
+  <!-- Visage -->
+  <path d="M196 205 C196 150 226 124 256 124 C286 124 316 150 316 205 L312 262 C306 302 280 326 256 330 C232 326 206 302 200 262 Z" fill="url(#skin)" stroke="#05080f" stroke-width="4"/>
+  <g stroke="#05080f" stroke-width="1.5" opacity="0.55"><line x1="300" y1="240" x2="292" y2="254"/><line x1="306" y1="252" x2="298" y2="266"/><line x1="296" y1="262" x2="288" y2="276"/><line x1="210" y1="246" x2="202" y2="260"/><line x1="216" y1="258" x2="208" y2="272"/><line x1="226" y1="270" x2="218" y2="284"/><line x1="298" y1="272" x2="290" y2="286"/></g>
+  <path d="M296 150 C316 170 316 240 300 290" fill="none" stroke="#00ff88" stroke-width="3" opacity="0.8" filter="url(#glow)"/>
+  <!-- Cheveux -->
+  <path d="M192 205 C186 128 222 106 256 106 C290 106 326 128 320 205 C312 168 294 150 256 148 C218 150 200 168 192 205 Z" fill="#1a1f1c" stroke="#05080f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M206 112 Q197 140 207 188" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M217 112 Q203 140 229 166" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M228 112 Q235 140 223 174" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M239 112 Q241 140 252 188" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M250 112 Q256 140 267 188" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M261 112 Q268 140 275 160" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M272 112 Q263 140 282 164" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M283 112 Q294 140 265 183" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M294 112 Q306 140 308 170" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/><path d="M305 112 Q295 140 304 169" fill="none" stroke="#05080f" stroke-width="1.4" opacity="0.6"/>
+  <path d="M192 205 C186 128 222 106 256 106 C290 106 326 128 320 205 C312 168 294 150 256 148 C218 150 200 168 192 205 Z" fill="none" stroke="#00ff88" stroke-width="2" opacity="0.55" stroke-dasharray="60 400" filter="url(#glow)"/>
+  <!-- Sourcils, yeux, équipement -->
+  <path d="M205 192 L248 196" stroke="#05080f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M265 196 L308 191" stroke="#05080f" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="228" cy="211" rx="9" ry="5" fill="#e9eef5" opacity="0.8"/><circle cx="228" cy="211" r="3" fill="#05080f"/><ellipse cx="285" cy="211" rx="9" ry="5" fill="#e9eef5" opacity="0.8"/><circle cx="285" cy="211" r="3" fill="#05080f"/>
+  <path d="M204 196 H308 L300 220 H212 Z" fill="#021210" stroke="#00ff88" stroke-width="2.5" filter="url(#glow)"/><line x1="214" y1="208" x2="298" y2="208" stroke="#00ff88" stroke-width="3" filter="url(#glow)"/>
+  <!-- Nez, bouche, menton -->
+  <path d="M256 214 L248 258 Q256 266 266 258" fill="none" stroke="#05080f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M236 292 Q256 298 276 292" fill="none" stroke="#05080f" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M240 308 Q256 316 272 308" fill="none" stroke="#05080f" stroke-width="1.6" opacity="0.5"/>
+  <!-- Nom -->
+  <rect y="372" width="512" height="140" fill="url(#fade)"/>
+  <text x="256" y="474" text-anchor="middle" font-family="Orbitron, Eurostile, Arial Black, sans-serif" font-size="58" font-weight="900" letter-spacing="8" fill="url(#name)" stroke="#00ff88" stroke-width="1" filter="url(#glow)">BORMA</text>
+  <text x="256" y="498" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="2" fill="#a9bdd6">OPENCODE-LECLERC // SUPPLY OFFICER</text>
+  <rect width="512" height="512" fill="url(#scan)"/>
+  <rect x="2" y="2" width="508" height="508" fill="none" stroke="#00ff88" stroke-width="2" opacity="0.5"/>
+</svg>
