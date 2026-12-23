@@ -3,7 +3,8 @@
 > *"Autonomy within boundaries. Specialized units. Zero bureaucracy."*
 
 **Portail en ligne (GitHub Pages) :**
-- **Software Factory (site principal) :** https://jzacharie.github.io/Section-9/
+- **Software Factory (FR — site principal) :** https://jzacharie.github.io/Section-9/
+- **Software Factory (EN — English version) :** https://jzacharie.github.io/Section-9/en.html
 - **Mode Fun — Portail 3D Cyberpunk :** https://jzacharie.github.io/Section-9/cyberpunk.html
 - **Page de Status Live :** https://jzacharie.github.io/Section-9/status.html
 
@@ -52,7 +53,8 @@ Plutôt que d'empiler des prompts isolés sans gouvernance, Section 9 structure 
 
 | Dossier / Fichier | Description |
 |---|---|
-| [`site/index.html`](site/index.html) | **Site Pro — Software Factory (page d'accueil GitHub Pages)** — organisation en 4 plans, Skill Builder frugal, cycle interactif BMAD → Run H24, escouade extensible et RAG 4-bases. |
+| [`site/index.html`](site/index.html) | **Site Pro — Software Factory FR (page d'accueil GitHub Pages)** — organisation en 4 plans, Skill Builder frugal, cycle interactif BMAD → Run H24, escouade extensible, RAG 4-bases et sélecteur `FR / EN`. |
+| [`site/en.html`](site/en.html) | **Site Pro — Software Factory EN (Full English)** — version anglaise complète avec sélecteur `FR / EN`. |
 | [`site/cyberpunk.html`](site/cyberpunk.html) | **Mode Fun — Portail 3D Cyberpunk** — présentation interactive Three.js en 10 slides avec télémétrie live. |
 | [`site/status.html`](site/status.html) | **Page de Status Section 9** — suivi live des composants plateforme, des spécialistes et des 4 phases (avec repli snapshot hors SSO). |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | **CI GitHub Pages** — déploie automatiquement `site/` à chaque push sur `main`. |
