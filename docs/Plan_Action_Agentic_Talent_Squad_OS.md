@@ -1,6 +1,6 @@
 # Plan d'Action — Agentic Talent & Squad OS (Document Décideurs)
 
-> **Objet** : Structuration de nos microservices existants en une plateforme d'agents IA souveraine, gouvernée et modulaire sur Kubernetes, couvrant l'intégralité du cycle de vie — **de l'interview métier BMAD jusqu'au Run H24 Agentic SRE**.
+> **Objet** : Structuration de nos microservices existants en une plateforme d'agents IA souveraine, gouvernée et modulaire sur Kubernetes, couvrant l'intégralité du cycle de vie — **de l'interview métier [BMAD Method](https://docs.bmad-method.org) ([bmadcode.com](https://www.bmadcode.com) · [GitHub](https://github.com/bmad-code-org/BMAD-METHOD)) jusqu'au Run H24 Agentic SRE**.
 
 ---
 

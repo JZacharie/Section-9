@@ -2,13 +2,13 @@
 
 > *"Autonomy within boundaries. Specialized units. Zero bureaucracy."*
 
-**Section 9** est une **Agentic Software Factory Kubernetes-native** conçue comme une organisation d'ingénierie d'élite. Au lieu d'exécuter un essaim incontrôlable de prompts, elle sépare strictement la **Gouvernance & RH (Control Plane)** de l'**Exécution des Missions (Execution Plane)** — couvrant l'intégralité du cycle de vie d'un projet : **de l'interview fonctionnelle BMAD jusqu'au Run H24 Agentic SRE**.
+**Section 9** est une **Agentic Software Factory Kubernetes-native** conçue comme une organisation d'ingénierie d'élite. Au lieu d'exécuter un essaim incontrôlable de prompts, elle sépare strictement la **Gouvernance & RH (Control Plane)** de l'**Exécution des Missions (Execution Plane)** — couvrant l'intégralité du cycle de vie d'un projet : **de l'interview fonctionnelle [BMAD Method](https://www.bmadcode.com) ([documentation](https://docs.bmad-method.org) · [GitHub](https://github.com/bmad-code-org/BMAD-METHOD)) jusqu'au Run H24 Agentic SRE**.
 
 ---
 
 ## Objectifs du projet
 
-1. **Industrialiser la fabrication logicielle sans sacrifier la rigueur métier** : l'interview fonctionnelle (BMAD), les règles de développement et les arbitrages stratégiques restent pilotés par l'humain ; la **Software Factory** d'agents spécialisés produit le code, les tests, les scans de sécurité et les dossiers d'arbitrage.
+1. **Industrialiser la fabrication logicielle sans sacrifier la rigueur métier** : l'interview fonctionnelle ([BMAD Method](https://docs.bmad-method.org)), les règles de développement et les arbitrages stratégiques restent pilotés par l'humain ; la **Software Factory** d'agents spécialisés produit le code, les tests, les scans de sécurité et les dossiers d'arbitrage.
 2. **Garantir 0 % d'exfiltration de données sensibles** : routage LLM temps réel par sensibilité via une **AI Gateway (Pylos)** — les données confidentielles / PII restent strictement sur **GPU local souverain** (`Ollama` / `vLLM`), tandis que les données publiques/standard peuvent utiliser les API Cloud sous plafond FinOps.
 3. **Découpler Compétences métiers et Skills exécutables** : séparer le *rôle métier* d'un agent (recruté sous contrat par le Talent Broker **Amaraki**) des *skills versionnés* (**Skills Factory** : serveurs MCP, scripts, linters, runbooks) injectés dynamiquement pour la durée du Job (**Kubernetes ou FaaS**).
 4. **Unifier la connaissance d'entreprise (l'organisation de l'entreprise) sous ACL/RBAC** : RAG hybride 4-bases (**Mnemosyne** : Vectoriel Qdrant, Graphe de connaissances, SQL PostgreSQL, Cache Redis) filtré en amont selon le contrat de mission.
