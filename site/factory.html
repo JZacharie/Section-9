@@ -370,7 +370,7 @@
       border-radius: 8px;
       padding: 18px 20px;
     }
-    .split-card h4 {
+    .split-card h3 {
       font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 15.5px;
       margin-bottom: 6px;
@@ -597,7 +597,7 @@
       border-radius: 8px;
       padding: 18px 20px;
     }
-    .rag-card h4 {
+    .rag-card h3 {
       font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 16px;
       margin: 8px 0 6px;
@@ -890,7 +890,7 @@
         <!-- Distinction clé : Compétence vs Skill -->
         <div class="split-banner">
           <div class="split-card">
-            <h4><i class="fa-solid fa-id-badge" style="color:var(--terracotta)"></i> Compétence Métier (Rôle)</h4>
+            <h3><i class="fa-solid fa-id-badge" style="color:var(--terracotta)"></i> Compétence Métier (Rôle)</h3>
             <p>
               Ce pour quoi un agent est recruté par le Talent Broker et évalué après chaque mission
               (ex. <em>Dev Rust</em>, <em>AppSec / Code Reviewer</em>, <em>Diagnostiqueur K8s</em>, <em>SRE</em>).
@@ -898,7 +898,7 @@
             </p>
           </div>
           <div class="split-card">
-            <h4><i class="fa-solid fa-wrench" style="color:var(--green)"></i> Skill Exécutable (Skills Factory)</h4>
+            <h3><i class="fa-solid fa-wrench" style="color:var(--green)"></i> Skill Exécutable (Skills Factory)</h3>
             <p>
               Brique technique versionnée issue de la <strong>Skills Factory</strong> (serveur MCP, linter, script de test, runbook)
               injectée dynamiquement pour la seule durée du Job (<strong>Kubernetes ou FaaS</strong>),
@@ -987,22 +987,22 @@
         <div class="rag-grid">
           <div class="rag-card">
             <span class="tag blue">Base 1 · Sémantique</span>
-            <h4>Vectoriel (Qdrant)</h4>
+            <h3>Vectoriel (Qdrant)</h3>
             <p>Recherche sémantique dans la documentation, les runbooks SRE, les ADR et les post-mortems d'incidents.</p>
           </div>
           <div class="rag-card">
             <span class="tag terra">Base 2 · Topologie</span>
-            <h4>Graphe de Connaissances</h4>
+            <h3>Graphe de Connaissances</h3>
             <p>Cartographie des services, équipes, dépendances techniques et règles métier alimentée par la sonde cluster.</p>
           </div>
           <div class="rag-card">
             <span class="tag green">Base 3 · Gouvernance</span>
-            <h4>Relationnel SQL (PostgreSQL)</h4>
+            <h3>Relationnel SQL (PostgreSQL)</h3>
             <p>Registre des agents, contrats de mission, compétences évaluées, pistes d'audit immuables et métriques FinOps.</p>
           </div>
           <div class="rag-card">
             <span class="tag orange">Base 4 · Mémoire Courte</span>
-            <h4>Cache (Redis)</h4>
+            <h3>Cache (Redis)</h3>
             <p>État de session, verrous de mission, rate-limiting par clé virtuelle et accélération des contextes actifs.</p>
           </div>
         </div>
