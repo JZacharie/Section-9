@@ -1130,6 +1130,7 @@
             <button class="filter-btn active" onclick="selectBlueprint('k8s', this)"><i class="fa-solid fa-dharmachakra"></i> 2. Technical Principle (Kubernetes &amp; Pods)</button>
             <button class="filter-btn" onclick="selectBlueprint('factory', this)"><i class="fa-solid fa-industry"></i> 1. Software Factory (SDLC &amp; Governance)</button>
             <button class="filter-btn" onclick="selectBlueprint('rag', this)"><i class="fa-solid fa-brain"></i> 3. Hybrid RAG &amp; 4-Tier Memory</button>
+            <button class="filter-btn" onclick="selectBlueprint('db', this)"><i class="fa-solid fa-database"></i> 4. 4-DB ERD &amp; Transactional Outbox</button>
           </div>
 
           <div class="diagram-frame">
@@ -1536,6 +1537,14 @@
           window.Section9Excalidraw.mount(stage, "assets/section9-rag-memory.excalidraw");
         }
         cap.innerHTML = "<strong>Hybrid RAG &amp; 4-Tier Cognitive Memory (Mnemosyne):</strong> rendered live from <code>section9-rag-memory.excalidraw</code> — Qdrant Dense+Sparse (BM25), RRF (k=60), Sovereign Local Cross-Encoder Reranker, DB-level ACL/RBAC, CoALA 4-Tier Memory (Redis, PostgreSQL 18.7, Zep/Graphiti Bi-Temporal Graph, Skills Factory). Specs: <a href='https://github.com/JZacharie/Mnemosyne/issues/93' target='_blank' rel='noopener'>#93</a> · <a href='https://github.com/JZacharie/Mnemosyne/issues/94' target='_blank' rel='noopener'>#94</a> · <a href='https://github.com/JZacharie/Mnemosyne/issues/95' target='_blank' rel='noopener'>#95</a>.";
+      } else if (mode === "db") {
+        openLink.href = "assets/section9-database-erd.excalidraw";
+        excalLink.href = "assets/section9-database-erd.excalidraw";
+        excalLink.setAttribute("download", "section9-database-erd.excalidraw");
+        if (window.Section9Excalidraw) {
+          window.Section9Excalidraw.mount(stage, "assets/section9-database-erd.excalidraw");
+        }
+        cap.innerHTML = "<strong>4-Database ERD &amp; Transactional Outbox (Zero-Drift):</strong> rendered live from <code>section9-database-erd.excalidraw</code> — PostgreSQL 18.7 System of Record (RLS, monthly RANGE partitioning, optimistic locking, <code>memory_outbox</code>) projecting asynchronously to Qdrant (zero-downtime alias), Bi-Temporal Knowledge Graph &amp; ACL-partitioned Redis. Spec: <a href='https://github.com/JZacharie/Mnemosyne/issues/96' target='_blank' rel='noopener'>Mnemosyne#96</a>.";
       } else {
         openLink.href = "assets/arch_k8s_technical.svg";
         excalLink.href = "assets/section9-k8s-technical.excalidraw";
@@ -1604,6 +1613,14 @@
           window.Section9Excalidraw.mount(stage, "assets/section9-rag-memory.excalidraw");
         }
         cap.innerHTML = "<strong>Hybrid RAG &amp; 4-Tier Cognitive Memory (Mnemosyne):</strong> rendered live from <code>section9-rag-memory.excalidraw</code> — Qdrant Dense+Sparse (BM25), RRF (k=60), Sovereign Local Cross-Encoder Reranker, DB-level ACL/RBAC, CoALA 4-Tier Memory (Redis, PostgreSQL 18.7, Zep/Graphiti Bi-Temporal Graph, Skills Factory). Specs: <a href='https://github.com/JZacharie/Mnemosyne/issues/93' target='_blank' rel='noopener'>#93</a> · <a href='https://github.com/JZacharie/Mnemosyne/issues/94' target='_blank' rel='noopener'>#94</a> · <a href='https://github.com/JZacharie/Mnemosyne/issues/95' target='_blank' rel='noopener'>#95</a>.";
+      } else if (mode === "db") {
+        openLink.href = "assets/section9-database-erd.excalidraw";
+        excalLink.href = "assets/section9-database-erd.excalidraw";
+        excalLink.setAttribute("download", "section9-database-erd.excalidraw");
+        if (window.Section9Excalidraw) {
+          window.Section9Excalidraw.mount(stage, "assets/section9-database-erd.excalidraw");
+        }
+        cap.innerHTML = "<strong>4-Database ERD &amp; Transactional Outbox (Zero-Drift):</strong> rendered live from <code>section9-database-erd.excalidraw</code> — PostgreSQL 18.7 System of Record (RLS, monthly RANGE partitioning, optimistic locking, <code>memory_outbox</code>) projecting asynchronously to Qdrant (zero-downtime alias), Bi-Temporal Knowledge Graph &amp; ACL-partitioned Redis. Spec: <a href='https://github.com/JZacharie/Mnemosyne/issues/96' target='_blank' rel='noopener'>Mnemosyne#96</a>.";
       } else {
         openLink.href = "assets/arch_k8s_technical.svg";
         excalLink.href = "assets/section9-k8s-technical.excalidraw";

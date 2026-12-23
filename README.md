@@ -29,8 +29,8 @@ Instead of running an unmanageable swarm of isolated prompts, Section 9 structur
 ## Architecture Blueprints (Excalidraw, Draw.io & Kubernetes)
 
 Editable sources with Kubernetes icons:
-- **Excalidraw (with embedded K8s SVG icons):** [`section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) · [`section9-k8s-technical.excalidraw`](docs/architecture/section9-k8s-technical.excalidraw) · [`section9-rag-memory.excalidraw`](docs/architecture/section9-rag-memory.excalidraw)
-- **RAG & 4-Tier Memory Specification:** [`docs/architecture/RAG_AND_MEMORY_SPEC.md`](docs/architecture/RAG_AND_MEMORY_SPEC.md) ([Mnemosyne#93](https://github.com/JZacharie/Mnemosyne/issues/93) · [#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95))
+- **Excalidraw (with embedded K8s SVG icons):** [`section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) · [`section9-k8s-technical.excalidraw`](docs/architecture/section9-k8s-technical.excalidraw) · [`section9-rag-memory.excalidraw`](docs/architecture/section9-rag-memory.excalidraw) · [`section9-database-erd.excalidraw`](docs/architecture/section9-database-erd.excalidraw)
+- **RAG, 4-Tier Memory & Database ERD Specifications:** [`RAG_AND_MEMORY_SPEC.md`](docs/architecture/RAG_AND_MEMORY_SPEC.md) · [`DATABASE_ARCHITECTURE_AND_ERD.md`](docs/architecture/DATABASE_ARCHITECTURE_AND_ERD.md) ([Mnemosyne#93](https://github.com/JZacharie/Mnemosyne/issues/93) · [#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95) · [#96](https://github.com/JZacharie/Mnemosyne/issues/96))
 - **Draw.io (2 Tabs, `mxgraph.kubernetes.icon2`):** [`section9-architecture.drawio`](docs/architecture/section9-architecture.drawio)
 
 ### 1. Software Factory (SDLC & Governance)
