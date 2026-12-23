@@ -29,7 +29,8 @@ Instead of running an unmanageable swarm of isolated prompts, Section 9 structur
 ## Architecture Blueprints (Excalidraw, Draw.io & Kubernetes)
 
 Editable sources with Kubernetes icons:
-- **Excalidraw (with embedded K8s SVG icons):** [`section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) · [`section9-k8s-technical.excalidraw`](docs/architecture/section9-k8s-technical.excalidraw)
+- **Excalidraw (with embedded K8s SVG icons):** [`section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) · [`section9-k8s-technical.excalidraw`](docs/architecture/section9-k8s-technical.excalidraw) · [`section9-rag-memory.excalidraw`](docs/architecture/section9-rag-memory.excalidraw)
+- **RAG & 4-Tier Memory Specification:** [`docs/architecture/RAG_AND_MEMORY_SPEC.md`](docs/architecture/RAG_AND_MEMORY_SPEC.md) ([Mnemosyne#93](https://github.com/JZacharie/Mnemosyne/issues/93) · [#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95))
 - **Draw.io (2 Tabs, `mxgraph.kubernetes.icon2`):** [`section9-architecture.drawio`](docs/architecture/section9-architecture.drawio)
 
 ### 1. Software Factory (SDLC & Governance)
@@ -58,7 +59,7 @@ Editable sources with Kubernetes icons:
 |---|---:|---|---|
 | **Phase 1 — Security Core & Zero-Bypass** | **90%** | `readOnlyRootFilesystem` + drop ALL caps (`Amaraki #90`), Zero-Trust NetworkPolicies & PG 18.7 / Traefik 43.3 / ArgoCD 3.6 (`jo3`), Sovereign `llama3.1:8b` (`ctx16384`) in Ollama & Pylos, Secret-Guard | [jo3#465](https://github.com/JZacharie/jo3/issues/465) (`T-P1-01..05`) |
 | **Phase 2 — Talent Broker & Skills Factory** | **70%** | Model catalog, precalc cost API & selector UI (`Amaraki #92-93`), code graph context & live agent map (`#87-89`), `agent-ishikawa`, Proxmox updater & Kusanagi tech-scout | [Pylos#299](https://github.com/JZacharie/Pylos/issues/299) · [Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) (`T-P2-01..08`) |
-| **Phase 3 — 4-DB Hybrid RAG & ACL** | **55%** | 4 stores live (Qdrant, Graph, PG 18.7, Redis), Mnemosyne `/api/search` limits & benchmark (`#73, #76`), per-agent memory compaction (`amaraki-agent-memory`) | [Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) (`T-P3-01..04`) |
+| **Phase 3 — 4-DB Hybrid RAG & ACL** | **55%** | 4 stores live (Qdrant, Graph, PG 18.7, Redis), Mnemosyne `/api/search` limits & benchmark (`#73, #76`), per-agent memory compaction (`amaraki-agent-memory`) | [Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) · [#93](https://github.com/JZacharie/Mnemosyne/issues/93) · [#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95) |
 | **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | **65%** | **Moshi BMAD interview workflow** & executive reports in `Togusa` (23/12), multi-stage OTLP tracing, OpenObserve RUM & AI/CO2 FinOps dashboard, dedicated `Moshi` repo | [Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) · [Togusa#7](https://github.com/JZacharie/Togusa/issues/7) (`T-P4-01..07`) |
 
 ---
