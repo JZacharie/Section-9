@@ -756,9 +756,9 @@
               <div class="kpi-sub">Données sensibles sur GPU local souverain</div>
             </div>
             <div class="kpi-card blue">
-              <div class="kpi-num">10</div>
-              <div class="kpi-label">Spécialistes ODI</div>
-              <div class="kpi-sub">Pods éphémères sous contrat &amp; ACL/RBAC</div>
+              <div class="kpi-num">Extensible</div>
+              <div class="kpi-label">Spécialistes à la demande</div>
+              <div class="kpi-sub">Créés par le Business &amp; calibrés (Skill Builder)</div>
             </div>
             <div class="kpi-card orange">
               <div class="kpi-num">7 étapes</div>
@@ -829,6 +829,11 @@
                 <p class="unit-desc">Unifie la connaissance et l'organisation de l'entreprise (ADR, règles métier, piste d'audit immuable) via le RAG hybride 4-bases sous filtrage ACL/RBAC strict.</p>
               </div>
               <div class="unit-card">
+                <div class="unit-name">Skill Builder &amp; Formation <span class="tag green">Frugalité</span></div>
+                <div class="unit-role">Skills Factory · Calibration des Agents</div>
+                <p class="unit-desc">Permet au Business de créer et former de nouveaux spécialistes (ex. Placement Financier, Marketing, Formation) calibrés pour être efficaces et frugaux en tokens selon la puissance réellement nécessaire.</p>
+              </div>
+              <div class="unit-card">
                 <div class="unit-name">Togusa <span class="tag">Cockpit</span></div>
                 <div class="unit-role">Supervision PRs, Issues &amp; Planning</div>
                 <p class="unit-desc">Offre la vue opérationnelle des tickets, revues de Pull Requests et validations humaines avant promotion.</p>
@@ -887,22 +892,22 @@
           </div>
         </div>
 
-        <!-- Distinction clé : Compétence vs Skill -->
+        <!-- Distinction clé : Compétence vs Skill + Skill Builder -->
         <div class="split-banner">
           <div class="split-card">
-            <h3><i class="fa-solid fa-id-badge" style="color:var(--terracotta)"></i> Compétence Métier (Rôle)</h3>
+            <h3><i class="fa-solid fa-id-badge" style="color:var(--terracotta)"></i> Compétence Métier (Créée par le Business)</h3>
             <p>
-              Ce pour quoi un agent est recruté par le Talent Broker et évalué après chaque mission
-              (ex. <em>Dev Rust</em>, <em>AppSec / Code Reviewer</em>, <em>Diagnostiqueur K8s</em>, <em>SRE</em>).
-              Elle définit son périmètre de responsabilité et son niveau de confiance.
+              L'escouade n'a <strong>pas de nombre fixe</strong> : chaque nouveau besoin métier peut donner naissance à un spécialiste
+              dédié — technique (<em>Dev</em>, <em>AppSec</em>, <em>SRE</em>, <em>FinOps</em>) ou métier
+              (<em>Placement Financier</em>, <em>Marketing</em>, <em>Formation</em>…) recruté sous contrat par le Talent Broker.
             </p>
           </div>
           <div class="split-card">
-            <h3><i class="fa-solid fa-wrench" style="color:var(--green)"></i> Skill Exécutable (Skills Factory)</h3>
+            <h3><i class="fa-solid fa-wrench" style="color:var(--green)"></i> Skill Builder &amp; Formation Frugale (Skills Factory)</h3>
             <p>
-              Brique technique versionnée issue de la <strong>Skills Factory</strong> (serveur MCP, linter, script de test, runbook)
-              injectée dynamiquement pour la seule durée du Job (<strong>Kubernetes ou FaaS</strong>),
-              sans modifier l'identité ni élargir les droits permanents de l'agent.
+              Avant toute mise en mission, le <strong>Skill Builder</strong> assemble les skills versionnés (MCP, linters, runbooks, règles métier)
+              et <strong>forme l'agent à la frugalité</strong> : dimensionnement juste du modèle et du contexte pour éviter de consommer
+              des tokens coûteux lorsque la tâche ne requiert pas une forte puissance. Les skills sont injectés dynamiquement pour la durée du Job (<strong>Kubernetes ou FaaS</strong>).
             </p>
           </div>
         </div>
@@ -953,18 +958,20 @@
       </div>
     </section>
 
-    <!-- Section 3 : Escouade des 9 Spécialistes -->
+    <!-- Section 3 : Escouade Extensible de Spécialistes -->
     <section id="escouade">
       <div class="container">
-        <div class="section-eyebrow">03 · Effectif de l'Usine</div>
-        <h2 class="section-title">Escouade des 10 Spécialistes ODI (Pods Éphémères)</h2>
+        <div class="section-eyebrow">03 · Effectif Extensible de l'Usine</div>
+        <h2 class="section-title">Escouade de Spécialistes à la Demande (Architecture Extensible)</h2>
         <p class="section-lead">
-          Chaque spécialiste est instancié à la demande par Amaraki selon le contrat de mission, avec une zone de sensibilité
-          et une politique de routage LLM dédiée.
+          <strong>Aucun nombre fixe :</strong> c'est au Business de créer de nouveaux spécialistes selon ses besoins
+          (ex. <em>Placement Financier</em>, <em>Marketing</em>, <em>Formation</em>…). Chaque agent est préparé par le
+          <strong>Skill Builder</strong> pour rester efficace et frugal en tokens, puis instancié à la demande (Kubernetes ou FaaS)
+          sous contrôle budgétaire de l'<strong>Agent FinOps</strong>.
         </p>
 
         <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterSquad('ALL', this)">Tous (10)</button>
+          <button class="filter-btn active" onclick="filterSquad('ALL', this)">Exemples actifs (Extensible)</button>
           <button class="filter-btn" onclick="filterSquad('Local', this)">GPU Local Souverain</button>
           <button class="filter-btn" onclick="filterSquad('Hybride', this)">Routage Hybride</button>
           <button class="filter-btn" onclick="filterSquad('Cloud', this)">API Cloud Contrôlée</button>
@@ -1184,6 +1191,7 @@
       { id: "opencode-mail", name: "OpenCode Mail", role: "Synthèse et traitement sécurisé de flux de messagerie confidentiels.", zone: "Confidentiel", route: "Local", routeLabel: "GPU Local Strict", skills: "PII Guard, Local LLM", img: "assets/opencode-mail.jpg" },
       { id: "agent-news-curator", name: "News Curator", role: "Récupération, agrégation et synthèse automatisée de l'actualité tech, IA et cybersécurité.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Flux RSS/Web, RAG, Veille", img: "assets/agent-news-curator.svg" },
       { id: "agent-security-posture", name: "Security Posture & Trivy", role: "Analyse des postures de sécurité, audits CIS Benchmark et triage des failles/CVE détectées par scan Trivy.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Trivy Scan, CIS Benchmark, Kyverno", img: "assets/agent-security-posture.svg" },
+      { id: "agent-finops", name: "FinOps Controller", role: "Garde le budget sous contrôle : suivi tokens/coûts en temps réel, calibration frugale des modèles et alertes de dépassement.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Pylos Budgets, OpenObserve, Quotas", img: "assets/agent-finops.svg" },
       { id: "worker-google", name: "Worker Google", role: "Recherche documentaire externe et veille technologique sur données publiques.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Web Search, FinOps Cap", img: "assets/worker-google.jpg" }
     ];
 

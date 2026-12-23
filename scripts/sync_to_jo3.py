@@ -38,7 +38,7 @@ def sync_assets() -> bytes:
     existing = yaml.safe_load(cm_path.read_text(encoding="utf-8")).get("binaryData", {})
     keep = {
         "agent-code-reviewer.jpg", "agent-incident-responder.jpg", "agent-k8s-diagnostician.jpg",
-        "agent-news-curator.svg", "agent-security-posture.svg",
+        "agent-finops.svg", "agent-news-curator.svg", "agent-security-posture.svg",
         "amaraki.jpg", "antigravity-cli.jpg", "antigravity-dev.jpg", "antigravity-pr-updater.jpg",
         "iris.jpg", "kusanagi.jpg", "mnemosyne.jpg", "moshi.jpg",
         "opencode-mail.jpg", "pylos.jpg", "worker-google.jpg",

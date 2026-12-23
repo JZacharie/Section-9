@@ -696,6 +696,7 @@
       { id: "opencode-mail", name: "OpenCode Mail", role: "Traitement & Synthèse Messagerie", sens: "Confidentiel", llm: "Local GPU Strict", img: "assets/opencode-mail.jpg" },
       { id: "agent-news-curator", name: "News Curator", role: "Récupération & Synthèse de News Tech/IA/Sécu", sens: "Public", llm: "Cloud API (Pylos)", img: "assets/agent-news-curator.svg" },
       { id: "agent-security-posture", name: "Security Posture & Trivy", role: "Posture Sécurité, Failles CIS & Scan Trivy", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-security-posture.svg" },
+      { id: "agent-finops", name: "FinOps Controller", role: "Contrôle Budget, Tokens & Frugalité LLM", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-finops.svg" },
       { id: "worker-google", name: "Worker Google", role: "Recherche & Veille Externe", sens: "Public", llm: "Cloud API (Pylos)", img: "assets/worker-google.jpg" }
     ];
 
@@ -832,9 +833,9 @@
         },
         {
           cls: "",
-          label: "Agents ODI",
-          val: LIVE.state === "ok" ? String(LIVE.agents.length) : String(AGENTS.length),
-          sub: LIVE.state === "ok" ? "Enregistrés auprès d'Amaraki" : "Catalogue de référence (10 agents)"
+          label: "Agents Spécialistes",
+          val: LIVE.state === "ok" ? String(LIVE.agents.length) : `${AGENTS.length}+`,
+          sub: LIVE.state === "ok" ? "Enregistrés auprès d'Amaraki (extensible)" : "Catalogue extensible (création Business)"
         },
         {
           cls: "violet",
