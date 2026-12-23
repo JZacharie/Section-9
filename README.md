@@ -22,8 +22,10 @@
 
 | Dossier / Fichier | Description |
 |---|---|
-| [`site/index.html`](site/index.html) | **Site interactif 3D Section 9** (`https://section9.p.zacharie.org`) — portail Three.js Cyberpunk (10 slides : Bridge, Vue, Acteurs, Agents, Flux, Règles, Roadmap, Plan, Sécurité, Revue) avec télémétrie live. |
-| [`site/status.html`](site/status.html) | **Page de Status Section 9** — suivi en temps réel des services plateforme (`Amaraki`, `Pylos`, `Mnemosyne`, `Kusanagi`, `Togusa`, `Iris`, `Moshi`, `OpenObserve`, `Vault`), de l'escouade des 9 agents ODI et des 4 phases (avec repli snapshot explicite hors SSO). |
+| [`site/index.html`](site/index.html) | **Site interactif 3D — Mode Cyberpunk** (`https://jzacharie.github.io/Section-9/`) — portail Three.js (10 slides : Bridge, Vue, Acteurs, Agents, Flux, Règles, Roadmap, Plan, Sécurité, Revue) avec télémétrie live. |
+| [`site/factory.html`](site/factory.html) | **Site Pro — Software Factory** (`https://jzacharie.github.io/Section-9/factory.html`) — version directionnelle (charte Pierre & Terracotta `#A64B2A` / Vert `#1F5E4A`) présentant l'organisation de l'usine en 4 plans, le cycle interactif BMAD → Run H24, l'escouade des 9 spécialistes et le RAG hybride 4-bases. |
+| [`site/status.html`](site/status.html) | **Page de Status Section 9** (`https://jzacharie.github.io/Section-9/status.html`) — suivi en temps réel des services plateforme (`Amaraki`, `Pylos`, `Mnemosyne`, `Kusanagi`, `Togusa`, `Iris`, `Moshi`, `OpenObserve`, `Vault`), de l'escouade des 9 agents ODI et des 4 phases (avec repli snapshot explicite hors SSO). |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | **CI GitHub Pages** — déploie automatiquement les 3 vues (`index.html`, `factory.html`, `status.html`) à chaque push sur `main`. |
 | [`presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx`](presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx) | **Présentation Décideurs (PPTX)** — vision Agentic Talent & Squad OS, cycle BMAD → Software Factory → Run H24 SRE, 5 piliers et feuille de route en 4 phases. |
 | [`presentations/Section9_Architecture_Cyberpunk.pptx`](presentations/Section9_Architecture_Cyberpunk.pptx) | **Présentation Architecture Section 9 (PPTX)** — vue d'ensemble 5 couches, acteurs, agents éphémères, flux de sécurité et gouvernance. |
 | [`docs/Plan_Action_Agentic_Talent_Squad_OS.md`](docs/Plan_Action_Agentic_Talent_Squad_OS.md) | Document de synthèse décideurs (diagnostic, 5 piliers d'architecture cible, feuille de route Phases 1–4, arbitrages). |
@@ -67,17 +69,24 @@ Déployée sur un cluster **Kubernetes** (`jo3`) avec Namespaces isolés (`Stand
 
 ---
 
-## Prévisualisation locale
+## Site en ligne (GitHub Pages) & Prévisualisation locale
 
-Pour ouvrir le site interactif 3D et la page de status en local :
+Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publie automatiquement le dossier `site/` sur GitHub Pages :
+
+- **Mode Cyberpunk 3D :** `https://jzacharie.github.io/Section-9/`
+- **Mode Pro Software Factory (Pierre & Terracotta) :** `https://jzacharie.github.io/Section-9/factory.html`
+- **Page de Status Section 9 :** `https://jzacharie.github.io/Section-9/status.html`
+- **Status global du cluster `jo3` :** [JZacharie/jo3-status](https://github.com/JZacharie/jo3-status)
+
+Pour prévisualiser en local :
 
 ```bash
 python -m http.server 8080 --directory site
 ```
 
-- **Site 3D Section 9 :** `http://localhost:8080/index.html`
-- **Page de Status Section 9 :** `http://localhost:8080/status.html`
-- **Status global du cluster `jo3` :** [JZacharie/jo3-status](https://github.com/JZacharie/jo3-status)
+- `http://localhost:8080/index.html` (Cyberpunk 3D)
+- `http://localhost:8080/factory.html` (Software Factory Pro)
+- `http://localhost:8080/status.html` (Status Live)
 
 ---
 
