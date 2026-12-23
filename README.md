@@ -52,12 +52,14 @@ Editable sources with Kubernetes icons:
 
 ## Current Progress (as of 2026-12-23 · ~80% Operational)
 
-| Phase | Progress | Key Completed Milestones | Next Step |
+**Master Tracking EPIC:** [JZacharie/Section-9#1](https://github.com/JZacharie/Section-9/issues/1) · **Master Test Plan V1:** [`docs/TEST_PLAN_V1.md`](docs/TEST_PLAN_V1.md)
+
+| Phase | Progress | Key Completed Milestones | Next Step & Tracking Issue |
 |---|---:|---|---|
-| **Phase 1 — Security Core & Zero-Bypass** | **90%** | `readOnlyRootFilesystem` + drop ALL caps (`Amaraki #90`), Zero-Trust NetworkPolicies & PG 18.7 / Traefik 43.3 / ArgoCD 3.6 (`jo3`), Sovereign `llama3.1:8b` (`ctx16384`) in Ollama & Pylos, Secret-Guard | Generalize ephemeral Vault leases across 100% of namespaces |
-| **Phase 2 — Talent Broker & Skills Factory** | **70%** | Model catalog, precalc cost API & selector UI (`Amaraki #92-93`), code graph context & live agent map (`#87-89`), `agent-ishikawa`, Proxmox updater & Kusanagi tech-scout | Versioned Skills Factory registry & per-mission ephemeral virtual keys |
-| **Phase 3 — 4-DB Hybrid RAG & ACL** | **55%** | 4 stores live (Qdrant, Graph, PG 18.7, Redis), Mnemosyne `/api/search` limits & benchmark (`#73, #76`), per-agent memory compaction (`amaraki-agent-memory`) | Strict upstream ACL/RBAC enforcement on all 4 stores & Graph auto-sync |
-| **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | **65%** | **Moshi BMAD interview workflow** & executive reports in `Togusa` (23/12), multi-stage OTLP tracing, OpenObserve RUM & AI/CO2 FinOps dashboard, dedicated `Moshi` repo | Automated HR post-mission scoring & Skills Factory self-tuning loop |
+| **Phase 1 — Security Core & Zero-Bypass** | **90%** | `readOnlyRootFilesystem` + drop ALL caps (`Amaraki #90`), Zero-Trust NetworkPolicies & PG 18.7 / Traefik 43.3 / ArgoCD 3.6 (`jo3`), Sovereign `llama3.1:8b` (`ctx16384`) in Ollama & Pylos, Secret-Guard | [jo3#465](https://github.com/JZacharie/jo3/issues/465) (`T-P1-01..05`) |
+| **Phase 2 — Talent Broker & Skills Factory** | **70%** | Model catalog, precalc cost API & selector UI (`Amaraki #92-93`), code graph context & live agent map (`#87-89`), `agent-ishikawa`, Proxmox updater & Kusanagi tech-scout | [Pylos#299](https://github.com/JZacharie/Pylos/issues/299) · [Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) (`T-P2-01..08`) |
+| **Phase 3 — 4-DB Hybrid RAG & ACL** | **55%** | 4 stores live (Qdrant, Graph, PG 18.7, Redis), Mnemosyne `/api/search` limits & benchmark (`#73, #76`), per-agent memory compaction (`amaraki-agent-memory`) | [Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) (`T-P3-01..04`) |
+| **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | **65%** | **Moshi BMAD interview workflow** & executive reports in `Togusa` (23/12), multi-stage OTLP tracing, OpenObserve RUM & AI/CO2 FinOps dashboard, dedicated `Moshi` repo | [Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) · [Togusa#7](https://github.com/JZacharie/Togusa/issues/7) (`T-P4-01..07`) |
 
 ---
 
@@ -87,7 +89,8 @@ Editable sources with Kubernetes icons:
 | [`presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx`](presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx) | **Executive Deck (PPTX)** — Agentic Talent & Squad OS vision, BMAD → 24/7 SRE lifecycle, 5 pillars, and 4-phase roadmap. |
 | [`presentations/Section9_Architecture_Cyberpunk.pptx`](presentations/Section9_Architecture_Cyberpunk.pptx) | **Section 9 Architecture Deck (PPTX)** — 5-layer overview, actors, security flows, and governance. |
 | [`docs/Plan_Action_Agentic_Talent_Squad_OS.md`](docs/Plan_Action_Agentic_Talent_Squad_OS.md) | Executive action plan & target architecture reference. |
-| [`docs/ACTION_PLAN.md`](docs/ACTION_PLAN.md) | Post-Waves 1–4 deployment plan and live telemetry integration. |
+| [`docs/TEST_PLAN_V1.md`](docs/TEST_PLAN_V1.md) | **Master V1 Test Plan** — 22 structured test cases (`T-P1-01` → `T-E2E-02`) covering Security, Zero-Egress, FinOps, Skills Factory, ACL RAG, 24/7 SRE & E2E validation. |
+| [`docs/ACTION_PLAN.md`](docs/ACTION_PLAN.md) | V1 Production Readiness roadmap (80% → 100%) linked to EPIC `#1` and component issues. |
 | [`docs/REVIEW-PROJETS-2026-11-29.md`](docs/REVIEW-PROJETS-2026-11-29.md) | Technical review of ecosystem repositories (CI/CD, test coverage, security). |
 | [`docs/architecture/section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) | **Editable Excalidraw — Software Factory** — SDLC & Governance (BMAD → Run 24/7) with embedded SVG icons. |
 | [`docs/architecture/section9-k8s-technical.excalidraw`](docs/architecture/section9-k8s-technical.excalidraw) | **Editable Excalidraw — Technical Principle (K8s / Pods)** — Cluster `jo3`, Namespaces, Jobs, NetworkPolicies, GPU Node & 4-DB RAG with 27 embedded Kubernetes icons. |
