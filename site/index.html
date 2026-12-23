@@ -326,7 +326,7 @@
     }
     .plane-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 14px;
     }
     .unit-card {
@@ -336,16 +336,18 @@
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
     .unit-name {
       font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 15.5px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .unit-role {
@@ -433,10 +435,9 @@
     }
 
     .lifecycle-layout {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 24px;
-      align-items: start;
     }
     .step-tabs {
       display: flex;
@@ -517,7 +518,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 20px;
+      width: 100%;
     }
     .diagram-frame img {
       width: 100%;
@@ -527,9 +529,10 @@
       border: 1px solid var(--stone-soft);
     }
     .diagram-caption {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--ink-muted);
-      margin-top: 10px;
+      margin-top: 12px;
+      text-align: center;
     }
 
     /* Squad Roster */
@@ -820,7 +823,7 @@
                 <p class="unit-desc">Valide la valeur fonctionnelle en pré-production et planifie la fenêtre de bascule (Canary / Blue-Green) avec plan de repli.</p>
               </div>
               <div class="unit-card">
-                <div class="unit-name">Interrogation Directe &amp; Statuts <span class="tag blue">Contexte Utilisateur</span></div>
+                <div class="unit-name">Interrogation Directe &amp; Statuts <span class="tag blue">Utilisateur</span></div>
                 <div class="unit-role">Passerelle Voix entre BMAD &amp; Observabilité</div>
                 <p class="unit-desc">Permet à l'utilisateur d'interroger directement l'état et les statuts de la plateforme sans déclencher de changement de code. Les constats pertinents servent de base pour alimenter l'amélioration globale (BMAD).</p>
                 <div class="unit-repo">
@@ -998,16 +1001,16 @@
         </div>
 
         <div class="lifecycle-layout">
-          <div>
-            <div class="step-tabs" id="stepTabs"></div>
-            <div class="step-detail" id="stepDetail"></div>
-          </div>
-
           <div class="diagram-frame">
             <img src="assets/cycle_agentic_bmad_sre.jpg" alt="Cycle Agentic Complet : BMAD, Software Factory et Run H24 SRE" />
             <div class="diagram-caption">
               <strong>Flux complet :</strong> de l'interview BMAD à la boucle Post-Mortem / L&amp;D en production, avec points d'arbitrage humains explicites.
             </div>
+          </div>
+
+          <div>
+            <div class="step-tabs" id="stepTabs"></div>
+            <div class="step-detail" id="stepDetail"></div>
           </div>
         </div>
       </div>
