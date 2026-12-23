@@ -334,6 +334,8 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
     }
     .unit-name {
       font-family: 'Bricolage Grotesque', sans-serif;
@@ -355,6 +357,25 @@
     .unit-desc {
       font-size: 13.5px;
       color: var(--ink-muted);
+    }
+    .unit-repo {
+      margin-top: auto;
+      padding-top: 10px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .unit-repo a {
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     /* Concept Split: Competency vs Skill */
@@ -809,29 +830,49 @@
             </div>
             <div class="plane-grid">
               <div class="unit-card">
-                <div class="unit-name">Amaraki <span class="tag blue">RH / Lead</span></div>
+                <div class="unit-name">Orchestrateur RH &amp; Missions <span class="tag blue">RH / Lead</span></div>
                 <div class="unit-role">Talent Broker &amp; Engagement Lead</div>
                 <p class="unit-desc">Tient le registre des capacités, émet le contrat de mission, injecte les skills versionnés (Skills Factory), orchestre les Jobs éphémères (Kubernetes ou FaaS) et porte le gate humain Slack.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Amaraki" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Amaraki</a>
+                </div>
               </div>
               <div class="unit-card">
-                <div class="unit-name">AI Gateway (Pylos) <span class="tag orange">FinOps / PII</span></div>
-                <div class="unit-role">LLM Router &amp; Anti-Exfiltration Gateway</div>
+                <div class="unit-name">Passerelle IA &amp; FinOps <span class="tag orange">AI Gateway</span></div>
+                <div class="unit-role">LLM Router &amp; Anti-Exfiltration PII</div>
                 <p class="unit-desc">Inspecte chaque requête, garantit 0 % d'exfiltration PII, route vers 2× GPU locaux souverains (Ollama / vLLM) ou API Cloud sous plafond FinOps, et gère les clés virtuelles éphémères.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Pylos" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Pylos</a>
+                </div>
               </div>
               <div class="unit-card">
-                <div class="unit-name">Mnemosyne <span class="tag green">RAG / Règles</span></div>
-                <div class="unit-role">Connaissance &amp; Organisation de l'Entreprise</div>
+                <div class="unit-name">Connaissance d'Entreprise <span class="tag green">RAG / ACL</span></div>
+                <div class="unit-role">Mémoire, Organisation &amp; Règles Métier</div>
                 <p class="unit-desc">Unifie la connaissance et l'organisation de l'entreprise (ADR, règles métier, piste d'audit immuable) via le RAG hybride 4-bases sous filtrage ACL/RBAC strict.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Mnemosyne" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Mnemosyne</a>
+                </div>
               </div>
               <div class="unit-card">
-                <div class="unit-name">Skill Builder &amp; Formation <span class="tag green">Frugalité</span></div>
-                <div class="unit-role">Skills Factory · Calibration des Agents</div>
+                <div class="unit-name">Usine à Skills &amp; Formation <span class="tag green">Frugalité</span></div>
+                <div class="unit-role">Skill Builder · Calibration des Agents</div>
                 <p class="unit-desc">Permet au Business de créer et former de nouveaux spécialistes (ex. Placement Financier, Marketing, Formation) calibrés pour être efficaces et frugaux en tokens selon la puissance réellement nécessaire.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Section-9" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Skills Factory</a>
+                </div>
               </div>
               <div class="unit-card">
-                <div class="unit-name">Togusa <span class="tag">Cockpit</span></div>
-                <div class="unit-role">Supervision PRs, Issues &amp; Planning</div>
-                <p class="unit-desc">Offre la vue opérationnelle des tickets, revues de Pull Requests et validations humaines avant promotion.</p>
+                <div class="unit-name">Cockpit PRs &amp; Planning <span class="tag">Cockpit</span></div>
+                <div class="unit-role">Supervision Tickets &amp; Validation Humaine</div>
+                <p class="unit-desc">Offre la vue opérationnelle des tickets, revues de Pull Requests et validations humaines avant promotion en pré-production ou production.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Togusa" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Togusa</a>
+                </div>
               </div>
             </div>
           </div>
@@ -854,9 +895,16 @@
                 <p class="unit-desc">Blocage strict d'egress Internet par NetworkPolicies ; inférence exclusivement routée vers les GPU locaux souverains.</p>
               </div>
               <div class="unit-card">
-                <div class="unit-name">Iris &amp; Moshi <span class="tag">Interfaces</span></div>
-                <div class="unit-role">Interaction Vocale Full-Duplex Locale</div>
-                <p class="unit-desc">Déclenchement vocal des missions Section 9 et restitution audio souveraine sur GPU local.</p>
+                <div class="unit-name">Interface Vocale Souveraine <span class="tag">Interfaces</span></div>
+                <div class="unit-role">Interaction Full-Duplex Locale (TTS / STT)</div>
+                <p class="unit-desc">Déclenchement vocal des missions Section 9 et restitution audio souveraine exécutée sur GPU local.</p>
+                <div class="unit-repo">
+                  <span>Codes projets</span>
+                  <span>
+                    <a href="https://github.com/JZacharie/Iris" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Iris</a> ·
+                    <a href="https://github.com/JZacharie/Moshi" target="_blank" rel="noopener">Moshi</a>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -869,19 +917,31 @@
             </div>
             <div class="plane-grid">
               <div class="unit-card">
-                <div class="unit-name">Kusanagi <span class="tag green">SRE H24</span></div>
+                <div class="unit-name">Supervision &amp; Agentic SRE <span class="tag green">SRE H24</span></div>
                 <div class="unit-role">Sonde Kubernetes &amp; Auto-Remédiation</div>
                 <p class="unit-desc">Observe la topologie cluster, expose <code>/api/section9/status</code>, recommande les modèles GPU et exécute les remédiations bornées.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Kusanagi" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Kusanagi</a>
+                </div>
               </div>
               <div class="unit-card">
-                <div class="unit-name">OpenObserve <span class="tag orange">OTLP</span></div>
-                <div class="unit-role">Télémétrie, Coûts FinOps &amp; Qualité</div>
+                <div class="unit-name">Télémétrie OTLP &amp; FinOps <span class="tag orange">OTLP</span></div>
+                <div class="unit-role">Traces, Coûts Tokens &amp; Qualité Logicielle</div>
                 <p class="unit-desc">Corrèle traces, tokens LLM, coûts, résultats de tests et linters par mission pour alimenter la notation RH / L&amp;D.</p>
+                <div class="unit-repo">
+                  <span>Socle Open Source</span>
+                  <a href="https://openobserve.ai" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> OpenObserve</a>
+                </div>
               </div>
               <div class="unit-card">
-                <div class="unit-name">Vault &amp; ExternalSecrets <span class="tag red">Zero-Trust</span></div>
-                <div class="unit-role">Secrets Éphémères par Mission</div>
+                <div class="unit-name">Coffre à Secrets Éphémères <span class="tag red">Zero-Trust</span></div>
+                <div class="unit-role">Baux Temporaires par Mission</div>
                 <p class="unit-desc">Baux temporaires alignés sur la durée du Job K8s, zéro secret statique en clair dans les dépôts ou manifests.</p>
+                <div class="unit-repo">
+                  <span>Socle Open Source</span>
+                  <a href="https://openbao.org" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vault / OpenBao</a>
+                </div>
               </div>
             </div>
           </div>
