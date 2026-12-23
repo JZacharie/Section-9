@@ -6,39 +6,39 @@
   <title>Section 9 — Software Factory Agentique · Organisation &amp; Architecture</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      /* Charte Frugale : Pierre, Terracotta & Vert #1F5E4A */
+      /* Charte Frugale : Pierre, Terracotta & Vert #1F5E4A (contrastes WCAG AA) */
       --stone-bg: #F3EEE7;
       --stone-soft: #E8E0D5;
       --surface: #FFFDFA;
       --border: #D3C8BA;
       --ink: #26221F;
-      --ink-muted: #635A52;
+      --ink-muted: #524A43;
       --slate: #4A525A;
 
       /* Dominantes */
-      --terracotta: #A64B2A;
+      --terracotta: #943E20;
       --terracotta-dark: #75311B;
       --terracotta-tint: #F6E8E2;
-      --green: #1F5E4A;
+      --green: #1A5240;
       --green-tint: #E5F0EC;
 
-      /* Highlights parcimonieux (signaux clés) */
-      --blue: #2C5E8A;
+      /* Highlights parcimonieux (signaux clés — WCAG AA >= 4.5:1) */
+      --blue: #224C72;
       --blue-tint: #E6EFF6;
-      --orange: #C8641E;
+      --orange: #94430E;
       --orange-tint: #F9EDE3;
-      --red: #9E2A2B;
+      --red: #8F2223;
       --red-tint: #F7E7E7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--stone-bg);
       color: var(--ink);
       font-size: 15px;
@@ -50,7 +50,7 @@
     a:hover { color: var(--terracotta-dark); text-decoration: underline; }
 
     code, .mono {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.9em;
     }
 
@@ -84,7 +84,7 @@
     .brand-mark {
       background: var(--terracotta);
       color: var(--surface);
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 700;
       font-size: 14px;
       padding: 8px 12px;
@@ -92,7 +92,7 @@
       letter-spacing: 0.06em;
     }
     .brand-name {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: var(--ink);
@@ -183,7 +183,7 @@
     section:last-of-type { border-bottom: none; }
 
     .section-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 12.5px;
       font-weight: 600;
       text-transform: uppercase;
@@ -192,7 +192,7 @@
       margin-bottom: 8px;
     }
     .section-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 28px;
       font-weight: 700;
       color: var(--ink);
@@ -218,7 +218,7 @@
       align-items: start;
     }
     .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 38px;
       font-weight: 700;
       line-height: 1.15;
@@ -246,18 +246,17 @@
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--terracotta);
       border-radius: 8px;
       padding: 18px 20px;
     }
-    .kpi-card.green { border-left-color: var(--green); }
-    .kpi-card.blue { border-left-color: var(--blue); }
-    .kpi-card.orange { border-left-color: var(--orange); }
+    .kpi-card.green .kpi-num { color: var(--green); }
+    .kpi-card.blue .kpi-num { color: var(--blue); }
+    .kpi-card.orange .kpi-num { color: var(--orange); }
     .kpi-num {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 28px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--terracotta);
       line-height: 1.1;
     }
     .kpi-label {
@@ -279,7 +278,7 @@
       gap: 6px;
       padding: 5px 10px;
       border-radius: 5px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--border);
@@ -305,10 +304,6 @@
       border-radius: 10px;
       padding: 22px 24px;
     }
-    .plane-box.human { border-top: 4px solid var(--terracotta); }
-    .plane-box.control { border-top: 4px solid var(--blue); }
-    .plane-box.exec { border-top: 4px solid var(--green); }
-    .plane-box.ops { border-top: 4px solid var(--slate); }
 
     .plane-head {
       display: flex;
@@ -321,7 +316,7 @@
       border-bottom: 1px solid var(--stone-soft);
     }
     .plane-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 18px;
       font-weight: 700;
       color: var(--ink);
@@ -341,7 +336,7 @@
       padding: 16px 18px;
     }
     .unit-name {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 15.5px;
       font-weight: 700;
       color: var(--ink);
@@ -376,7 +371,7 @@
       padding: 18px 20px;
     }
     .split-card h4 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 15.5px;
       margin-bottom: 6px;
       color: var(--ink);
@@ -400,14 +395,14 @@
       padding: 18px 20px;
     }
     .invariant-num {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--green);
       margin-bottom: 6px;
     }
     .invariant-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 16px;
       margin-bottom: 6px;
     }
@@ -434,7 +429,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-muted);
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -457,7 +452,7 @@
       padding: 24px;
     }
     .step-detail h3 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 20px;
       margin-bottom: 14px;
       color: var(--ink);
@@ -475,7 +470,7 @@
       padding: 12px 14px;
     }
     .kv-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-muted);
@@ -566,13 +561,13 @@
       flex-shrink: 0;
     }
     .agent-name {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 15.5px;
       font-weight: 700;
       color: var(--ink);
     }
     .agent-id {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
       color: var(--ink-muted);
     }
@@ -603,7 +598,7 @@
       padding: 18px 20px;
     }
     .rag-card h4 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 16px;
       margin: 8px 0 6px;
     }
@@ -630,7 +625,7 @@
       border-bottom: 1px solid var(--stone-soft);
     }
     th {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -654,7 +649,7 @@
       gap: 10px;
     }
     .phase-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 16.5px;
       color: var(--ink);
     }
