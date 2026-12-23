@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="28" fill="#261A18"/>
+  <rect x="14" y="14" width="228" height="228" rx="20" fill="none" stroke="#943E20" stroke-width="4"/>
+  <path d="M128 46 L190 70 V120 C190 156 164 182 128 194 C92 182 66 156 66 120 V70 Z" fill="#943E20"/>
+  <path d="M128 60 L176 78 V118 C176 146 156 167 128 178 C100 167 80 146 80 118 V78 Z" fill="#26221F"/>
+  <path d="M104 120 L121 137 L154 102" fill="none" stroke="#1F5E4A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="128" y="222" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#F3EEE7">TRIVY · CIS</text>
+</svg>

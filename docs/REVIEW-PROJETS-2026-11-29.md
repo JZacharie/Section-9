@@ -1,6 +1,6 @@
 # Revue des projets — Section 9 · 29/11/2026
 
-> Périmètre : amaraki, kusanagi, mnemosyne, pylos, iris, moshi, jo3, leclerc-mcp, alexa-mcp.
+> Périmètre : amaraki, kusanagi, mnemosyne, pylos, iris, moshi, jo3, alexa-mcp.
 > Sources : API GitHub (issues, workflow runs, logs de jobs), dépôts locaux `E:\git\JZacharie`, plan d'action `section9-architecture/ACTION_PLAN.md`.
 
 ## 0. Résumé exécutif
@@ -8,7 +8,7 @@
 | # | Constat | Gravité |
 |---|---|---|
 | 1 | **`main` de Pylos vert** : la course SQLite dans `section9_sit.rs` a été corrigée (commit `63a57e5`, run `46828197258` success le 02/12). | **Résolu** |
-| 2 | **`cargo test` ajouté aux workflows CI** : Amaraki (`52/52` local), Kusanagi (`29/29` lib local), Mnemosyne (`51/51` local + suppression auto-commit), leclerc-mcp et alexa-mcp (en attente de push). | **Corrigé (à pousser)** |
+| 2 | **`cargo test` ajouté aux workflows CI** : Amaraki (`52/52` local), Kusanagi (`29/29` lib local), Mnemosyne (`51/51` local + suppression auto-commit) et alexa-mcp (en attente de push). | **Corrigé (à pousser)** |
 | 3 | **Auth inférence appliquée dans Pylos** : `virtual_key_middleware` respecte désormais `server.enforce_auth_on_inference` (`true` dans `jo3`) et rejette en `401` sans Virtual Key (validé par `section9_sit.rs`). | **Corrigé (à pousser)** |
 | 4 | **SIT `jo3` réel** : `section9-sit.yml` exécute désormais des sondes HTTP sur `mnemosyne`, `amaraki`, `kusanagi`, `pylos` (incl. rejet `401` sur `/v1/chat/completions`) et `moshi`. | **Corrigé (à pousser)** |
 | 5 | **Traçabilité mise à jour** : EPIC Amaraki#17 mis à jour (`#12`–`#15`, `#10`, `jo3#100`, `Pylos#243`, `#244` cochés). Reste `#16` (quota image) et `Pylos#47` ouverte. | **Corrigé (GitHub)** |
@@ -16,7 +16,7 @@
 ## 1. Méthode et limites
 
 - **Pas de GitLab** : `gitlab.zacharie.org`, `gitlab.p.zacharie.org` et `git.zacharie.org` répondent tous `503 no available server` (Traefik sans backend). Les 13 dépôts du workspace pointent vers `github.com/JZacharie/*` ; le seul `.gitlab-ci.yml` est un vestige dans Kusanagi. La revue a donc été faite sur **GitHub Actions**, qui est le vrai CI de l'écosystème.
-- **Dépôts privés** : `jo3`, `Moshi` et `leclerc-mcp` ne sont pas lisibles avec le token disponible (404) → analysés en local, sans accès à leurs issues ni à leurs runs.
+- **Dépôts privés** : `jo3` et `Moshi` ne sont pas lisibles avec le token disponible (404) → analysés en local, sans accès à leurs issues ni à leurs runs.
 - **Sandbox** : `cargo`, `git`, `kubectl` et le navigateur headless sont bloqués (`spawn EPERM`). Aucun test n'a pu être exécuté localement et aucun état cluster n'a pu être constaté : les constats « code » sont statiques, les constats « pipeline » viennent des logs GitHub.
 
 ## 2. État des pipelines (dernier run par dépôt)
@@ -30,7 +30,6 @@
 | Iris | 29/11 07:58 (`fb9c694`) | ✅ success (échec 07:25 corrigé) | ✅ `cargo test --workspace` | 5 workflows : PR tests, CI, Android APK, promote, Secret-Guard |
 | Moshi | — (privé) | — | ✅ `pytest` (2 tests) | 1 workflow : pytest + docker, **sans Secret-Guard** |
 | jo3 | — (privé) | — | ❌ | 8 workflows : secret-guard, gitleaks, audit secrets, status page, auto-labeler, anti-simplification, `section9-sit` (faible) |
-| leclerc-mcp | — (privé) | — | ❌ aucun | docker + Secret-Guard |
 | alexa-mcp | 26/11 (`f35365b`) | ✅ success | ❌ aucun | docker + Secret-Guard |
 
 **Chronologie du 29/11** : 06:52 Mnemosyne rouge → 07:25 Iris rouge → 07:58 Mnemosyne et Iris reverdissent → 14:16–16:34 fermeture des issues P0/P1/P2 → **16:32 Pylos repasse rouge** et y reste.
@@ -68,7 +67,6 @@ Mnemosyne (06:52) et Iris (07:25) ont eu un run rouge le même jour, corrigé da
 | Amaraki | 49 | 0 | **49** |
 | Kusanagi | 340 | 0 | **340** |
 | Mnemosyne | 47 | 0 | **47** |
-| leclerc-mcp | 27 | 0 | **27** |
 | alexa-mcp | 14 | 0 | **14** |
 | Pylos | 189 | 189 | 0 |
 | Iris | 34 | 34 | 0 |
@@ -78,7 +76,7 @@ Détails :
 - **Amaraki** (`build.yml`) ne fait que `docker/build-push-action`. Ni `fmt`, ni `clippy`, ni `cargo test`. Le seul garde-fou est `anti-simplification.yml` (PR) + `secret-guard.yml`. C'est l'orchestrateur qui décide quel agent agit : c'est le dépôt qui mérite le plus de tests automatisés, il en a le moins.
 - **Kusanagi** (`build.yml`) : le commentaire ligne 31 annonce « exécution parallèle des tests, linter et audit » mais le job `fast-check` ne lance que `clippy`, `cargo check` et `cargo audit`. Les 340 tests existent mais ne tournent jamais.
 - **Mnemosyne** (`ci.yml`) : `cargo fmt --all` (auto-fix) + `clippy`. Le fmt auto-commité masque les erreurs de format au lieu de les signaler ; le job a `permissions: contents: write` sur `main`.
-- **leclerc-mcp / alexa-mcp** : `docker.yml` compile l'image, ne lance jamais `cargo test`.
+- **alexa-mcp** : `docker.yml` compile l'image, ne lance jamais `cargo test`.
 
 **Risque concret** : une régression de comportement (Gatekeeper, routage Mnemosyne, budget) passe en production sans qu'un seul test ne l'ait vue. La couverture affichée par Kusanagi (`manual-coverage.yml`, déclenchement manuel) n'est pas un contrôle.
 
@@ -138,7 +136,7 @@ Détails :
 - **Faiblesses** : `section9-sit.yml` est un **faux SIT** (YAML + POST décision) ; 1 561 fichiers dont `Disabled/` (bruit de recherche) ; le vrai SIT est dans Pylos.
 - **Action** : soit renommer le workflow en `gitops-validation`, soit le faire appeler réellement `/health`, `/api/agents`, `/api/v1/fleet/status` sur le cluster et échouer si un endpoint ne répond pas.
 
-### leclerc-mcp / alexa-mcp — serveurs MCP
+### alexa-mcp — serveur MCP
 - **Forces** : périmètre court, Secret-Guard, images Docker.
 - **Faiblesses** : tests jamais lancés ; pas de Renovate.
 - **Action** : ajouter `cargo test` dans `docker.yml` (une étape, avant le build).
@@ -148,12 +146,12 @@ Détails :
 | Prio | Action | Critère de sortie | Effort |
 |---|---|---|---|
 | **P0** | Valider le correctif `section9_sit.rs` et repasser `main` vert | run Pylos `02 · Main` success + image poussée | 10 min |
-| **P0** | Ajouter `cargo test` (+ `fmt --check`, `clippy`) aux CI Amaraki, Kusanagi, Mnemosyne, leclerc-mcp, alexa-mcp | job PR requis, rouge si un test casse | ½ j |
+| **P0** | Ajouter `cargo test` (+ `fmt --check`, `clippy`) aux CI Amaraki, Kusanagi, Mnemosyne, alexa-mcp | job PR requis, rouge si un test casse | ½ j |
 | **P1** | Trancher l'auth de `/v1/chat/completions` (clé obligatoire hors loopback, ou quota anonyme explicite) | SIT-4 de Pylos#243 rejoué et vert | ½ j |
 | **P1** | Remplacer le faux SIT jo3 par des appels réels (health + agents + fleet + briefing) | workflow rouge si un endpoint tombe | 2 h |
 | **P1** | Arrêter l'auto-commit Mnemosyne sur `main` | `permissions: contents: read`, `fmt --check` | 1 h |
 | **P2** | Mettre à jour EPIC Amaraki#17 et re-prioriser Pylos#47 | cases cochées, #47 planifiée ou fermée | 30 min |
-| **P2** | Secret-Guard sur Moshi + Renovate sur Amaraki/Iris/leclerc-mcp/alexa-mcp | workflows présents | 2 h |
+| **P2** | Secret-Guard sur Moshi + Renovate sur Amaraki/Iris/alexa-mcp | workflows présents | 2 h |
 
 ## 9. Annexe — métriques
 
@@ -165,7 +163,6 @@ Détails :
 | Pylos | 605 | 131 | 35 783 | 3 804 | 189 | 0 | 20 (statiques) | 64 |
 | Iris | 145 | 30 | 10 496 | 0 | 34 | 0 | 0 | 5 |
 | Moshi | 8 | 0 | 921 (Python) | — | 2 | — | — | 1 |
-| leclerc-mcp | 89 | 16 | 3 892 | 0 | 27 | 0 | 2 | 4 |
 | alexa-mcp | 92 | 9 | 1 946 | 0 | 14 | 0 | 3 | 4 |
 
 \* Kusanagi : 377 `unwrap`/`expect` supplémentaires dans `tests/` (tests d'intégration à la racine, hors `src/`).

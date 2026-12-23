@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="28" fill="#172A3A"/>
+  <rect x="14" y="14" width="228" height="228" rx="20" fill="none" stroke="#2C5E8A" stroke-width="4"/>
+  <rect x="48" y="54" width="160" height="122" rx="12" fill="#224C72"/>
+  <rect x="64" y="72" width="66" height="16" rx="4" fill="#F3EEE7"/>
+  <rect x="64" y="98" width="128" height="10" rx="4" fill="#D3C8BA"/>
+  <rect x="64" y="118" width="112" height="10" rx="4" fill="#D3C8BA"/>
+  <rect x="64" y="138" width="84" height="10" rx="4" fill="#A64B2A"/>
+  <circle cx="172" cy="80" r="10" fill="#1F5E4A"/>
+  <text x="128" y="212" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#F3EEE7">NEWS CURATOR</text>
+</svg>

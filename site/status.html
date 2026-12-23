@@ -694,7 +694,8 @@
       { id: "antigravity-cli", name: "Antigravity CLI", role: "Automatisation & Outillage DevOps", sens: "Standard", llm: "Hybride (Pylos)", img: "assets/antigravity-cli.jpg" },
       { id: "antigravity-pr-updater", name: "PR Updater", role: "Maintenance Branches, Rebases & Docs", sens: "Standard", llm: "Cloud / Local", img: "assets/antigravity-pr-updater.jpg" },
       { id: "opencode-mail", name: "OpenCode Mail", role: "Traitement & Synthèse Messagerie", sens: "Confidentiel", llm: "Local GPU Strict", img: "assets/opencode-mail.jpg" },
-      { id: "opencode-leclerc", name: "OpenCode Leclerc", role: "Connecteur MCP Spécialisé", sens: "Confidentiel", llm: "Local GPU Strict", img: "assets/opencode-leclerc.jpg" },
+      { id: "agent-news-curator", name: "News Curator", role: "Récupération & Synthèse de News Tech/IA/Sécu", sens: "Public", llm: "Cloud API (Pylos)", img: "assets/agent-news-curator.svg" },
+      { id: "agent-security-posture", name: "Security Posture & Trivy", role: "Posture Sécurité, Failles CIS & Scan Trivy", sens: "Sensible", llm: "Local GPU (Pylos)", img: "assets/agent-security-posture.svg" },
       { id: "worker-google", name: "Worker Google", role: "Recherche & Veille Externe", sens: "Public", llm: "Cloud API (Pylos)", img: "assets/worker-google.jpg" }
     ];
 
@@ -833,7 +834,7 @@
           cls: "",
           label: "Agents ODI",
           val: LIVE.state === "ok" ? String(LIVE.agents.length) : String(AGENTS.length),
-          sub: LIVE.state === "ok" ? "Enregistrés auprès d'Amaraki" : "Catalogue de référence (9 agents)"
+          sub: LIVE.state === "ok" ? "Enregistrés auprès d'Amaraki" : "Catalogue de référence (10 agents)"
         },
         {
           cls: "violet",

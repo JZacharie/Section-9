@@ -20,11 +20,6 @@ HAIR = {
 }
 
 AGENTS = {
-    "opencode-leclerc": dict(
-        name="BORMA", sub="OPENCODE-LECLERC // SUPPLY OFFICER",
-        accent="#00ff88", accent2="#00f0ff", bg="#031a12", skin="#a77b5c",
-        hair="buzz", hair_fill="#1a1f1c", jacket="#0b1612",
-        gear="visor", panels="cart"),
     "antigravity-pr-updater": dict(
         name="ISHIKAWA", sub="ANTIGRAVITY-PR-UPDATER // PR INTELLIGENCE",
         accent="#a855f7", accent2="#ff007f", bg="#180b2c", skin="#b48766",
@@ -72,11 +67,6 @@ def panel(x, y, w, h, title, accent, lines, extra=""):
 
 
 def panels(kind, a, b):
-    if kind == "cart":
-        cart = (f'<path d="M{333} {120} h12 l8 26 h38 l8 -20 h-52" fill="none" stroke="{a}" stroke-width="3"/>'
-                f'<circle cx="360" cy="156" r="4" fill="{a}"/><circle cx="384" cy="156" r="4" fill="{a}"/>')
-        return (panel(320, 96, 128, 84, "LECLERC DRIVE", a, [70, 90, 54], cart) +
-                panel(30, 120, 104, 62, "PANIER", b, [60, 82, 44]))
     if kind == "git":
         g = (f'<path d="M352 128 V168 M352 140 Q372 140 372 156" fill="none" stroke="{a}" stroke-width="2.5"/>'
              f'<circle cx="352" cy="132" r="4" fill="{b}"/><circle cx="372" cy="156" r="4" fill="{a}"/><circle cx="352" cy="166" r="4" fill="{a}"/>')

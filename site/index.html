@@ -1002,7 +1002,7 @@
             <div class="tz-zone" style="border-color:rgba(255,0,127,0.5); border-left-color:var(--magenta);">
               <div class="tz-tag" style="color:var(--magenta)">Z0 · INTERNET / EXTERNE</div>
               <div class="tz-title" style="color:var(--magenta)">Clients &amp; canaux entrants</div>
-              <div class="tz-items"><b>Slack</b> (ordres), <b>GitHub</b> (CI/CD), <b>MCP distants</b> (Buzz, Leclerc, Google), navigateurs, <b>données clients</b>.</div>
+              <div class="tz-items"><b>Slack</b> (ordres), <b>GitHub</b> (CI/CD), <b>MCP distants</b> (Buzz, Flux News, Google), navigateurs, <b>données clients</b>.</div>
             </div>
             <div class="tz-barrier"><b>Barrière A</b> — Cloudflare Tunnel + WAF + SSO forward-auth (Traefik)</div>
             <div class="tz-zone" style="border-color:rgba(0,240,255,0.4); border-left-color:var(--cyan);">
@@ -1036,7 +1036,7 @@
           <div class="manga-panel" style="border-left-color:var(--amber)">
             <h3 class="h3t" style="color:var(--amber)"><i class="fa-solid fa-plug-circle-bolt"></i> GATEWAYS — DONNÉES EXTERNES CLIENTS</h3>
             <table class="tbl"><tbody>
-              <tr><td><b>leclerc-mcp</b><br/><span style="color:var(--muted)">Drive Leclerc</span></td><td style="color:var(--muted)">sortant</td><td><span class="tag-pill" style="color:var(--amber)">medium</span></td></tr>
+              <tr><td><b>trivy-operator</b><br/><span style="color:var(--muted)">Scan CVE &amp; CIS</span></td><td style="color:var(--muted)">interne</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
               <tr><td><b>alexa-mcp</b><br/><span style="color:var(--muted)">annonces vocales</span></td><td style="color:var(--muted)">sortant</td><td><span class="tag-pill" style="color:var(--amber)">medium</span></td></tr>
               <tr><td><b>kubernetes-mcp</b><br/><span style="color:var(--muted)">pilotage K8s</span></td><td style="color:var(--muted)">interne</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
               <tr><td><b>codebase-memory-mcp</b><br/><span style="color:var(--muted)">mémoire de code</span></td><td style="color:var(--muted)">interne</td><td><span class="tag-pill" style="color:var(--magenta)">high</span></td></tr>
@@ -1116,7 +1116,7 @@
         </div>
         <h2 class="section-title">REVUE TECHNIQUE : INCIDENTS, PIPELINES &amp; RECOMMANDATIONS</h2>
         <p style="font-size:12px; color:#c7dbf5; line-height:1.55;">
-          Périmètre : amaraki, kusanagi, mnemosyne, pylos, iris, moshi, jo3, leclerc-mcp, alexa-mcp.<br/>
+          Périmètre : amaraki, kusanagi, mnemosyne, pylos, iris, moshi, jo3, alexa-mcp.<br/>
           Sources : API GitHub (issues, workflow runs, logs de jobs), dépôts locaux — <a class="ref" href="https://github.com/JZacharie/Amaraki/issues/17" target="_blank">EPIC Amaraki#17</a>
         </p>
       </div>
@@ -1126,7 +1126,7 @@
         <h3 class="h3t" style="color:var(--amber);"><i class="fa-solid fa-triangle-exclamation"></i> RÉSUMÉ EXÉCUTIF — 5 CONSTATS</h3>
         <table class="tbl"><thead><tr><th>#</th><th>CONSTAT</th><th>GRAVITÉ</th></tr></thead><tbody>
           <tr><td><b>1</b></td><td><b>main Pylos vert</b> — race SQLite dans <code>section9_sit.rs</code> corrigée (commit <code>63a57e5</code>, run <code>46828197258</code> vert le 02/12).</td><td><span class="st" style="color:var(--emerald)">✓ RÉSOLU</span></td></tr>
-          <tr><td><b>2</b></td><td><b><code>cargo test</code> ajouté aux CI</b> : workflows mis à jour sur Amaraki (52 tests), Kusanagi, Mnemosyne (51 tests, auto-commit supprimé), leclerc-mcp et alexa-mcp (à pousser).</td><td><span class="st" style="color:var(--emerald)">✓ CORRIGÉ</span></td></tr>
+          <tr><td><b>2</b></td><td><b><code>cargo test</code> ajouté aux CI</b> : workflows mis à jour sur Amaraki (52 tests), Kusanagi, Mnemosyne (51 tests, auto-commit supprimé) et alexa-mcp (à pousser).</td><td><span class="st" style="color:var(--emerald)">✓ CORRIGÉ</span></td></tr>
           <tr><td><b>3</b></td><td><b>Auth inférence appliquée</b> : <code>virtual_key_middleware</code> respecte désormais <code>server.enforce_auth_on_inference</code> (<code>true</code> dans <code>jo3</code>) et rejette en 401 sans Virtual Key.</td><td><span class="st" style="color:var(--emerald)">✓ CORRIGÉ</span></td></tr>
           <tr><td><b>4</b></td><td><b>SIT jo3 réel</b> : <code>section9-sit.yml</code> sonde désormais les endpoints live (<code>mnemosyne</code>, <code>amaraki</code>, <code>kusanagi</code>, <code>pylos</code> + test 401, <code>moshi</code>).</td><td><span class="st" style="color:var(--emerald)">✓ CORRIGÉ</span></td></tr>
           <tr><td><b>5</b></td><td><b>Traçabilité EPIC mise à jour</b> : Amaraki#17 mis à jour (#12–#15, #10, jo3#100, Pylos#243–#244 cochés). Reste #16 (quota image) et Pylos#47 (ouverte).</td><td><span class="st" style="color:var(--cyan)">P2 · SUIVI</span></td></tr>
@@ -1144,7 +1144,6 @@
             <tr><td><b>Mnemosyne</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
             <tr><td><b>Iris</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test</span></td></tr>
             <tr><td><b>Moshi</b></td><td><span class="st" style="color:var(--muted)">— (privé)</span></td><td><span class="st" style="color:var(--emerald)">✓ pytest (2)</span></td></tr>
-            <tr><td><b>leclerc-mcp</b></td><td><span class="st" style="color:var(--muted)">— (privé)</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
             <tr><td><b>alexa-mcp</b></td><td><span class="st" style="color:var(--emerald)"><i class="fa-solid fa-check"></i> OK</span></td><td><span class="st" style="color:var(--emerald)">✓ cargo test (workflow)</span></td></tr>
           </tbody></table>
         </div>
@@ -1156,7 +1155,6 @@
             <tr><td>Amaraki</td><td>52</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">52/52 OK local</b></td></tr>
             <tr><td>Kusanagi</td><td>340</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">29/29 lib OK</b></td></tr>
             <tr><td>Mnemosyne</td><td>51</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">51/51 OK local</b></td></tr>
-            <tr><td>leclerc-mcp</td><td>27</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--cyan)">à valider CI</b></td></tr>
             <tr><td>alexa-mcp</td><td>14</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--cyan)">à valider CI</b></td></tr>
             <tr><td>Pylos</td><td>190</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">OK (CI verte)</b></td></tr>
             <tr><td>Iris</td><td>34</td><td>✓ <code>cargo test</code></td><td><b style="color:var(--emerald)">OK (CI verte)</b></td></tr>
@@ -1197,12 +1195,12 @@
         <h3 class="h3t" style="color:var(--emerald);"><i class="fa-solid fa-list-check"></i> PLAN D'ACTION POST-REVUE</h3>
         <table class="tbl"><thead><tr><th>PRIO</th><th>ACTION</th><th>CRITÈRE DE SORTIE</th><th>EFFORT</th></tr></thead><tbody>
           <tr><td><span class="pbadge" style="color:#ff3399">P0</span></td><td>Valider le correctif <code>section9_sit.rs</code> et repasser <code>main</code> vert<br/><a class="ref" href="https://github.com/JZacharie/Pylos/actions" target="_blank">Pylos CI</a></td><td>Run « 02 · Main » success + image poussée</td><td>10 min</td></tr>
-          <tr><td><span class="pbadge" style="color:#ff3399">P0</span></td><td>Ajouter <code>cargo test</code> + <code>fmt --check</code> + <code>clippy</code> aux CI Amaraki, Kusanagi, Mnemosyne, leclerc-mcp, alexa-mcp</td><td>Job PR requis, rouge si un test casse</td><td>½ j</td></tr>
+          <tr><td><span class="pbadge" style="color:#ff3399">P0</span></td><td>Ajouter <code>cargo test</code> + <code>fmt --check</code> + <code>clippy</code> aux CI Amaraki, Kusanagi, Mnemosyne, alexa-mcp</td><td>Job PR requis, rouge si un test casse</td><td>½ j</td></tr>
           <tr><td><span class="pbadge" style="color:var(--amber)">P1</span></td><td>Trancher l'auth <code>/v1/chat/completions</code> (clé obligatoire hors loopback, ou quota anonyme explicite)<br/><a class="ref" href="https://github.com/JZacharie/Pylos/issues/243" target="_blank">Pylos#243</a></td><td>SIT-4 rejoué et vert</td><td>½ j</td></tr>
           <tr><td><span class="pbadge" style="color:var(--amber)">P1</span></td><td>Remplacer le faux SIT jo3 par des appels réels (<code>/health</code>, <code>/api/agents</code>, <code>/api/v1/fleet/status</code>)</td><td>Workflow rouge si un endpoint tombe</td><td>2 h</td></tr>
           <tr><td><span class="pbadge" style="color:var(--amber)">P1</span></td><td>Arrêter l'auto-commit Mnemosyne sur <code>main</code> (<code>permissions: contents: read</code>, <code>fmt --check</code>)</td><td>Workflow non-modifiant</td><td>1 h</td></tr>
           <tr><td><span class="pbadge" style="color:var(--cyan)">P2</span></td><td>Mettre à jour EPIC Amaraki#17 et re-prioriser Pylos#47<br/><a class="ref" href="https://github.com/JZacharie/Amaraki/issues/17" target="_blank">Amaraki#17</a></td><td>Cases cochées, #47 planifiée ou fermée</td><td>30 min</td></tr>
-          <tr><td><span class="pbadge" style="color:var(--cyan)">P2</span></td><td>Secret-Guard sur Moshi + Renovate sur Amaraki, Iris, leclerc-mcp, alexa-mcp</td><td>Workflows présents</td><td>2 h</td></tr>
+          <tr><td><span class="pbadge" style="color:var(--cyan)">P2</span></td><td>Secret-Guard sur Moshi + Renovate sur Amaraki, Iris, alexa-mcp</td><td>Workflows présents</td><td>2 h</td></tr>
         </tbody></table>
       </div>
 
@@ -1216,7 +1214,6 @@
           <tr><td><b>Pylos</b></td><td>131</td><td>35 783</td><td>189</td><td>0</td><td>20*</td><td>64</td></tr>
           <tr><td><b>Iris</b></td><td>30</td><td>10 496</td><td>34</td><td>0</td><td>0</td><td>5</td></tr>
           <tr><td><b>Moshi</b></td><td>—</td><td>921 (Python)</td><td>2</td><td>—</td><td>—</td><td>1</td></tr>
-          <tr><td><b>leclerc-mcp</b></td><td>16</td><td>3 892</td><td>27</td><td>0</td><td>2</td><td>4</td></tr>
           <tr><td><b>alexa-mcp</b></td><td>9</td><td>1 946</td><td>14</td><td>0</td><td>3</td><td>4</td></tr>
         </tbody></table>
         <p style="font-size:10px; color:var(--muted); margin-top:6px;">* Pylos : 20 <code>expect</code> statiques dans <code>metrics.rs</code> (assumés) — Kusanagi : 377 <code>unwrap</code>/<code>expect</code> supplémentaires dans <code>tests/</code>. Revue générée le 29/11/2026 à 18:20.</p>
@@ -1490,7 +1487,7 @@
     ];
 
     const ENGINES = [
-      { icon: "fa-solid fa-code", color: "var(--cyan)", t: "engine: opencode", d: "OpenCode comme runner. Modèles : mimo-v2.5-free, deepseek-coder, claude-3-5-sonnet. MCP distants (Buzz, Leclerc)." },
+      { icon: "fa-solid fa-code", color: "var(--cyan)", t: "engine: opencode", d: "OpenCode comme runner. Modèles : mimo-v2.5-free, deepseek-coder, claude-3-5-sonnet. MCP distants (Buzz, Flux News, Trivy)." },
       { icon: "fa-solid fa-atom", color: "var(--violet)", t: "engine: antigravity", d: "Antigravity CLI (agy), Gemini 3.8 Flash. git, gh, helm, kubectl pré-authentifiés ; thinking configurable." },
       { icon: "fa-brands fa-google", color: "var(--amber)", t: "engine: google", d: "Worker Gemini natif (ANTIGRAVITY_USER avec utilisateur de repli) pour le multimodal et le long contexte." }
     ];
@@ -1634,26 +1631,47 @@
         img: "assets/opencode-mail.jpg"
       },
       {
-        id: "opencode-leclerc",
-        codename: "BORMA",
-        jp: "ボーマ // SUPPLY OFFICER",
-        color: "#00ff88",
-        icon: "fa-solid fa-cart-shopping",
-        tag: "COURSES",
-        engine: "opencode",
-        model: "opencode/mimo-v2.5-free",
-        role: "Gestionnaire Courses Leclerc Drive",
-        mcp: ["leclerc-drive"],
-        maxIter: 5,
-        skills: [],
-        desc: "Gestionnaire logistique du panier Leclerc Drive. Vérifie l'état du panier, liste les articles/quantités/montants et exécute les ajouts ou modifications demandés.",
+        id: "agent-news-curator",
+        codename: "NEWS CURATOR",
+        jp: "ニュース // INTELLIGENCE WATCH",
+        color: "#00f0ff",
+        icon: "fa-solid fa-newspaper",
+        tag: "NEWS",
+        engine: "antigravity",
+        model: "pylos/cloud-standard",
+        role: "Récupération & Synthèse de News Tech / IA / Sécurité",
+        mcp: ["rss-feed", "web-search", "buzz"],
+        maxIter: 8,
+        skills: ["news-curation", "rag-indexing"],
+        desc: "Agent de veille automatisée collectant, filtrant et synthétisant les actualités tech, IA et cybersécurité pour alimenter la mémoire d'entreprise et les briefings quotidiens.",
         capabilities: [
-          "Consultation et gestion du panier Leclerc Drive",
-          "Recherche et ajout de produits",
-          "Synthèse claire pour validation humaine",
-          "Rapport Slack avant toute validation de commande"
+          "Agrégation multi-sources (RSS, blogs techniques, avis sécurité)",
+          "Déduplication et scoring de pertinence métier",
+          "Synthèse quotidienne et diffusion Slack / Mnemosyne"
         ],
-        img: "assets/opencode-leclerc.jpg"
+        img: "assets/agent-news-curator.svg"
+      },
+      {
+        id: "agent-security-posture",
+        codename: "TRIVY GUARD",
+        jp: "監査 // CIS & TRIVY ANALYST",
+        color: "#ff007f",
+        icon: "fa-solid fa-shield-virus",
+        tag: "CIS · TRIVY",
+        engine: "antigravity",
+        model: "pylos/local-gpu",
+        role: "Analyse Posture Sécurité, Failles CIS & Scan Trivy",
+        mcp: ["kubernetes-mcp", "trivy-operator", "buzz"],
+        maxIter: 12,
+        skills: ["trivy-analysis", "cis-benchmark", "kyverno-audit"],
+        desc: "Analyse en continu les rapports Trivy Operator et les audits CIS Benchmark sur Kubernetes. Classe les CVE critiques, détecte les dérives de posture et prépare les PRs de remédiation.",
+        capabilities: [
+          "Analyse des scans Trivy (images, CVE, secrets, misconfigurations)",
+          "Contrôle de conformité CIS Kubernetes Benchmark",
+          "Priorisation des remédiations et propositions de PRs GitOps",
+          "Exécution 100 % souveraine sur GPU local via AI Gateway (Pylos)"
+        ],
+        img: "assets/agent-security-posture.svg"
       },
       {
         id: "antigravity-pr-updater",

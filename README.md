@@ -23,8 +23,8 @@
 | Dossier / Fichier | Description |
 |---|---|
 | [`site/index.html`](site/index.html) | **Site interactif 3D — Mode Cyberpunk** (`https://jzacharie.github.io/Section-9/`) — portail Three.js (10 slides : Bridge, Vue, Acteurs, Agents, Flux, Règles, Roadmap, Plan, Sécurité, Revue) avec télémétrie live. |
-| [`site/factory.html`](site/factory.html) | **Site Pro — Software Factory** (`https://jzacharie.github.io/Section-9/factory.html`) — version directionnelle (charte Pierre & Terracotta `#A64B2A` / Vert `#1F5E4A`) présentant l'organisation de l'usine en 4 plans, le cycle interactif BMAD → Run H24, l'escouade des 9 spécialistes et le RAG hybride 4-bases. |
-| [`site/status.html`](site/status.html) | **Page de Status Section 9** (`https://jzacharie.github.io/Section-9/status.html`) — suivi en temps réel des services plateforme (`Amaraki`, `Pylos`, `Mnemosyne`, `Kusanagi`, `Togusa`, `Iris`, `Moshi`, `OpenObserve`, `Vault`), de l'escouade des 9 agents ODI et des 4 phases (avec repli snapshot explicite hors SSO). |
+| [`site/factory.html`](site/factory.html) | **Site Pro — Software Factory** (`https://jzacharie.github.io/Section-9/factory.html`) — version directionnelle (charte Pierre & Terracotta `#A64B2A` / Vert `#1F5E4A`) présentant l'organisation de l'usine en 4 plans, le cycle interactif BMAD → Run H24, l'escouade des 10 spécialistes et le RAG hybride 4-bases. |
+| [`site/status.html`](site/status.html) | **Page de Status Section 9** (`https://jzacharie.github.io/Section-9/status.html`) — suivi en temps réel des services plateforme (`Amaraki`, `Pylos`, `Mnemosyne`, `Kusanagi`, `Togusa`, `Iris`, `Moshi`, `OpenObserve`, `Vault`), de l'escouade des 10 agents ODI et des 4 phases (avec repli snapshot explicite hors SSO). |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | **CI GitHub Pages** — déploie automatiquement les 3 vues (`index.html`, `factory.html`, `status.html`) à chaque push sur `main`. |
 | [`presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx`](presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx) | **Présentation Décideurs (PPTX)** — vision Agentic Talent & Squad OS, cycle BMAD → Software Factory → Run H24 SRE, 5 piliers et feuille de route en 4 phases. |
 | [`presentations/Section9_Architecture_Cyberpunk.pptx`](presentations/Section9_Architecture_Cyberpunk.pptx) | **Présentation Architecture Section 9 (PPTX)** — vue d'ensemble 5 couches, acteurs, agents éphémères, flux de sécurité et gouvernance. |
@@ -48,7 +48,7 @@ Déployée sur un cluster **Kubernetes** (`jo3`) avec Namespaces isolés (`Stand
 * **Togusa (Cockpit & Validation) :** Supervision GitHub PRs/Issues, planification agentique et gates d'approbation.
 
 ### 2. Execution Plane (Pods Agents Éphémères & Interfaces)
-* **Escouade de 9 Spécialistes ODI :** `agent-code-reviewer`, `agent-incident-responder`, `agent-k8s-diagnostician`, `antigravity-dev`, `antigravity-cli`, `antigravity-pr-updater`, `opencode-mail`, `opencode-leclerc`, `worker-google`.
+* **Escouade de 10 Spécialistes ODI :** `agent-code-reviewer`, `agent-incident-responder`, `agent-k8s-diagnostician`, `agent-security-posture` (posture sécurité, failles CIS & scan Trivy), `agent-news-curator` (récupération & synthèse de news), `antigravity-dev`, `antigravity-cli`, `antigravity-pr-updater`, `opencode-mail`, `worker-google`.
 * **Iris & Moshi :** Interface vocale full-duplex souveraine (STT/TTS) déclenchant les missions Section 9.
 
 ### 3. Observabilité & Agentic SRE (Run H24)

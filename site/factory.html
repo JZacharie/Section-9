@@ -756,7 +756,7 @@
               <div class="kpi-sub">Données sensibles sur GPU local souverain</div>
             </div>
             <div class="kpi-card blue">
-              <div class="kpi-num">9</div>
+              <div class="kpi-num">10</div>
               <div class="kpi-label">Spécialistes ODI</div>
               <div class="kpi-sub">Pods éphémères sous contrat &amp; ACL/RBAC</div>
             </div>
@@ -957,14 +957,14 @@
     <section id="escouade">
       <div class="container">
         <div class="section-eyebrow">03 · Effectif de l'Usine</div>
-        <h2 class="section-title">Escouade des 9 Spécialistes ODI (Pods Éphémères)</h2>
+        <h2 class="section-title">Escouade des 10 Spécialistes ODI (Pods Éphémères)</h2>
         <p class="section-lead">
           Chaque spécialiste est instancié à la demande par Amaraki selon le contrat de mission, avec une zone de sensibilité
           et une politique de routage LLM dédiée.
         </p>
 
         <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterSquad('ALL', this)">Tous (9)</button>
+          <button class="filter-btn active" onclick="filterSquad('ALL', this)">Tous (10)</button>
           <button class="filter-btn" onclick="filterSquad('Local', this)">GPU Local Souverain</button>
           <button class="filter-btn" onclick="filterSquad('Hybride', this)">Routage Hybride</button>
           <button class="filter-btn" onclick="filterSquad('Cloud', this)">API Cloud Contrôlée</button>
@@ -1182,7 +1182,8 @@
       { id: "antigravity-cli", name: "Antigravity CLI", role: "Automatisation CI/CD, scripts d'outillage DevOps et validations locales.", zone: "Standard", route: "Hybride", routeLabel: "Hybride (Pylos)", skills: "Shell, GitOps, Linters", img: "assets/antigravity-cli.jpg" },
       { id: "antigravity-pr-updater", name: "PR Updater", role: "Maintenance de branches, rebases contrôlés et synchronisation de documentation.", zone: "Standard", route: "Hybride", routeLabel: "Hybride (Pylos)", skills: "GitHub API, Markdown", img: "assets/antigravity-pr-updater.jpg" },
       { id: "opencode-mail", name: "OpenCode Mail", role: "Synthèse et traitement sécurisé de flux de messagerie confidentiels.", zone: "Confidentiel", route: "Local", routeLabel: "GPU Local Strict", skills: "PII Guard, Local LLM", img: "assets/opencode-mail.jpg" },
-      { id: "opencode-leclerc", name: "OpenCode Leclerc", role: "Exécution de workflows métier via connecteur MCP dédié.", zone: "Confidentiel", route: "Local", routeLabel: "GPU Local Strict", skills: "MCP Spécialisé, Vault", img: "assets/opencode-leclerc.jpg" },
+      { id: "agent-news-curator", name: "News Curator", role: "Récupération, agrégation et synthèse automatisée de l'actualité tech, IA et cybersécurité.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Flux RSS/Web, RAG, Veille", img: "assets/agent-news-curator.svg" },
+      { id: "agent-security-posture", name: "Security Posture & Trivy", role: "Analyse des postures de sécurité, audits CIS Benchmark et triage des failles/CVE détectées par scan Trivy.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Trivy Scan, CIS Benchmark, Kyverno", img: "assets/agent-security-posture.svg" },
       { id: "worker-google", name: "Worker Google", role: "Recherche documentaire externe et veille technologique sur données publiques.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Web Search, FinOps Cap", img: "assets/worker-google.jpg" }
     ];
 
