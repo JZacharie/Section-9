@@ -29,6 +29,7 @@ jobs:
       - name: Verify static site assets
         run: |
           test -f site/index.html
+          test -f site/fr.html
           test -f site/en.html
           test -f site/cyberpunk.html
           test -f site/status.html

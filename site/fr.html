@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 9 — Software Factory Agentique · Organisation &amp; Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      /* Charte Frugale : Pierre, Terracotta & Vert #1F5E4A (contrastes WCAG AA) */
+      --stone-bg: #F3EEE7;
+      --stone-soft: #E8E0D5;
+      --surface: #FFFDFA;
+      --border: #D3C8BA;
+      --ink: #26221F;
+      --ink-muted: #524A43;
+      --slate: #4A525A;
+
+      /* Dominantes */
+      --terracotta: #943E20;
+      --terracotta-dark: #75311B;
+      --terracotta-tint: #F6E8E2;
+      --green: #1A5240;
+      --green-tint: #E5F0EC;
+
+      /* Highlights parcimonieux (signaux clés — WCAG AA >= 4.5:1) */
+      --blue: #224C72;
+      --blue-tint: #E6EFF6;
+      --orange: #94430E;
+      --orange-tint: #F9EDE3;
+      --red: #8F2223;
+      --red-tint: #F7E7E7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--stone-bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--terracotta); text-decoration: none; }
+    a:hover { color: var(--terracotta-dark); text-decoration: underline; }
+
+    code, .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9em;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(243, 238, 231, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      background: var(--terracotta);
+      color: var(--surface);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+    .brand-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-opt {
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-opt:hover {
+      color: var(--ink);
+      background: var(--stone-soft);
+      text-decoration: none;
+    }
+    .lang-opt.active {
+      background: var(--terracotta);
+      color: var(--surface);
+    }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--stone-soft);
+      border-color: var(--slate);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--surface);
+    }
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+      border-color: var(--terracotta-dark);
+      color: var(--surface);
+    }
+    .btn-green {
+      background: var(--green-tint);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .btn-green:hover {
+      background: var(--green);
+      color: var(--surface);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .section-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .section-lead {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--terracotta); }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      max-width: 660px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .kpi-card.green .kpi-num { color: var(--green); }
+    .kpi-card.blue .kpi-num { color: var(--blue); }
+    .kpi-card.orange .kpi-num { color: var(--orange); }
+    .kpi-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.1;
+    }
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--stone-soft);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .tag.terra { background: var(--terracotta-tint); border-color: var(--terracotta); color: var(--terracotta-dark); }
+    .tag.green { background: var(--green-tint); border-color: var(--green); color: var(--green); }
+    .tag.blue { background: var(--blue-tint); border-color: var(--blue); color: var(--blue); }
+    .tag.orange { background: var(--orange-tint); border-color: var(--orange); color: var(--orange); }
+    .tag.red { background: var(--red-tint); border-color: var(--red); color: var(--red); }
+
+    /* Factory Organization Blueprint */
+    .org-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .plane-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .plane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--stone-soft);
+    }
+    .plane-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .plane-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .unit-card {
+      background: var(--stone-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .unit-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .unit-role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+    .unit-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .unit-repo {
+      margin-top: auto;
+      padding-top: 10px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .unit-repo a {
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Concept Split: Competency vs Skill */
+    .split-banner {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .split-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .split-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15.5px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .split-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive 7-Stage Lifecycle */
+    .invariants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .invariant-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .invariant-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .invariant-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .invariant-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .lifecycle-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .step-tab {
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-tab:hover {
+      border-color: var(--terracotta);
+      color: var(--ink);
+    }
+    .step-tab.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--surface);
+    }
+
+    .step-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .step-detail h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .step-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kv-box {
+      background: var(--stone-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .kv-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .kv-val {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .step-guard {
+      background: var(--green-tint);
+      border: 1px solid var(--green);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .step-guard strong { color: var(--green); }
+
+    .diagram-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+    }
+    .diagram-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      border: 1px solid var(--stone-soft);
+    }
+    .diagram-caption {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* Squad Roster */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .squad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .agent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .agent-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .agent-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .agent-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .agent-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .agent-role {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .agent-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--stone-soft);
+    }
+
+    /* Sovereignty & Hybrid RAG 4-Bases */
+    .rag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .rag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .rag-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 16px;
+      margin: 8px 0 6px;
+    }
+    .rag-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .routing-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--stone-soft);
+    }
+    th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Roadmap 4 Phases */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .phase-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+    .phase-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .phase-exit {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--stone-bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--stone-soft);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .lifecycle-layout, .invariants-grid, .split-banner {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">S9</span>
+        <div>
+          <div class="brand-name">Section 9 · Software Factory</div>
+          <div class="brand-sub">Organisation d'Ingénierie Agentique sur Kubernetes</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#organisation">Organisation</a>
+        <a href="#cycle">Cycle BMAD → Run</a>
+        <a href="#escouade">Escouade &amp; Rôles</a>
+        <a href="#souverainete">Souveraineté &amp; RAG</a>
+        <a href="#roadmap">Feuille de Route</a>
+      </nav>
+
+      <div class="lang-switch" aria-label="Sélecteur de langue">
+        <span class="lang-opt active" aria-current="page">FR</span>
+        <a class="lang-opt" href="index.html?lang=en" lang="en" onclick="try{localStorage.setItem('s9_lang','en')}catch(_){}">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="section-eyebrow">Agentic Talent &amp; Squad OS · Cluster Kubernetes jo3</div>
+            <h1>L'<span>Usine Logicielle Agentique</span>, gouvernée de l'interview BMAD au Run H24</h1>
+            <p class="hero-desc">
+              Section 9 structure l'ingénierie assistée par IA comme une organisation industrielle :
+              séparation stricte entre <strong>Gouvernance &amp; RH (Control Plane)</strong> et
+              <strong>Exécution éphémère (Execution Plane)</strong>, zéro exfiltration sur données sensibles,
+              et arbitrages humains tracés à chaque jalon critique.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#organisation"><i class="fa-solid fa-sitemap"></i> Explorer l'Organisation</a>
+              <a class="btn" href="#cycle"><i class="fa-solid fa-diagram-project"></i> Voir le Cycle BMAD → SRE</a>
+              <a class="btn" href="https://github.com/JZacharie/Section-9" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Dépôt &amp; Présentations PPTX</a>
+            </div>
+          </div>
+
+          <div class="kpi-stack">
+            <div class="kpi-card green">
+              <div class="kpi-num">~65 %</div>
+              <div class="kpi-label">Socle déjà opérationnel</div>
+              <div class="kpi-sub">Passerelle LLM, 4 bases, K8s, Vault, OTel</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">0 %</div>
+              <div class="kpi-label">Exfiltration tolérée</div>
+              <div class="kpi-sub">Données sensibles sur GPU local souverain</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-num">Extensible</div>
+              <div class="kpi-label">Spécialistes à la demande</div>
+              <div class="kpi-sub">Créés par le Business &amp; calibrés (Skill Builder)</div>
+            </div>
+            <div class="kpi-card orange">
+              <div class="kpi-num">7 étapes</div>
+              <div class="kpi-label">Chaîne complète</div>
+              <div class="kpi-sub">Interview BMAD → Factory → Run H24 SRE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1 : Organisation de l'Usine -->
+    <section id="organisation">
+      <div class="container">
+        <div class="section-eyebrow">01 · Architecture Organisationnelle</div>
+        <h2 class="section-title">Organisation de l'Usine Logicielle (4 Plans Découplés)</h2>
+        <p class="section-lead">
+          Plutôt qu'un essaim de prompts incontrôlables, l'usine sépare les responsabilités en quatre plans étanches.
+          Chaque mission dispose d'un contrat, de droits d'accès explicites, d'un budget FinOps et de critères d'acceptation vérifiables.
+        </p>
+
+        <div class="org-stack">
+          <!-- Plan 0 : Gouvernance Humaine -->
+          <div class="plane-box human">
+            <div class="plane-head">
+              <div class="plane-title"><i class="fa-solid fa-user-tie" style="color:var(--terracotta)"></i> Plan 0 — Direction Produit, Métier &amp; Décideurs (Humain)</div>
+              <span class="tag terra">Autorité de Décision · Go / No-Go</span>
+            </div>
+            <div class="plane-grid">
+              <div class="unit-card">
+                <div class="unit-name">Cadrage BMAD <span class="tag">Amont</span></div>
+                <div class="unit-role">Humain + IA <a href="https://docs.bmad-method.org" target="_blank" rel="noopener">BMAD Method</a> + Client</div>
+                <p class="unit-desc">Clarifie le besoin métier, les invariants, les cas limites et les règles de développement avant tout codage (<a href="https://www.bmadcode.com" target="_blank" rel="noopener">bmadcode.com</a> · <a href="https://github.com/bmad-code-org/BMAD-METHOD" target="_blank" rel="noopener">GitHub</a>).</p>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Arbitrage Décideur <span class="tag terra">Gate</span></div>
+                <div class="unit-role">Sponsor / Architecture Board</div>
+                <p class="unit-desc">Valide le deck d'arbitrage (coûts, risques, ROI, sécurité) et donne le feu vert pour la fabrication puis la mise en production.</p>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Recette &amp; Bascule SRE <span class="tag green">Prod</span></div>
+                <div class="unit-role">Key Users + Équipe SRE</div>
+                <p class="unit-desc">Valide la valeur fonctionnelle en pré-production et planifie la fenêtre de bascule (Canary / Blue-Green) avec plan de repli.</p>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Interrogation Directe &amp; Statuts <span class="tag blue">Utilisateur</span></div>
+                <div class="unit-role">Passerelle Voix entre BMAD &amp; Observabilité</div>
+                <p class="unit-desc">Permet à l'utilisateur d'interroger directement l'état et les statuts de la plateforme sans déclencher de changement de code. Les constats pertinents servent de base pour alimenter l'amélioration globale (BMAD).</p>
+                <div class="unit-repo">
+                  <span>Codes projets</span>
+                  <span>
+                    <a href="https://github.com/JZacharie/Iris" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Iris</a> ·
+                    <a href="https://github.com/JZacharie/Moshi" target="_blank" rel="noopener">Moshi</a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan 1 : Control Plane -->
+          <div class="plane-box control">
+            <div class="plane-head">
+              <div class="plane-title"><i class="fa-solid fa-sliders" style="color:var(--blue)"></i> Plan 1 — Control Plane (RH, Gouvernance, Routage &amp; Mémoire)</div>
+              <span class="tag blue">Pilotage Centralisé · Zero-Bypass</span>
+            </div>
+            <div class="plane-grid">
+              <div class="unit-card">
+                <div class="unit-name">Orchestrateur RH &amp; Missions <span class="tag blue">RH / Lead</span></div>
+                <div class="unit-role">Talent Broker &amp; Engagement Lead</div>
+                <p class="unit-desc">Tient le registre des capacités, émet le contrat de mission, injecte les skills versionnés (Skills Factory), orchestre les Jobs éphémères (Kubernetes ou FaaS) et porte le gate humain Slack.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Amaraki" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Amaraki</a>
+                </div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Passerelle IA &amp; FinOps <span class="tag orange">AI Gateway</span></div>
+                <div class="unit-role">LLM Router &amp; Anti-Exfiltration PII</div>
+                <p class="unit-desc">Inspecte chaque requête, garantit 0 % d'exfiltration PII, route vers 2× GPU locaux souverains (Ollama / vLLM) ou API Cloud sous plafond FinOps, et gère les clés virtuelles éphémères.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Pylos" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Pylos</a>
+                </div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Connaissance d'Entreprise <span class="tag green">RAG / ACL</span></div>
+                <div class="unit-role">Mémoire, Organisation &amp; Règles Métier</div>
+                <p class="unit-desc">Unifie la connaissance et l'organisation de l'entreprise (ADR, règles métier, piste d'audit immuable) via le RAG hybride 4-bases sous filtrage ACL/RBAC strict.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Mnemosyne" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Mnemosyne</a>
+                </div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Usine à Skills &amp; Formation <span class="tag green">Frugalité</span></div>
+                <div class="unit-role">Skill Builder · Calibration des Agents</div>
+                <p class="unit-desc">Permet au Business de créer et former de nouveaux spécialistes (ex. Placement Financier, Marketing, Formation) calibrés pour être efficaces et frugaux en tokens selon la puissance réellement nécessaire.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Section-9" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Skills Factory</a>
+                </div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Cockpit PRs &amp; Planning <span class="tag">Cockpit</span></div>
+                <div class="unit-role">Supervision Tickets &amp; Validation Humaine</div>
+                <p class="unit-desc">Offre la vue opérationnelle des tickets, revues de Pull Requests et validations humaines avant promotion en pré-production ou production.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Togusa" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Togusa</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan 2 : Execution Plane -->
+          <div class="plane-box exec">
+            <div class="plane-head">
+              <div class="plane-title"><i class="fa-solid fa-cubes" style="color:var(--green)"></i> Plan 2 — Execution Plane (Ferme d'Agents Éphémères — Kubernetes ou FaaS)</div>
+              <span class="tag green">Namespaces Standard vs Sensible</span>
+            </div>
+            <div class="plane-grid">
+              <div class="unit-card">
+                <div class="unit-name">Namespace Standard <span class="tag blue">Isolé</span></div>
+                <div class="unit-role">Missions Publiques &amp; Documentation</div>
+                <p class="unit-desc">Pods éphémères autorisés à interroger les API Cloud via Pylos sous plafond budgétaire et audit complet.</p>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Namespace Sensible <span class="tag red">Zero-Egress</span></div>
+                <div class="unit-role">Code Critique, Incidents &amp; Données PII</div>
+                <p class="unit-desc">Blocage strict d'egress Internet par NetworkPolicies ; inférence exclusivement routée vers les GPU locaux souverains.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan 3 : Observabilité & SRE -->
+          <div class="plane-box ops">
+            <div class="plane-head">
+              <div class="plane-title"><i class="fa-solid fa-shield-halved" style="color:var(--slate)"></i> Plan 3 — Observabilité, Sécurité &amp; Boucle L&amp;D / Agentic SRE</div>
+              <span class="tag">Run H24 · Amélioration Continue</span>
+            </div>
+            <div class="plane-grid">
+              <div class="unit-card">
+                <div class="unit-name">Supervision &amp; Agentic SRE <span class="tag green">SRE H24</span></div>
+                <div class="unit-role">Sonde Kubernetes &amp; Auto-Remédiation</div>
+                <p class="unit-desc">Observe la topologie cluster, expose <code>/api/section9/status</code>, recommande les modèles GPU et exécute les remédiations bornées.</p>
+                <div class="unit-repo">
+                  <span>Code projet</span>
+                  <a href="https://github.com/JZacharie/Kusanagi" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Kusanagi</a>
+                </div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Télémétrie OTLP &amp; FinOps <span class="tag orange">OTLP</span></div>
+                <div class="unit-role">Traces, Coûts Tokens &amp; Qualité Logicielle</div>
+                <p class="unit-desc">Corrèle traces, tokens LLM, coûts, résultats de tests et linters par mission pour alimenter la notation RH / L&amp;D.</p>
+                <div class="unit-repo">
+                  <span>Socle Open Source</span>
+                  <a href="https://openobserve.ai" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> OpenObserve</a>
+                </div>
+              </div>
+              <div class="unit-card">
+                <div class="unit-name">Coffre à Secrets Éphémères <span class="tag red">Zero-Trust</span></div>
+                <div class="unit-role">Baux Temporaires par Mission</div>
+                <p class="unit-desc">Baux temporaires alignés sur la durée du Job K8s, zéro secret statique en clair dans les dépôts ou manifests.</p>
+                <div class="unit-repo">
+                  <span>Socle Open Source</span>
+                  <a href="https://openbao.org" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Vault / OpenBao</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Distinction clé : Compétence vs Skill + Skill Builder -->
+        <div class="split-banner">
+          <div class="split-card">
+            <h3><i class="fa-solid fa-id-badge" style="color:var(--terracotta)"></i> Compétence Métier (Créée par le Business)</h3>
+            <p>
+              L'escouade n'a <strong>pas de nombre fixe</strong> : chaque nouveau besoin métier peut donner naissance à un spécialiste
+              dédié — technique (<em>Dev</em>, <em>AppSec</em>, <em>SRE</em>, <em>FinOps</em>) ou métier
+              (<em>Placement Financier</em>, <em>Marketing</em>, <em>Formation</em>…) recruté sous contrat par le Talent Broker.
+            </p>
+          </div>
+          <div class="split-card">
+            <h3><i class="fa-solid fa-wrench" style="color:var(--green)"></i> Skill Builder &amp; Formation Frugale (Skills Factory)</h3>
+            <p>
+              Avant toute mise en mission, le <strong>Skill Builder</strong> assemble les skills versionnés (MCP, linters, runbooks, règles métier)
+              et <strong>forme l'agent à la frugalité</strong> : dimensionnement juste du modèle et du contexte pour éviter de consommer
+              des tokens coûteux lorsque la tâche ne requiert pas une forte puissance. Les skills sont injectés dynamiquement pour la durée du Job (<strong>Kubernetes ou FaaS</strong>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 : Cycle de Vie BMAD -> Run H24 -->
+    <section id="cycle">
+      <div class="container">
+        <div class="section-eyebrow">02 · Chaîne de Production Industrielle</div>
+        <h2 class="section-title">De l'Interview Métier BMAD au Run H24 Agentic SRE</h2>
+        <p class="section-lead">
+          Le développement agentique ne remplace ni la rigueur de l'interview métier ni la responsabilité du Run H24 :
+          il industrialise la fabrication (Software Factory) et fiabilise l'exploitation continue (Agentic SRE).
+        </p>
+
+        <div class="invariants-grid">
+          <div class="invariant-card">
+            <div class="invariant-num">INVARIANT 01</div>
+            <h3>Découverte &amp; Specs (<a href="https://docs.bmad-method.org" target="_blank" rel="noopener">BMAD Method</a>)</h3>
+            <p>Aucun agent ne devine un besoin ambigu ou une contrainte réglementaire. Si la spec est floue, l'usine industrialise le malentendu.</p>
+          </div>
+          <div class="invariant-card">
+            <div class="invariant-num">INVARIANT 02</div>
+            <h3>Fabrication (Software Factory)</h3>
+            <p>Code, tests, scans sécurité, manifests et decks d'arbitrage sont produits par l'escouade sous règles déterministes et gates qualité.</p>
+          </div>
+          <div class="invariant-card">
+            <div class="invariant-num">INVARIANT 03</div>
+            <h3>Exploitation (Agentic SRE H24)</h3>
+            <p>Mises en production planifiées, surveillance continue, remédiation bornée, escalade humaine et boucle Post-Mortem / L&amp;D.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-layout">
+          <div class="diagram-frame">
+            <img src="assets/cycle_agentic_bmad_sre.jpg" alt="Cycle Agentic Complet : BMAD, Software Factory et Run H24 SRE" />
+            <div class="diagram-caption">
+              <strong>Flux complet :</strong> de l'interview BMAD à la boucle Post-Mortem / L&amp;D en production, avec points d'arbitrage humains explicites.
+            </div>
+          </div>
+
+          <div>
+            <div class="step-tabs" id="stepTabs"></div>
+            <div class="step-detail" id="stepDetail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 : Escouade Extensible de Spécialistes -->
+    <section id="escouade">
+      <div class="container">
+        <div class="section-eyebrow">03 · Effectif Extensible de l'Usine</div>
+        <h2 class="section-title">Escouade de Spécialistes à la Demande (Architecture Extensible)</h2>
+        <p class="section-lead">
+          <strong>Aucun nombre fixe :</strong> c'est au Business de créer de nouveaux spécialistes selon ses besoins
+          (ex. <em>Placement Financier</em>, <em>Marketing</em>, <em>Formation</em>…). Chaque agent est préparé par le
+          <strong>Skill Builder</strong> pour rester efficace et frugal en tokens, puis instancié à la demande (Kubernetes ou FaaS)
+          sous contrôle budgétaire de l'<strong>Agent FinOps</strong>.
+        </p>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterSquad('ALL', this)">Exemples actifs (Extensible)</button>
+          <button class="filter-btn" onclick="filterSquad('Local', this)">GPU Local Souverain</button>
+          <button class="filter-btn" onclick="filterSquad('Hybride', this)">Routage Hybride</button>
+          <button class="filter-btn" onclick="filterSquad('Cloud', this)">API Cloud Contrôlée</button>
+        </div>
+
+        <div class="squad-grid" id="squadGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4 : Souveraineté & RAG Hybride 4-Bases -->
+    <section id="souverainete">
+      <div class="container">
+        <div class="section-eyebrow">04 · Connaissance &amp; Organisation de l'Entreprise · Zero-Exfiltration</div>
+        <h2 class="section-title">Unifier la Connaissance d'Entreprise (RAG 4-Bases) &amp; AI Gateway (Pylos)</h2>
+        <p class="section-lead">
+          La connaissance et l'organisation de l'entreprise sont unifiées derrière un filtrage <strong>ACL/RBAC</strong> aligné sur le contrat de mission,
+          et chaque appel d'inférence passe obligatoirement par l'<strong>AI Gateway (Pylos)</strong>.
+        </p>
+
+        <div class="rag-grid">
+          <div class="rag-card">
+            <span class="tag blue">Base 1 · Sémantique</span>
+            <h3>Vectoriel (Qdrant)</h3>
+            <p>Recherche sémantique dans la documentation, les runbooks SRE, les ADR et les post-mortems d'incidents.</p>
+          </div>
+          <div class="rag-card">
+            <span class="tag terra">Base 2 · Topologie</span>
+            <h3>Graphe de Connaissances</h3>
+            <p>Cartographie des services, équipes, dépendances techniques et règles métier alimentée par la sonde cluster.</p>
+          </div>
+          <div class="rag-card">
+            <span class="tag green">Base 3 · Gouvernance</span>
+            <h3>Relationnel SQL (PostgreSQL)</h3>
+            <p>Registre des agents, contrats de mission, compétences évaluées, pistes d'audit immuables et métriques FinOps.</p>
+          </div>
+          <div class="rag-card">
+            <span class="tag orange">Base 4 · Mémoire Courte</span>
+            <h3>Cache (Redis)</h3>
+            <p>État de session, verrous de mission, rate-limiting par clé virtuelle et accélération des contextes actifs.</p>
+          </div>
+        </div>
+
+        <div class="routing-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Classe de Données</th>
+                <th>Namespace K8s</th>
+                <th>Inférence LLM — AI Gateway (Pylos)</th>
+                <th>Garde-fous &amp; Contrôle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag red">Confidentiel / PII</span></td>
+                <td><code>sensible</code> (Zero-Egress)</td>
+                <td><strong>GPU Local Souverain uniquement</strong></td>
+                <td>Blocage egress NetworkPolicy · Guardrails PII · Clé virtuelle éphémère</td>
+              </tr>
+              <tr>
+                <td><span class="tag terra">Sensible / Code Critique</span></td>
+                <td><code>sensible</code> (Zero-Egress)</td>
+                <td><strong>GPU Local Souverain</strong></td>
+                <td>Audit Mnemosyne · Gate humain Slack sur actions de production</td>
+              </tr>
+              <tr>
+                <td><span class="tag blue">Standard / Architecture</span></td>
+                <td><code>standard</code></td>
+                <td><strong>Hybride (Local First / Cloud)</strong></td>
+                <td>Cache préfixe + sémantique · Plafond FinOps par contrat de mission</td>
+              </tr>
+              <tr>
+                <td><span class="tag green">Public / Veille</span></td>
+                <td><code>standard</code></td>
+                <td><strong>API Cloud optimisée coût/qualité</strong></td>
+                <td>Rate-limit nominatif · Zéro secret injecté · Traces OTLP OpenObserve</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 : Feuille de Route 4 Phases -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-eyebrow">05 · Industrialisation Incrémentale</div>
+        <h2 class="section-title">Feuille de Route en 4 Phases (Go / No-Go)</h2>
+        <p class="section-lead">
+          Montée en puissance modulaire sans réécriture globale : sécurisation immédiate dès la Phase 1, puis contractualisation,
+          unification RAG ACL/RBAC et boucle complète BMAD / L&amp;D / Agentic SRE.
+        </p>
+
+        <div class="phases-grid">
+          <div class="phase-card">
+            <div><span class="tag orange">Phase 1 · Priorité P1</span></div>
+            <h3>Socle Sécurité &amp; Zero-Bypass</h3>
+            <p>Auth stricte sur Pylos et gouvernance, migration des secrets statiques vers baux temporaires Vault, séparation des namespaces <code>Standard</code> / <code>Sensible</code> et NetworkPolicies.</p>
+            <div class="phase-exit">Critère Go : 0 secret en clair · 0 contournement LLM</div>
+          </div>
+
+          <div class="phase-card">
+            <div><span class="tag blue">Phase 2 · Priorité P2</span></div>
+            <h3>Talent Broker &amp; Skills Factory</h3>
+            <p>Schéma Compétences / Skills versionnés (Skills Factory) / Contrats de mission, clés virtuelles LLM éphémères par mission, injection dynamique MCP sur Job (Kubernetes ou FaaS) et externalisation d'état sur Cache.</p>
+            <div class="phase-exit">Critère Go : 100 % des missions sous contrat</div>
+          </div>
+
+          <div class="phase-card">
+            <div><span class="tag blue">Phase 3 · Priorité P3</span></div>
+            <h3>RAG Hybride 4-Bases &amp; ACL</h3>
+            <p>Filtrage ACL/RBAC obligatoire en amont du RAG, raccordement Graphe (topologie) et Cache, séparation stricte des 3 mémoires (épisodique, décisionnelle, contexte global).</p>
+            <div class="phase-exit">Critère Go : 0 fuite inter-périmètres · 4 bases actives</div>
+          </div>
+
+          <div class="phase-card">
+            <div><span class="tag green">Phase 4 · Priorité P4</span></div>
+            <h3>BMAD, L&amp;D &amp; Agentic SRE H24</h3>
+            <p>Injection auto des règles &amp; Quality Gates, intégration flux BMAD → Factory → SIT/Auto-Approvals → Pré-Prod → MEP SRE, corrélation OpenTelemetry et post-mortem auto.</p>
+            <div class="phase-exit">Critère Go : Boucle RH / L&amp;D &amp; SRE H24 active</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>Section 9</strong> — Kubernetes-native Agentic Software Factory
+        </div>
+        <div class="footer-links">
+          <a href="index.html?lang=en" onclick="try{localStorage.setItem('s9_lang','en')}catch(_){}"><i class="fa-solid fa-language"></i> English Version</a>
+          <a href="cyberpunk.html"><i class="fa-solid fa-cubes"></i> Mode Fun · Cyberpunk 3D</a>
+          <a href="status.html"><i class="fa-solid fa-heart-pulse"></i> Page de Status</a>
+          <a href="https://docs.bmad-method.org" target="_blank" rel="noopener"><i class="fa-solid fa-book"></i> BMAD Method</a>
+          <a href="https://github.com/JZacharie/Section-9" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Section-9</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STEPS = [
+      {
+        num: "01",
+        short: "1. Interview BMAD",
+        title: "1. Interview Métier BMAD (Cadrage & Spécifications)",
+        actor: "Humain + IA BMAD + Client",
+        inputs: "Besoin fonctionnel, contexte métier, contraintes réglementaires et budgétaires",
+        outputs: "Spécifications structurées, règles de développement explicites, critères d'acceptation",
+        guard: "Clarification humaine des zones grises avant tout codage — l'usine ne devine jamais un besoin ambigu."
+      },
+      {
+        num: "02",
+        short: "2. Planification Factory",
+        title: "2. Software Factory — Planification & Étude d'Impact",
+        actor: "Ferme d'agents (Architecture, AppSec, FinOps)",
+        inputs: "Spécifications BMAD, ADR existants, politiques d'entreprise Mnemosyne",
+        outputs: "Rapport d'impact (infrastructure, ressources, budgets) et deck d'arbitrage synthétique",
+        guard: "Étude d'atterrissage sécurisé et estimation FinOps validées avant d'engager l'effort de développement."
+      },
+      {
+        num: "03",
+        short: "3. Arbitrage Décideur",
+        title: "3. Arbitrage Décideur (Go / No-Go)",
+        actor: "Sponsor / Décideur Technique & Métier",
+        inputs: "Deck d'arbitrage, options d'architecture, compromis coût / risque / ROI",
+        outputs: "Choix d'architecture validé, budget approuvé, périmètre contractuellement figé",
+        guard: "Décision Go / No-Go humaine et tracée — aucun agent ne valide son propre périmètre."
+      },
+      {
+        num: "04",
+        short: "4. Dev & SIT",
+        title: "4. Software Factory — Développement, Intégration & SIT",
+        actor: "Escouade d'agents (Dev, QA, AppSec) + CI/CD",
+        inputs: "Périmètre validé, contrat de mission Amaraki, skills versionnés & politiques",
+        outputs: "Code source, tests unitaires & fonctionnels, rapports SIT, scans sécurité, auto-gates",
+        guard: "Règles déterministes strictes : tout échec de test, lint ou sécurité bloque automatiquement la promotion."
+      },
+      {
+        num: "05",
+        short: "5. Vérif Pré-Prod",
+        title: "5. Vérification Pré-Production (Recette Fonctionnelle)",
+        actor: "Décideur + Key Users + QA",
+        inputs: "Environnement Pré-Prod (Canari), preuves SIT et tests système verts",
+        outputs: "Approbation fonctionnelle explicite et retours UX réinjectés dans l'issue BMAD",
+        guard: "Validation humaine de la valeur métier réelle — sans approbation, la bascule n'est pas armée."
+      },
+      {
+        num: "06",
+        short: "6. Bascule & MEP SRE",
+        title: "6. Bascule & Mise en Production SRE",
+        actor: "Équipe SRE + Orchestrateur GitOps",
+        inputs: "Fenêtre planifiée, runbook validé, stratégie Canary / Blue-Green et plan de rollback prêt",
+        outputs: "Mise en production contrôlée, protection des données sensibles et bascule observée",
+        guard: "Planification humaine des créneaux et exécution cadrée avec retour arrière immédiat."
+      },
+      {
+        num: "07",
+        short: "7. Run H24 SRE",
+        title: "7. Run H24 Agentic SRE & Boucle Post-Mortem / L&D",
+        actor: "Agentic SRE (Kusanagi) + Astreinte Humaine",
+        inputs: "Télémétrie OTLP (OpenObserve), SLO/SLI, alertes cluster et métriques FinOps",
+        outputs: "Auto-remédiation bornée, tickets enrichis, escalade ciblée, nouveaux tests SIT & MAJ skills",
+        guard: "Plafonds d'action stricts, human-in-the-loop sur toute opération critique et enrichissement continu de la mémoire."
+      }
+    ];
+
+    const SQUAD = [
+      { id: "agent-code-reviewer", name: "Code Reviewer", role: "Revue de PR, audit AppSec, vérification des règles ADR et quality gates.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "MCP Git, Semgrep, Clippy", img: "assets/agent-code-reviewer.jpg" },
+      { id: "agent-incident-responder", name: "Incident Responder", role: "Triage d'alertes, corrélation de logs OTLP et remédiation SRE bornée.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Runbooks SRE, OpenObserve", img: "assets/agent-incident-responder.jpg" },
+      { id: "agent-k8s-diagnostician", name: "K8s Diagnostician", role: "Analyse des Pods, NetworkPolicies, quotas GPU et événements Kubernetes.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Kubectl RO, Kusanagi API", img: "assets/agent-k8s-diagnostician.jpg" },
+      { id: "antigravity-dev", name: "Antigravity Dev", role: "Implémentation de fonctionnalités, tests SIT et refactoring sous contrat.", zone: "Standard / Sensible", route: "Hybride", routeLabel: "Hybride (Pylos)", skills: "Cargo/Pytest, Git, MCP", img: "assets/antigravity-dev.jpg" },
+      { id: "antigravity-cli", name: "Antigravity CLI", role: "Automatisation CI/CD, scripts d'outillage DevOps et validations locales.", zone: "Standard", route: "Hybride", routeLabel: "Hybride (Pylos)", skills: "Shell, GitOps, Linters", img: "assets/antigravity-cli.jpg" },
+      { id: "antigravity-pr-updater", name: "PR Updater", role: "Maintenance de branches, rebases contrôlés et synchronisation de documentation.", zone: "Standard", route: "Hybride", routeLabel: "Hybride (Pylos)", skills: "GitHub API, Markdown", img: "assets/antigravity-pr-updater.jpg" },
+      { id: "opencode-mail", name: "OpenCode Mail", role: "Synthèse et traitement sécurisé de flux de messagerie confidentiels.", zone: "Confidentiel", route: "Local", routeLabel: "GPU Local Strict", skills: "PII Guard, Local LLM", img: "assets/opencode-mail.jpg" },
+      { id: "agent-news-curator", name: "News Curator", role: "Récupération, agrégation et synthèse automatisée de l'actualité tech, IA et cybersécurité.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Flux RSS/Web, RAG, Veille", img: "assets/agent-news-curator.svg" },
+      { id: "agent-security-posture", name: "Security Posture & Trivy", role: "Analyse des postures de sécurité, audits CIS Benchmark et triage des failles/CVE détectées par scan Trivy.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Trivy Scan, CIS Benchmark, Kyverno", img: "assets/agent-security-posture.svg" },
+      { id: "agent-finops", name: "FinOps Controller", role: "Garde le budget sous contrôle : suivi tokens/coûts en temps réel, calibration frugale des modèles et alertes de dépassement.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Pylos Budgets, OpenObserve, Quotas", img: "assets/agent-finops.svg" },
+      { id: "worker-google", name: "Worker Google", role: "Recherche documentaire externe et veille technologique sur données publiques.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Web Search, FinOps Cap", img: "assets/worker-google.jpg" }
+    ];
+
+    let activeStep = 0;
+
+    function renderSteps() {
+      const tabs = document.getElementById("stepTabs");
+      tabs.innerHTML = STEPS.map((s, idx) => `
+        <button class="step-tab ${idx === activeStep ? "active" : ""}" onclick="selectStep(${idx})">${s.short}</button>
+      `).join("");
+
+      const s = STEPS[activeStep];
+      document.getElementById("stepDetail").innerHTML = `
+        <h3>${s.title}</h3>
+        <div class="step-kv">
+          <div class="kv-box">
+            <div class="kv-label">Acteur Principal</div>
+            <div class="kv-val">${s.actor}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">Entrées Clés</div>
+            <div class="kv-val">${s.inputs}</div>
+          </div>
+          <div class="kv-box" style="grid-column: 1 / -1;">
+            <div class="kv-label">Sorties &amp; Artefacts</div>
+            <div class="kv-val">${s.outputs}</div>
+          </div>
+        </div>
+        <div class="step-guard">
+          <strong><i class="fa-solid fa-shield-check"></i> Garde-fou / Décision :</strong> ${s.guard}
+        </div>
+      `;
+    }
+
+    function selectStep(idx) {
+      activeStep = idx;
+      renderSteps();
+    }
+
+    function filterSquad(route, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const list = route === "ALL" ? SQUAD : SQUAD.filter(a => a.route === route);
+      document.getElementById("squadGrid").innerHTML = list.map(a => {
+        const zoneCls = a.zone.includes("Confidentiel") || a.zone.includes("Sensible") ? "red" : a.zone === "Public" ? "green" : "blue";
+        const routeCls = a.route === "Local" ? "terra" : a.route === "Cloud" ? "green" : "orange";
+        return `
+          <article class="agent-card">
+            <div class="agent-top">
+              <img class="agent-img" src="${a.img}" alt="${a.name}" />
+              <div>
+                <div class="agent-name">${a.name}</div>
+                <div class="agent-id">${a.id}</div>
+              </div>
+            </div>
+            <p class="agent-role">${a.role}</p>
+            <div class="agent-tags">
+              <span class="tag ${zoneCls}">${a.zone}</span>
+              <span class="tag ${routeCls}">${a.routeLabel}</span>
+              <span class="tag">${a.skills}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderSteps();
+    filterSquad("ALL", document.querySelector(".filter-btn.active"));
+  </script>
+</body>
+</html>
