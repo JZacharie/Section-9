@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 980" width="1560" height="980">
+  <defs>
+    <style>
+      .h1 { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 22px; font-weight: 700; fill: #26221F; }
+      .h2 { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 13px; font-weight: 500; fill: #524A43; }
+      .zone-t { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.3px; }
+      .p-title { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #26221F; }
+      .p-sub { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 11px; font-weight: 500; fill: #3B3531; }
+      .p-muted { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 10.5px; font-weight: 400; fill: #524A43; }
+      .note { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 11px; font-weight: 600; fill: #26221F; }
+      .elbl { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="a-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#943E20"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#224C72"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#1A5240"/></marker>
+    <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#94430E"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#8F2223"/></marker>
+  </defs>
+  <rect width="1560" height="980" rx="14" fill="#FFFDFA"/>
+  <rect x="24" y="18" width="1512" height="62" rx="10" fill="#F3EEE7" stroke="#C8BCB0" stroke-width="1.5"/>
+  <text x="780" y="45" text-anchor="middle" class="h1">Section 9 — Technical Principle: Kubernetes &amp; Pods Architecture (Cluster jo3)</text>
+  <text x="780" y="66" text-anchor="middle" class="h2">Namespace Isolation (Standard vs Sensitive Zero-Egress) • Ephemeral K8s Jobs / FaaS Pods • Sovereign Local GPU Node • 4-DB Hybrid RAG • Zero-Bypass AI Gateway</text>
+  <rect x="24" y="98" width="244" height="278" rx="10" fill="#F6E8E2" stroke="#943E20" stroke-width="2"/>
+  <text x="38" y="120" class="zone-t" fill="#943E20">PLANE 0 · EXTERNAL / HUMANS</text>
+  <rect x="38" y="132" width="216" height="58" rx="8" fill="#FFFDFA" stroke="#943E20" stroke-width="1.5"/>
+  <text x="50" y="153" class="p-title">Business, Sponsors &amp; SRE</text>
+  <text x="50" y="170" class="p-sub">BMAD, Go/No-Go, UAT, Slack</text>
+  <rect x="38" y="206" width="216" height="68" rx="8" fill="#FFFDFA" stroke="#943E20" stroke-width="1.6"/>
+  <g transform="translate(46,224)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#943E20" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">ING</text>
+  </g>
+  <text x="86" y="228" class="p-title">Ingress / SSO Gateway</text>
+  <text x="86" y="245" class="p-sub">TLS + OIDC / RBAC auth</text>
+  <text x="86" y="261" class="p-muted">Zero-trust entry point</text>
+  <rect x="38" y="290" width="216" height="70" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.6"/>
+  <g transform="translate(46,309)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#224C72" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">POD</text>
+  </g>
+  <text x="86" y="312" class="p-title">Iris &amp; Moshi</text>
+  <text x="86" y="329" class="p-sub">Direct Voice Status Bridge</text>
+  <text x="86" y="345" class="p-muted">BMAD ↔ Observability (RO)</text>
+  <rect x="24" y="394" width="244" height="252" rx="10" fill="#F9EDE3" stroke="#94430E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="38" y="416" class="zone-t" fill="#94430E">EXTERNAL CLOUD (VIA PYLOS)</text>
+  <rect x="38" y="430" width="216" height="68" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.5"/>
+  <text x="50" y="451" class="p-title">Cloud LLM APIs</text>
+  <text x="50" y="468" class="p-sub">Gemini / Claude / OpenAI</text>
+  <text x="50" y="484" class="p-muted">Standard/Public ONLY (FinOps cap)</text>
+  <rect x="38" y="510" width="216" height="58" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.5"/>
+  <text x="50" y="531" class="p-title">GitHub / GitOps / CI</text>
+  <text x="50" y="548" class="p-sub">PRs, Actions, ArgoCD, Gates</text>
+  <rect x="38" y="580" width="216" height="52" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.5"/>
+  <text x="50" y="601" class="p-title">Slack / Teams Gates</text>
+  <text x="50" y="618" class="p-sub">Human-in-the-loop approvals</text>
+  <rect x="24" y="664" width="244" height="292" rx="10" fill="#F7E7E7" stroke="#8F2223" stroke-width="2.5"/>
+  <text x="38" y="688" class="zone-t" fill="#8F2223">NODE: jo3-gpu (SOVEREIGN)</text>
+  <g transform="translate(226,670)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NODE</text>
+  </g>
+  <rect x="38" y="708" width="216" height="74" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.6"/>
+  <g transform="translate(46,729)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">POD</text>
+  </g>
+  <text x="86" y="730" class="p-title">Ollama / vLLM</text>
+  <text x="86" y="747" class="p-sub">2× Sovereign Local GPUs</text>
+  <text x="86" y="763" class="p-muted">Confidential / PII / Core Code</text>
+  <rect x="38" y="798" width="216" height="72" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="146" y="822" text-anchor="middle" class="p-title" fill="#8F2223">0% Data Exfiltration</text>
+  <text x="146" y="841" text-anchor="middle" class="p-sub">All Sensitive namespace prompts</text>
+  <text x="146" y="857" text-anchor="middle" class="p-muted">stay 100% inside cluster jo3</text>
+  <rect x="38" y="884" width="216" height="56" rx="8" fill="#FFFDFA" stroke="#4A525A" stroke-width="1.2"/>
+  <text x="50" y="906" class="p-title">GPU Metrics Exporter</text>
+  <text x="50" y="924" class="p-sub">VRAM, tok/s → OpenObserve</text>
+  <rect x="296" y="98" width="1240" height="858" rx="12" fill="#FFFDFA" stroke="#326CE5" stroke-width="2.5"/>
+  <text x="314" y="122" class="zone-t" fill="#326CE5">KUBERNETES CLUSTER: jo3  (CNI + NetworkPolicies + RBAC + Kyverno)</text>
+  <rect x="316" y="138" width="1200" height="184" rx="10" fill="#E6EFF6" stroke="#224C72" stroke-width="2" stroke-dasharray="6 4"/>
+  <g transform="translate(326,144)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#224C72" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NS</text>
+  </g>
+  <text x="368" y="164" class="zone-t" fill="#224C72">NAMESPACE: s9-control-plane  (Plane 1 — Governance, HR, AI Gateway &amp; Memory)</text>
+  <rect x="332" y="182" width="224" height="78" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.6"/>
+  <g transform="translate(340,205)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#326CE5" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">DEP</text>
+  </g>
+  <text x="380" y="204" class="p-title">Amaraki</text>
+  <text x="380" y="221" class="p-sub">HR &amp; Mission Orchestrator</text>
+  <text x="380" y="237" class="p-muted">Contracts, K8s Jobs/FaaS</text>
+  <rect x="568" y="182" width="224" height="78" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.6"/>
+  <g transform="translate(576,205)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">CM</text>
+  </g>
+  <text x="616" y="204" class="p-title">Skills Factory</text>
+  <text x="616" y="221" class="p-sub">Skill Builder &amp; Calibration</text>
+  <text x="616" y="237" class="p-muted">MCPs, Runbooks, Frugality</text>
+  <rect x="804" y="182" width="228" height="78" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.6"/>
+  <g transform="translate(812,205)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#94430E" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">SVC</text>
+  </g>
+  <text x="852" y="204" class="p-title">Pylos (AI Gateway)</text>
+  <text x="852" y="221" class="p-sub">Zero-Bypass LLM Router</text>
+  <text x="852" y="237" class="p-muted">PII Guard, Keys, FinOps</text>
+  <rect x="1044" y="182" width="224" height="78" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.6"/>
+  <g transform="translate(1052,205)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">RBAC</text>
+  </g>
+  <text x="1092" y="204" class="p-title">Mnemosyne</text>
+  <text x="1092" y="221" class="p-sub">Enterprise Knowledge API</text>
+  <text x="1092" y="237" class="p-muted">Upstream ACL/RBAC Filter</text>
+  <rect x="1280" y="182" width="220" height="78" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.6"/>
+  <g transform="translate(1288,205)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#326CE5" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">DEP</text>
+  </g>
+  <text x="1328" y="204" class="p-title">Togusa</text>
+  <text x="1328" y="221" class="p-sub">PR &amp; Planning Cockpit</text>
+  <text x="1328" y="237" class="p-muted">Risk-Based Human Gates</text>
+  <rect x="332" y="272" width="1168" height="36" rx="6" fill="#FFFDFA" stroke="#224C72" stroke-width="1.2"/>
+  <text x="916" y="294" text-anchor="middle" class="note">Control Plane Invariants:  100% Missions via Amaraki Contract  •  100% LLM Calls via Pylos  •  100% RAG Filtered by Mnemosyne ACL/RBAC</text>
+  <rect x="316" y="346" width="584" height="246" rx="10" fill="#E5F0EC" stroke="#1A5240" stroke-width="2" stroke-dasharray="6 4"/>
+  <g transform="translate(326,352)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NS</text>
+  </g>
+  <text x="368" y="372" class="zone-t" fill="#1A5240">NAMESPACE: s9-exec-standard  (Plane 2 — Ephemeral Jobs / FaaS)</text>
+  <rect x="332" y="392" width="178" height="74" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.6"/>
+  <g transform="translate(340,413)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">JOB</text>
+  </g>
+  <text x="380" y="414" class="p-title">antigravity-dev</text>
+  <text x="380" y="431" class="p-sub">Build &amp; SIT</text>
+  <text x="380" y="447" class="p-muted">Hybrid (Pylos)</text>
+  <rect x="520" y="392" width="178" height="74" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.6"/>
+  <g transform="translate(528,413)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">JOB</text>
+  </g>
+  <text x="568" y="414" class="p-title">antigravity-cli</text>
+  <text x="568" y="431" class="p-sub">CI/CD &amp; PRs</text>
+  <text x="568" y="447" class="p-muted">Linters + GitOps</text>
+  <rect x="708" y="392" width="178" height="74" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.6"/>
+  <g transform="translate(716,413)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">FAAS</text>
+  </g>
+  <text x="756" y="414" class="p-title">Business Pods</text>
+  <text x="756" y="431" class="p-sub">News / Google</text>
+  <text x="756" y="447" class="p-muted">Extensible Squad</text>
+  <rect x="332" y="478" width="318" height="98" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.2"/>
+  <text x="344" y="498" class="p-title" fill="#1A5240">Ephemeral Pod Anatomy (Destroyed post-Job)</text>
+  <text x="344" y="516" class="p-sub">• Mounted Skills (ConfigMap / MCP sidecar)</text>
+  <text x="344" y="533" class="p-sub">• Ephemeral Vault Lease (TTL = Job)</text>
+  <text x="344" y="550" class="p-sub">• Pylos Virtual Key + FinOps Cap</text>
+  <text x="344" y="567" class="p-sub">• OTLP Exporter → OpenObserve</text>
+  <rect x="662" y="478" width="224" height="98" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.6"/>
+  <g transform="translate(670,511)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#224C72" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NP</text>
+  </g>
+  <text x="710" y="500" class="p-title">NetPol: Standard</text>
+  <text x="710" y="517" class="p-sub">Egress ONLY to Pylos,</text>
+  <text x="710" y="533" class="p-muted">Mnemosyne, Vault &amp; Git</text>
+  <rect x="920" y="346" width="596" height="246" rx="10" fill="#F7E7E7" stroke="#8F2223" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <g transform="translate(930,352)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NS</text>
+  </g>
+  <text x="972" y="372" class="zone-t" fill="#8F2223">NAMESPACE: s9-exec-sensitive  (Plane 2 — ZERO INTERNET EGRESS)</text>
+  <rect x="936" y="392" width="182" height="74" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.6"/>
+  <g transform="translate(944,413)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">JOB</text>
+  </g>
+  <text x="984" y="414" class="p-title">code-reviewer</text>
+  <text x="984" y="431" class="p-sub">AppSec &amp; ADRs</text>
+  <text x="984" y="447" class="p-muted">Strict Local GPU</text>
+  <rect x="1128" y="392" width="182" height="74" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.6"/>
+  <g transform="translate(1136,413)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">JOB</text>
+  </g>
+  <text x="1176" y="414" class="p-title">incident / diag</text>
+  <text x="1176" y="431" class="p-sub">SRE &amp; K8s Diag</text>
+  <text x="1176" y="447" class="p-muted">Strict Local GPU</text>
+  <rect x="1320" y="392" width="180" height="74" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.6"/>
+  <g transform="translate(1328,413)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">JOB</text>
+  </g>
+  <text x="1368" y="414" class="p-title">sec / finops</text>
+  <text x="1368" y="431" class="p-sub">Trivy, CIS, Mail</text>
+  <text x="1368" y="447" class="p-muted">Strict Local GPU</text>
+  <rect x="936" y="478" width="306" height="98" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.6"/>
+  <g transform="translate(944,511)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NP</text>
+  </g>
+  <text x="984" y="500" class="p-title">NetPol: DENY ALL INTERNET</text>
+  <text x="984" y="517" class="p-sub">Zero external egress via CNI.</text>
+  <text x="984" y="533" class="p-muted">Pylos → Node jo3-gpu ONLY</text>
+  <rect x="1254" y="478" width="246" height="98" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.2"/>
+  <text x="1266" y="498" class="p-title" fill="#8F2223">Zero-Trust Isolation</text>
+  <text x="1266" y="516" class="p-sub">• Read-only rootfs, non-root</text>
+  <text x="1266" y="533" class="p-sub">• Kyverno admission policies</text>
+  <text x="1266" y="550" class="p-sub">• Ephemeral Vault leases only</text>
+  <text x="1266" y="567" class="p-sub">• Immutable audit in Mnemosyne</text>
+  <rect x="316" y="616" width="584" height="320" rx="10" fill="#F3EEE7" stroke="#1A5240" stroke-width="2" stroke-dasharray="6 4"/>
+  <g transform="translate(326,622)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NS</text>
+  </g>
+  <text x="368" y="642" class="zone-t" fill="#1A5240">NAMESPACE: s9-data  (4-DB Hybrid RAG · StatefulSets &amp; PVs)</text>
+  <rect x="332" y="664" width="270" height="96" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.6"/>
+  <g transform="translate(340,696)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#224C72" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">STS</text>
+  </g>
+  <text x="380" y="686" class="p-title">Qdrant (Vector DB)</text>
+  <text x="380" y="703" class="p-sub">DB 1 · Semantic Search</text>
+  <text x="380" y="719" class="p-muted">Docs, ADRs, Runbooks, PM</text>
+  <rect x="616" y="664" width="270" height="96" rx="8" fill="#FFFDFA" stroke="#943E20" stroke-width="1.6"/>
+  <g transform="translate(624,696)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#943E20" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">STS</text>
+  </g>
+  <text x="664" y="686" class="p-title">Knowledge Graph</text>
+  <text x="664" y="703" class="p-sub">DB 2 · Enterprise Topology</text>
+  <text x="664" y="719" class="p-muted">Services, Teams, Deps</text>
+  <rect x="332" y="774" width="270" height="96" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.6"/>
+  <g transform="translate(340,806)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">STS</text>
+  </g>
+  <text x="380" y="796" class="p-title">PostgreSQL (SQL)</text>
+  <text x="380" y="813" class="p-sub">DB 3 · Governance &amp; Audit</text>
+  <text x="380" y="829" class="p-muted">Contracts, Skills, FinOps</text>
+  <rect x="616" y="774" width="270" height="96" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.6"/>
+  <g transform="translate(624,806)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#94430E" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">STS</text>
+  </g>
+  <text x="664" y="796" class="p-title">Redis (Cache)</text>
+  <text x="664" y="813" class="p-sub">DB 4 · Short-Term Memory</text>
+  <text x="664" y="829" class="p-muted">Sessions, Locks, Rate Limit</text>
+  <rect x="332" y="886" width="554" height="34" rx="6" fill="#FFFDFA" stroke="#C8BCB0" stroke-width="1"/>
+  <text x="609" y="907" text-anchor="middle" class="p-sub">3 Separated Memories: Episodic (missions) • Decisional (ADRs) • Global Organization Context</text>
+  <rect x="920" y="616" width="596" height="320" rx="10" fill="#EEF1F4" stroke="#4A525A" stroke-width="2" stroke-dasharray="6 4"/>
+  <g transform="translate(930,622)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#4A525A" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NS</text>
+  </g>
+  <text x="972" y="642" class="zone-t" fill="#4A525A">NAMESPACE: s9-observability-sre  (Plane 3 — SRE, OTLP &amp; Vault)</text>
+  <rect x="936" y="664" width="276" height="96" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.6"/>
+  <g transform="translate(944,696)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#1A5240" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">DEP</text>
+  </g>
+  <text x="984" y="686" class="p-title">Kusanagi (Agentic SRE)</text>
+  <text x="984" y="703" class="p-sub">Cluster Topology Probe</text>
+  <text x="984" y="719" class="p-muted">24/7 Bounded Remediation</text>
+  <rect x="1224" y="664" width="276" height="96" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.6"/>
+  <g transform="translate(1232,696)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#94430E" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">OTLP</text>
+  </g>
+  <text x="1272" y="686" class="p-title">OpenObserve (OTLP)</text>
+  <text x="1272" y="703" class="p-sub">Traces, Token Usage, Costs</text>
+  <text x="1272" y="719" class="p-muted">Tool Calls &amp; Code Metrics</text>
+  <rect x="936" y="774" width="276" height="96" rx="8" fill="#FFFDFA" stroke="#8F2223" stroke-width="1.6"/>
+  <g transform="translate(944,806)">
+    <polygon points="16,0 31,8 31,24 16,32 1,24 1,8" fill="#8F2223" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="16" y="20" text-anchor="middle" font-family="Consolas,monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">SEC</text>
+  </g>
+  <text x="984" y="796" class="p-title">Vault / OpenBao</text>
+  <text x="984" y="813" class="p-sub">Dynamic Ephemeral Secrets</text>
+  <text x="984" y="829" class="p-muted">0 Plaintext Secrets in Git</text>
+  <rect x="1224" y="774" width="276" height="96" rx="8" fill="#FFFDFA" stroke="#4A525A" stroke-width="1.4"/>
+  <text x="1238" y="796" class="p-title" fill="#4A525A">L&amp;D &amp; HR Scoring Loop</text>
+  <text x="1238" y="815" class="p-sub">• Correlates cost, latency &amp; quality</text>
+  <text x="1238" y="832" class="p-sub">• Scores agent competencies</text>
+  <text x="1238" y="849" class="p-sub">• Tunes Skills Factory &amp; Iris/Moshi</text>
+  <rect x="936" y="886" width="564" height="34" rx="6" fill="#FFFDFA" stroke="#C8BCB0" stroke-width="1"/>
+  <text x="1218" y="907" text-anchor="middle" class="p-sub">24/7 SRE Guardrails: Action ceilings • Human-in-the-loop on critical • Automated Post-Mortems</text>
+  <line x1="146" y1="190" x2="146" y2="204" stroke="#943E20" stroke-width="2" marker-end="url(#a-terra)"/>
+  <path d="M 254 240 L 330 240" fill="none" stroke="#943E20" stroke-width="2.2" marker-end="url(#a-terra)"/>
+  <path d="M 444 260 L 444 344" fill="none" stroke="#224C72" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M 480 260 L 480 330 L 1030 330 L 1030 344" fill="none" stroke="#8F2223" stroke-width="2" marker-end="url(#a-red)"/>
+  <path d="M 850 346 L 850 262" fill="none" stroke="#94430E" stroke-width="2" marker-end="url(#a-orange)"/>
+  <path d="M 970 346 L 970 326 L 950 326 L 950 262" fill="none" stroke="#8F2223" stroke-width="2.2" marker-end="url(#a-red)"/>
+  <path d="M 918 182 L 918 128 L 284 128 L 284 464 L 256 464" fill="none" stroke="#94430E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a-orange)"/>
+  <path d="M 896 182 L 896 118 L 276 118 L 276 745 L 256 745" fill="none" stroke="#8F2223" stroke-width="2.5" marker-end="url(#a-red)"/>
+  <path d="M 1156 260 L 1156 336 L 908 336 L 908 604 L 750 604 L 750 614" fill="none" stroke="#1A5240" stroke-width="2" marker-end="url(#a-green)"/>
+  <path d="M 936 712 L 888 712" fill="none" stroke="#1A5240" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a-green)"/>
+  <path d="M 1180 592 L 1180 604 L 1360 604 L 1360 662" fill="none" stroke="#94430E" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a-orange)"/>
+  <path d="M 1074 592 L 1074 772" fill="none" stroke="#8F2223" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a-red)"/>
+</svg>

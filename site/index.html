@@ -21,7 +21,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
@@ -720,6 +720,61 @@
       color: var(--ink);
     }
 
+    /* Interactive Excalidraw Stage */
+    .excal-stage {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 460px;
+      background: #FFFDFA;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .excal-toolbar {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      box-shadow: 0 2px 10px rgba(38, 34, 31, 0.08);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      z-index: 5;
+    }
+    .excal-badge {
+      background: var(--terracotta-tint);
+      color: var(--terracotta);
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .excal-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .excal-btn:hover {
+      background: var(--stone-soft);
+    }
+    .excal-zoom {
+      min-width: 42px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
     /* Footer */
     footer {
       background: var(--stone-soft);
@@ -762,6 +817,7 @@
 
       <nav class="nav-links">
         <a href="#organization">Organization</a>
+        <a href="#blueprints">Blueprints (K8s)</a>
         <a href="#lifecycle">BMAD → Run Lifecycle</a>
         <a href="#squad">Squad &amp; Roles</a>
         <a href="#sovereignty">Sovereignty &amp; RAG</a>
@@ -790,7 +846,8 @@
               and auditable human sign-offs at every critical gate.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="#organization"><i class="fa-solid fa-sitemap"></i> Explore Organization</a>
+              <a class="btn btn-primary" href="#blueprints"><i class="fa-solid fa-layer-group"></i> Architecture Blueprints (Draw.io / K8s)</a>
+              <a class="btn" href="#organization"><i class="fa-solid fa-sitemap"></i> Explore Organization</a>
               <a class="btn" href="#lifecycle"><i class="fa-solid fa-diagram-project"></i> View BMAD → SRE Lifecycle</a>
               <a class="btn" href="https://github.com/JZacharie/Section-9" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repo &amp; PPTX Decks</a>
             </div>
@@ -1002,6 +1059,32 @@
             </p>
           </div>
         </div>
+        <!-- Architecture Blueprints (Draw.io & K8s) -->
+        <div id="blueprints" style="margin-top:36px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:16px;">
+            <div>
+              <div class="section-eyebrow">Architecture Blueprints · Draw.io &amp; Kubernetes</div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;color:var(--ink);">Software Factory &amp; Technical Principle (K8s / Pods)</h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-primary" id="archExcalidrawLink" href="assets/section9-k8s-technical.excalidraw" download="section9-k8s-technical.excalidraw"><i class="fa-solid fa-pen-nib"></i> Download .excalidraw</a>
+              <a class="btn" href="assets/section9-architecture.drawio" download="section9-architecture.drawio"><i class="fa-solid fa-download"></i> Download .drawio (2 Tabs)</a>
+              <a class="btn" id="archOpenSvg" href="assets/arch_k8s_technical.svg" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Open Full SVG</a>
+            </div>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom:14px;">
+            <button class="filter-btn active" onclick="selectBlueprint('k8s', this)"><i class="fa-solid fa-dharmachakra"></i> 2. Technical Principle (Kubernetes &amp; Pods)</button>
+            <button class="filter-btn" onclick="selectBlueprint('factory', this)"><i class="fa-solid fa-industry"></i> 1. Software Factory (SDLC &amp; Governance)</button>
+          </div>
+
+          <div class="diagram-frame">
+            <div id="excalidrawStage" class="excal-stage" aria-label="Interactive Excalidraw Architecture Diagram"></div>
+            <div class="diagram-caption" id="archDiagramCaption">
+              <strong>Kubernetes &amp; Pods Technical Principle (Cluster <code>jo3</code>):</strong> rendered live from <code>section9-k8s-technical.excalidraw</code> (drag to pan, Ctrl+scroll or toolbar to zoom) — strict namespace isolation (<code>s9-exec-standard</code> vs <code>s9-exec-sensitive</code> Zero-Egress), ephemeral K8s Jobs / FaaS pods, zero-bypass AI Gateway (<code>Pylos</code>), sovereign local GPU node (<code>Ollama / vLLM</code>), 4-DB hybrid RAG (<code>Mnemosyne</code>), and 24/7 SRE.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1206,6 +1289,7 @@
     </div>
   </footer>
 
+  <script src="assets/excalidraw-viewer.js"></script>
   <script>
     const STEPS = [
       {
@@ -1320,7 +1404,36 @@
 
     function selectStep(idx) {
       activeStep = idx;
-      renderSteps();
+      function selectBlueprint(mode, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const stage = document.getElementById("excalidrawStage");
+      const cap = document.getElementById("archDiagramCaption");
+      const openLink = document.getElementById("archOpenSvg");
+      const excalLink = document.getElementById("archExcalidrawLink");
+      if (mode === "factory") {
+        openLink.href = "assets/arch_software_factory.svg";
+        excalLink.href = "assets/section9-software-factory.excalidraw";
+        excalLink.setAttribute("download", "section9-software-factory.excalidraw");
+        if (window.Section9Excalidraw) {
+          window.Section9Excalidraw.mount(stage, "assets/section9-software-factory.excalidraw", "assets/arch_software_factory.svg");
+        }
+        cap.innerHTML = "<strong>Software Factory (SDLC &amp; Governance):</strong> rendered live from <code>section9-software-factory.excalidraw</code> (drag to pan, Ctrl+scroll or toolbar to zoom) — 5 operational stages from BMAD Discovery to 24/7 Agentic SRE, backed by Factory-as-Code, OTLP/FinOps traceability, and closed-loop L&amp;D Post-Mortems.";
+      } else {
+        openLink.href = "assets/arch_k8s_technical.svg";
+        excalLink.href = "assets/section9-k8s-technical.excalidraw";
+        excalLink.setAttribute("download", "section9-k8s-technical.excalidraw");
+        if (window.Section9Excalidraw) {
+          window.Section9Excalidraw.mount(stage, "assets/section9-k8s-technical.excalidraw", "assets/arch_k8s_technical.svg");
+        }
+        cap.innerHTML = "<strong>Kubernetes &amp; Pods Technical Principle (Cluster <code>jo3</code>):</strong> rendered live from <code>section9-k8s-technical.excalidraw</code> (drag to pan, Ctrl+scroll or toolbar to zoom) — strict namespace isolation (<code>s9-exec-standard</code> vs <code>s9-exec-sensitive</code> Zero-Egress), ephemeral K8s Jobs / FaaS pods, zero-bypass AI Gateway (<code>Pylos</code>), sovereign local GPU node (<code>Ollama / vLLM</code>), 4-DB hybrid RAG (<code>Mnemosyne</code>), and 24/7 SRE.";
+      }
+    }
+
+    selectBlueprint("k8s");
+    renderSteps();
     }
 
     function filterSquad(route, btn) {
@@ -1351,6 +1464,35 @@
       }).join("");
     }
 
+    function selectBlueprint(mode, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const stage = document.getElementById("excalidrawStage");
+      const cap = document.getElementById("archDiagramCaption");
+      const openLink = document.getElementById("archOpenSvg");
+      const excalLink = document.getElementById("archExcalidrawLink");
+      if (mode === "factory") {
+        openLink.href = "assets/arch_software_factory.svg";
+        excalLink.href = "assets/section9-software-factory.excalidraw";
+        excalLink.setAttribute("download", "section9-software-factory.excalidraw");
+        if (window.Section9Excalidraw) {
+          window.Section9Excalidraw.mount(stage, "assets/section9-software-factory.excalidraw", "assets/arch_software_factory.svg");
+        }
+        cap.innerHTML = "<strong>Software Factory (SDLC &amp; Governance):</strong> rendered live from <code>section9-software-factory.excalidraw</code> (drag to pan, Ctrl+scroll or toolbar to zoom) — 5 operational stages from BMAD Discovery to 24/7 Agentic SRE, backed by Factory-as-Code, OTLP/FinOps traceability, and closed-loop L&amp;D Post-Mortems.";
+      } else {
+        openLink.href = "assets/arch_k8s_technical.svg";
+        excalLink.href = "assets/section9-k8s-technical.excalidraw";
+        excalLink.setAttribute("download", "section9-k8s-technical.excalidraw");
+        if (window.Section9Excalidraw) {
+          window.Section9Excalidraw.mount(stage, "assets/section9-k8s-technical.excalidraw", "assets/arch_k8s_technical.svg");
+        }
+        cap.innerHTML = "<strong>Kubernetes &amp; Pods Technical Principle (Cluster <code>jo3</code>):</strong> rendered live from <code>section9-k8s-technical.excalidraw</code> (drag to pan, Ctrl+scroll or toolbar to zoom) — strict namespace isolation (<code>s9-exec-standard</code> vs <code>s9-exec-sensitive</code> Zero-Egress), ephemeral K8s Jobs / FaaS pods, zero-bypass AI Gateway (<code>Pylos</code>), sovereign local GPU node (<code>Ollama / vLLM</code>), 4-DB hybrid RAG (<code>Mnemosyne</code>), and 24/7 SRE.";
+      }
+    }
+
+    selectBlueprint("k8s");
     renderSteps();
     filterSquad("ALL", document.querySelector(".filter-btn.active"));
   </script>

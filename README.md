@@ -26,6 +26,20 @@ Instead of running an unmanageable swarm of isolated prompts, Section 9 structur
 
 ---
 
+## Architecture Blueprints (Excalidraw, Draw.io & Kubernetes)
+
+Editable sources with Kubernetes icons:
+- **Excalidraw (with embedded K8s SVG icons):** [`section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) · [`section9-k8s-technical.excalidraw`](docs/architecture/section9-k8s-technical.excalidraw)
+- **Draw.io (2 Tabs, `mxgraph.kubernetes.icon2`):** [`section9-architecture.drawio`](docs/architecture/section9-architecture.drawio)
+
+### 1. Software Factory (SDLC & Governance)
+![Section 9 — Software Factory (SDLC & Governance)](docs/assets/arch_software_factory.svg)
+
+### 2. Technical Principle — Kubernetes & Pods (`jo3` Cluster)
+![Section 9 — Technical Principle: Kubernetes & Pods Architecture](docs/assets/arch_k8s_technical.svg)
+
+---
+
 ## Core Objectives
 
 1. **Industrialize delivery without sacrificing business rigor:** Functional interviews ([BMAD Method](https://docs.bmad-method.org)), explicit coding rules, and strategic trade-offs remain human-led; the **Software Factory** builds code, tests, security scans, and executive decision decks.
@@ -64,7 +78,10 @@ Instead of running an unmanageable swarm of isolated prompts, Section 9 structur
 | [`docs/Plan_Action_Agentic_Talent_Squad_OS.md`](docs/Plan_Action_Agentic_Talent_Squad_OS.md) | Executive action plan & target architecture reference. |
 | [`docs/ACTION_PLAN.md`](docs/ACTION_PLAN.md) | Post-Waves 1–4 deployment plan and live telemetry integration. |
 | [`docs/REVIEW-PROJETS-2026-11-29.md`](docs/REVIEW-PROJETS-2026-11-29.md) | Technical review of ecosystem repositories (CI/CD, test coverage, security). |
-| [`scripts/`](scripts/) | Deck/portrait generators (`build_pptx.py`, `build_agent_portraits.py`) and GitOps sync (`sync_to_jo3.py`). |
+| [`docs/architecture/section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) | **Editable Excalidraw — Software Factory** — SDLC & Governance (BMAD → Run 24/7) with embedded SVG icons. |
+| [`docs/architecture/section9-k8s-technical.excalidraw`](docs/architecture/section9-k8s-technical.excalidraw) | **Editable Excalidraw — Technical Principle (K8s / Pods)** — Cluster `jo3`, Namespaces, Jobs, NetworkPolicies, GPU Node & 4-DB RAG with 27 embedded Kubernetes icons. |
+| [`docs/architecture/section9-architecture.drawio`](docs/architecture/section9-architecture.drawio) | **Editable Draw.io Architecture (2 Tabs)** — Software Factory SDLC & Technical Principle (Kubernetes Namespaces, Pods, Jobs, NetworkPolicies, GPU Node). |
+| [`scripts/`](scripts/) | Diagram/deck/portrait generators (`build_excalidraw_diagrams.py`, `build_architecture_diagrams.py`, `build_pptx.py`, `build_agent_portraits.py`) and GitOps sync (`sync_to_jo3.py`). |
 
 ---
 

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1432 860" width="1432" height="860">
+  <defs>
+    <style>
+      .h1 { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 24px; font-weight: 700; fill: #26221F; }
+      .h2 { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 13.5px; font-weight: 500; fill: #524A43; }
+      .plane-t { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 13px; font-weight: 700; }
+      .plane-b { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 12px; font-weight: 400; fill: #26221F; }
+      .st-title { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
+      .st-sub { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 11px; font-weight: 500; fill: #F6F4F1; }
+      .c-title { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #26221F; }
+      .c-body { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 11.5px; font-weight: 500; fill: #3B3531; }
+      .c-muted { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 11px; font-weight: 400; fill: #524A43; }
+      .pill { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; }
+      .edge-lbl { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#26221F"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8F2223"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A5240"/>
+    </marker>
+  </defs>
+
+  <rect width="1432" height="860" rx="14" fill="#FFFDFA"/>
+
+  <!-- Header -->
+  <rect x="36" y="20" width="1360" height="66" rx="10" fill="#F3EEE7" stroke="#C8BCB0" stroke-width="1.5"/>
+  <text x="716" y="49" text-anchor="middle" class="h1">Section 9 — Agentic Software Factory (SDLC &amp; Governance)</text>
+  <text x="716" y="72" text-anchor="middle" class="h2">Inspired by Atlas AI SDLC • From BMAD Discovery to 24/7 Agentic SRE with Human Checkpoints, Ephemeral Sandboxes &amp; 0% PII Exfiltration</text>
+
+  <!-- Plane 0 Human Governance -->
+  <rect x="36" y="102" width="1360" height="62" rx="10" fill="#F6E8E2" stroke="#943E20" stroke-width="2"/>
+  <text x="54" y="126" class="plane-t" fill="#943E20">PLANE 0 — HUMAN GOVERNANCE &amp; USER CONTEXT (DECISION AUTHORITY)</text>
+  <text x="54" y="148" class="plane-b">Business, Sponsors &amp; SRE own functional intent (BMAD), explicit Go/No-Go arbitration, Pre-Prod UAT &amp; direct voice status queries (Iris / Moshi).</text>
+
+  <!-- 5 Stages -->
+  <g transform="translate(36, 182)">
+    <rect width="256" height="386" rx="12" fill="#F9EDE3" stroke="#94430E" stroke-width="2"/>
+    <rect x="0" y="0" width="256" height="50" rx="12" fill="#94430E"/>
+    <rect x="0" y="36" width="256" height="14" fill="#94430E"/>
+    <text x="128" y="23" text-anchor="middle" class="st-title">1. INTAKE &amp; DISCOVERY</text>
+    <text x="128" y="41" text-anchor="middle" class="st-sub">BMAD Method + Signals</text>
+    <rect x="12" y="64" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.2"/>
+    <text x="22" y="86" class="c-title">BMAD Interview</text>
+    <text x="22" y="106" class="c-body">Human + BMAD AI + Client</text>
+    <text x="22" y="123" class="c-muted">Needs, invariants, rules</text>
+    <rect x="12" y="150" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.2"/>
+    <text x="22" y="172" class="c-title">Signals &amp; Triage</text>
+    <text x="22" y="192" class="c-body">Tickets, alerts, Iris / Moshi</text>
+    <text x="22" y="209" class="c-muted">Voice status queries (RO)</text>
+    <rect x="12" y="236" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.2"/>
+    <text x="22" y="258" class="c-title">Enterprise Context</text>
+    <text x="22" y="278" class="c-body">Mnemosyne 4-DB RAG (ACL)</text>
+    <text x="22" y="295" class="c-muted">ADRs &amp; domain policies</text>
+    <rect x="12" y="330" width="232" height="42" rx="8" fill="#FFFDFA" stroke="#94430E" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="128" y="355" text-anchor="middle" class="pill" fill="#94430E">Output: Spec &amp; Acceptance Criteria</text>
+  </g>
+  <line x1="294" y1="375" x2="310" y2="375" stroke="#26221F" stroke-width="2.8" marker-end="url(#arr-ink)"/>
+  <g transform="translate(312, 182)">
+    <rect width="256" height="386" rx="12" fill="#F6E8E2" stroke="#943E20" stroke-width="2"/>
+    <rect x="0" y="0" width="256" height="50" rx="12" fill="#943E20"/>
+    <rect x="0" y="36" width="256" height="14" fill="#943E20"/>
+    <text x="128" y="23" text-anchor="middle" class="st-title">2. FRAME &amp; ARBITRATE</text>
+    <text x="128" y="41" text-anchor="middle" class="st-sub">Planning &amp; Executive Gate</text>
+    <rect x="12" y="64" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#943E20" stroke-width="1.2"/>
+    <text x="22" y="86" class="c-title">Impact &amp; FinOps</text>
+    <text x="22" y="106" class="c-body">Arch, AppSec &amp; FinOps</text>
+    <text x="22" y="123" class="c-muted">Costs, Infra, Risk Matrix</text>
+    <rect x="12" y="150" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#943E20" stroke-width="1.2"/>
+    <text x="22" y="172" class="c-title">Executive Go/No-Go</text>
+    <text x="22" y="192" class="c-body">Sponsor / Arch Board</text>
+    <text x="22" y="209" class="c-muted">Decision deck &amp; scope</text>
+    <rect x="12" y="236" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#943E20" stroke-width="1.2"/>
+    <text x="22" y="258" class="c-title">Mission Contract</text>
+    <text x="22" y="278" class="c-body">Amaraki (Talent Broker)</text>
+    <text x="22" y="295" class="c-muted">ACL, budget cap, Skills</text>
+    <rect x="12" y="330" width="232" height="42" rx="8" fill="#FFFDFA" stroke="#943E20" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="128" y="355" text-anchor="middle" class="pill" fill="#943E20">Gate: Explicit Human Sign-Off</text>
+  </g>
+  <line x1="570" y1="375" x2="586" y2="375" stroke="#26221F" stroke-width="2.8" marker-end="url(#arr-ink)"/>
+  <g transform="translate(588, 182)">
+    <rect width="256" height="386" rx="12" fill="#E5F0EC" stroke="#1A5240" stroke-width="2"/>
+    <rect x="0" y="0" width="256" height="50" rx="12" fill="#1A5240"/>
+    <rect x="0" y="36" width="256" height="14" fill="#1A5240"/>
+    <text x="128" y="23" text-anchor="middle" class="st-title">3. BUILD (SANDBOX)</text>
+    <text x="128" y="41" text-anchor="middle" class="st-sub">Ephemeral K8s / FaaS Jobs</text>
+    <rect x="12" y="64" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.2"/>
+    <text x="22" y="86" class="c-title">Isolated Namespaces</text>
+    <text x="22" y="106" class="c-body">Standard vs Sensitive</text>
+    <text x="22" y="123" class="c-muted">Zero-Egress + Vault lease</text>
+    <rect x="12" y="150" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.2"/>
+    <text x="22" y="172" class="c-title">Extensible Squad</text>
+    <text x="22" y="192" class="c-body">Dev, QA, AppSec, Biz</text>
+    <text x="22" y="209" class="c-muted">Frugal Skills injected</text>
+    <rect x="12" y="236" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.2"/>
+    <text x="22" y="258" class="c-title">AI Gateway (Pylos)</text>
+    <text x="22" y="278" class="c-body">0% PII Exfiltration</text>
+    <text x="22" y="295" class="c-muted">Local GPU or Capped Cloud</text>
+    <rect x="12" y="330" width="232" height="42" rx="8" fill="#FFFDFA" stroke="#1A5240" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="128" y="355" text-anchor="middle" class="pill" fill="#1A5240">Output: Code, Tests, Manifests, PR</text>
+  </g>
+  <line x1="846" y1="375" x2="862" y2="375" stroke="#26221F" stroke-width="2.8" marker-end="url(#arr-ink)"/>
+  <g transform="translate(864, 182)">
+    <rect width="256" height="386" rx="12" fill="#E6EFF6" stroke="#224C72" stroke-width="2"/>
+    <rect x="0" y="0" width="256" height="50" rx="12" fill="#224C72"/>
+    <rect x="0" y="36" width="256" height="14" fill="#224C72"/>
+    <text x="128" y="23" text-anchor="middle" class="st-title">4. VERIFY &amp; REVIEW</text>
+    <text x="128" y="41" text-anchor="middle" class="st-sub">Deterministic Gates &amp; UAT</text>
+    <rect x="12" y="64" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.2"/>
+    <text x="22" y="86" class="c-title">CI / SIT Pipeline</text>
+    <text x="22" y="106" class="c-body">Tests, linters, Trivy/CIS</text>
+    <text x="22" y="123" class="c-muted">Fail → loops back to Build</text>
+    <rect x="12" y="150" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.2"/>
+    <text x="22" y="172" class="c-title">Review (Togusa)</text>
+    <text x="22" y="192" class="c-body">Risk-based PR cockpit</text>
+    <text x="22" y="209" class="c-muted">Code Reviewer + Human</text>
+    <rect x="12" y="236" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.2"/>
+    <text x="22" y="258" class="c-title">Pre-Prod UAT</text>
+    <text x="22" y="278" class="c-body">Key Users &amp; Sponsor</text>
+    <text x="22" y="295" class="c-muted">Functional &amp; UX sign-off</text>
+    <rect x="12" y="330" width="232" height="42" rx="8" fill="#FFFDFA" stroke="#224C72" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="128" y="355" text-anchor="middle" class="pill" fill="#224C72">Gate: Verified + Pre-Prod Approved</text>
+  </g>
+  <line x1="1122" y1="375" x2="1138" y2="375" stroke="#26221F" stroke-width="2.8" marker-end="url(#arr-ink)"/>
+  <g transform="translate(1140, 182)">
+    <rect width="256" height="386" rx="12" fill="#EEF1F4" stroke="#4A525A" stroke-width="2"/>
+    <rect x="0" y="0" width="256" height="50" rx="12" fill="#4A525A"/>
+    <rect x="0" y="36" width="256" height="14" fill="#4A525A"/>
+    <text x="128" y="23" text-anchor="middle" class="st-title">5. SHIP &amp; 24/7 RUN</text>
+    <text x="128" y="41" text-anchor="middle" class="st-sub">Planned SRE &amp; Closed Loop</text>
+    <rect x="12" y="64" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#4A525A" stroke-width="1.2"/>
+    <text x="22" y="86" class="c-title">Planned Cutover</text>
+    <text x="22" y="106" class="c-body">Canary / Blue-Green</text>
+    <text x="22" y="123" class="c-muted">Runbook &amp; rollback ready</text>
+    <rect x="12" y="150" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#4A525A" stroke-width="1.2"/>
+    <text x="22" y="172" class="c-title">24/7 Agentic SRE</text>
+    <text x="22" y="192" class="c-body">Kusanagi + Responder</text>
+    <text x="22" y="209" class="c-muted">Bounded auto-remediation</text>
+    <rect x="12" y="236" width="232" height="74" rx="8" fill="#FFFDFA" stroke="#4A525A" stroke-width="1.2"/>
+    <text x="22" y="258" class="c-title">Post-Mortem &amp; L&amp;D</text>
+    <text x="22" y="278" class="c-body">New SIT tests &amp; Skills</text>
+    <text x="22" y="295" class="c-muted">Feeds back to BMAD/RAG</text>
+    <rect x="12" y="330" width="232" height="42" rx="8" fill="#FFFDFA" stroke="#4A525A" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="128" y="355" text-anchor="middle" class="pill" fill="#4A525A">Output: Resilient Prod + Learning</text>
+  </g>
+
+  <!-- Verify -> Build Auto-Fix Loop -->
+  <path d="M 940 568 L 940 598 L 760 598 L 760 572" fill="none" stroke="#8F2223" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+  <rect x="782" y="586" width="136" height="22" rx="5" fill="#FFFDFA" stroke="#8F2223" stroke-width="1"/>
+  <text x="850" y="601" text-anchor="middle" class="edge-lbl" fill="#8F2223">Failed check → auto-fix</text>
+
+  <!-- Cross-cutting Foundation Bands (Across the Chain) -->
+  <rect x="36" y="624" width="1360" height="62" rx="10" fill="#E6EFF6" stroke="#224C72" stroke-width="2"/>
+  <text x="54" y="648" class="plane-t" fill="#224C72">SHARED SETUP &amp; FACTORY-AS-CODE (CONTROL PLANE)</text>
+  <text x="54" y="670" class="plane-b">Versioned agent definitions, Skills Factory (frugal calibration), Amaraki mission contracts, Pylos AI Gateway routing rules, Mnemosyne ACL/RBAC &amp; Vault ephemeral leases.</text>
+
+  <rect x="36" y="700" width="1360" height="62" rx="10" fill="#F9EDE3" stroke="#94430E" stroke-width="2"/>
+  <text x="54" y="724" class="plane-t" fill="#94430E">TRACEABILITY, SECURITY &amp; FINOPS (OPENOBSERVE OTLP)</text>
+  <text x="54" y="746" class="plane-b">Every run correlated by mission ID: OTLP traces, LLM token usage &amp; FinOps cost per task (antigravity_llm_usage), tool latency (antigravity_tool_calls), test/lint metrics (ai_code_metrics).</text>
+
+  <rect x="36" y="776" width="1360" height="62" rx="10" fill="#E5F0EC" stroke="#1A5240" stroke-width="2"/>
+  <text x="54" y="800" class="plane-t" fill="#1A5240">CLOSED-LOOP CONTINUOUS IMPROVEMENT (POST-MORTEM &amp; L&amp;D)</text>
+  <text x="54" y="822" class="plane-b">Production incidents (Kusanagi) &amp; PR reviews enrich Mnemosyne ADRs, generate new deterministic SIT tests, tune Skills Factory &amp; score agent competencies.</text>
+
+  <!-- Closed-loop side arrows -->
+  <path d="M 1356 568 L 1356 606 L 1412 606 L 1412 807 L 1400 807" fill="none" stroke="#1A5240" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-green)"/>
+  <path d="M 36 807 L 18 807 L 18 606 L 96 606 L 96 572" fill="none" stroke="#1A5240" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-green)"/>
+</svg>
