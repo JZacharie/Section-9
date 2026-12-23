@@ -9,9 +9,9 @@
 ## Objectifs du projet
 
 1. **Industrialiser la fabrication logicielle sans sacrifier la rigueur métier** : l'interview fonctionnelle (BMAD), les règles de développement et les arbitrages stratégiques restent pilotés par l'humain ; la **Software Factory** d'agents spécialisés produit le code, les tests, les scans de sécurité et les dossiers d'arbitrage.
-2. **Garantir 0 % d'exfiltration de données sensibles** : routage LLM temps réel par sensibilité via **Pylos** — les données confidentielles / PII restent strictement sur **GPU local souverain** (`Ollama` / `vLLM`), tandis que les données publiques/standard peuvent utiliser les API Cloud sous plafond FinOps.
-3. **Découpler Compétences métiers et Skills exécutables** : séparer le *rôle métier* d'un agent (recruté sous contrat par le Talent Broker **Amaraki**) des *skills versionnés* (serveurs MCP, scripts, linters, runbooks) injectés dynamiquement pour la durée du Job Kubernetes.
-4. **Unifier la connaissance d'entreprise sous ACL/RBAC** : RAG hybride 4-bases (**Mnemosyne** : Vectoriel Qdrant, Graphe de connaissances, SQL PostgreSQL, Cache Redis) filtré en amont selon le contrat de mission.
+2. **Garantir 0 % d'exfiltration de données sensibles** : routage LLM temps réel par sensibilité via une **AI Gateway (Pylos)** — les données confidentielles / PII restent strictement sur **GPU local souverain** (`Ollama` / `vLLM`), tandis que les données publiques/standard peuvent utiliser les API Cloud sous plafond FinOps.
+3. **Découpler Compétences métiers et Skills exécutables** : séparer le *rôle métier* d'un agent (recruté sous contrat par le Talent Broker **Amaraki**) des *skills versionnés* (**Skills Factory** : serveurs MCP, scripts, linters, runbooks) injectés dynamiquement pour la durée du Job (**Kubernetes ou FaaS**).
+4. **Unifier la connaissance d'entreprise (l'organisation de l'entreprise) sous ACL/RBAC** : RAG hybride 4-bases (**Mnemosyne** : Vectoriel Qdrant, Graphe de connaissances, SQL PostgreSQL, Cache Redis) filtré en amont selon le contrat de mission.
 5. **Opérer en continu 24/7 (Agentic SRE)** : mises en production planifiées (Canary / Blue-Green) et supervision continue via **Kusanagi** + **OpenObserve** (OpenTelemetry), avec auto-remédiation bornée et boucle Post-Mortem / L&D.
 
 ![Cycle Agentic Complet : BMAD, Software Factory & Run H24 SRE](docs/assets/cycle_agentic_bmad_sre.jpg)
@@ -42,9 +42,9 @@
 Déployée sur un cluster **Kubernetes** (`jo3`) avec Namespaces isolés (`Standard` vs `Sensible`), RBAC, NetworkPolicies, Pods éphémères, Vault/ExternalSecrets et OpenTelemetry :
 
 ### 1. Control Plane (Gouvernance, RH & Routage)
-* **Amaraki (Talent Broker & Engagement Lead) :** Registre des capacités agents, contrats de mission, lancement de Jobs K8s éphémères et validation humaine (Slack).
-* **Pylos (Compliance, FinOps & LLM Router) :** Classification de sensibilité en temps réel, guardrails PII, cache sémantique/préfixe, clés virtuelles et routage **GPU local souverain** vs **API Cloud**.
-* **Mnemosyne (Mémoire d'Entreprise & RAG Hybride) :** Registre des règles métier, ADR, piste d'audit immuable et RAG hybride 4-bases (Vectoriel, Graphe, SQL, Cache) sous filtrage ACL/RBAC.
+* **Amaraki (Talent Broker & Engagement Lead) :** Registre des capacités agents, contrats de mission, injection des skills (**Skills Factory**), lancement de Jobs éphémères (**Kubernetes ou FaaS**) et validation humaine (Slack).
+* **AI Gateway — Pylos (Compliance, FinOps & LLM Router) :** Classification de sensibilité en temps réel, guardrails PII, cache sémantique/préfixe, clés virtuelles et routage **GPU local souverain** vs **API Cloud**.
+* **Mnemosyne (Connaissance & Organisation de l'Entreprise · RAG Hybride) :** Registre des règles métier, ADR, piste d'audit immuable et RAG hybride 4-bases (Vectoriel, Graphe, SQL, Cache) sous filtrage ACL/RBAC.
 * **Togusa (Cockpit & Validation) :** Supervision GitHub PRs/Issues, planification agentique et gates d'approbation.
 
 ### 2. Execution Plane (Pods Agents Éphémères & Interfaces)

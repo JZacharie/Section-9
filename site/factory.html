@@ -816,17 +816,17 @@
               <div class="unit-card">
                 <div class="unit-name">Amaraki <span class="tag blue">RH / Lead</span></div>
                 <div class="unit-role">Talent Broker &amp; Engagement Lead</div>
-                <p class="unit-desc">Tient le registre des capacités, émet le contrat de mission, injecte les skills autorisés, orchestre les Jobs K8s et porte le gate humain Slack.</p>
+                <p class="unit-desc">Tient le registre des capacités, émet le contrat de mission, injecte les skills versionnés (Skills Factory), orchestre les Jobs éphémères (Kubernetes ou FaaS) et porte le gate humain Slack.</p>
               </div>
               <div class="unit-card">
-                <div class="unit-name">Pylos <span class="tag orange">FinOps / PII</span></div>
+                <div class="unit-name">AI Gateway (Pylos) <span class="tag orange">FinOps / PII</span></div>
                 <div class="unit-role">LLM Router &amp; Anti-Exfiltration Gateway</div>
-                <p class="unit-desc">Inspecte chaque requête, bloque toute exfiltration PII, route vers 2× GPU locaux souverains ou API Cloud, gère clés virtuelles et budgets.</p>
+                <p class="unit-desc">Inspecte chaque requête, garantit 0 % d'exfiltration PII, route vers 2× GPU locaux souverains (Ollama / vLLM) ou API Cloud sous plafond FinOps, et gère les clés virtuelles éphémères.</p>
               </div>
               <div class="unit-card">
                 <div class="unit-name">Mnemosyne <span class="tag green">RAG / Règles</span></div>
-                <div class="unit-role">Mémoire d'Entreprise &amp; Politiques</div>
-                <p class="unit-desc">Centralise ADR, règles métier et piste d'audit immuable ; sert le RAG hybride 4-bases sous filtrage ACL/RBAC strict.</p>
+                <div class="unit-role">Connaissance &amp; Organisation de l'Entreprise</div>
+                <p class="unit-desc">Unifie la connaissance et l'organisation de l'entreprise (ADR, règles métier, piste d'audit immuable) via le RAG hybride 4-bases sous filtrage ACL/RBAC strict.</p>
               </div>
               <div class="unit-card">
                 <div class="unit-name">Togusa <span class="tag">Cockpit</span></div>
@@ -839,7 +839,7 @@
           <!-- Plan 2 : Execution Plane -->
           <div class="plane-box exec">
             <div class="plane-head">
-              <div class="plane-title"><i class="fa-solid fa-cubes" style="color:var(--green)"></i> Plan 2 — Execution Plane (Ferme d'Agents Éphémères K8s)</div>
+              <div class="plane-title"><i class="fa-solid fa-cubes" style="color:var(--green)"></i> Plan 2 — Execution Plane (Ferme d'Agents Éphémères — Kubernetes ou FaaS)</div>
               <span class="tag green">Namespaces Standard vs Sensible</span>
             </div>
             <div class="plane-grid">
@@ -898,10 +898,11 @@
             </p>
           </div>
           <div class="split-card">
-            <h4><i class="fa-solid fa-wrench" style="color:var(--green)"></i> Skill Exécutable (Outillage)</h4>
+            <h4><i class="fa-solid fa-wrench" style="color:var(--green)"></i> Skill Exécutable (Skills Factory)</h4>
             <p>
-              Brique technique versionnée (serveur MCP, linter, script de test, runbook) injectée dynamiquement
-              dans le Pod pour la seule durée du contrat de mission, sans modifier l'identité ni élargir les droits permanents de l'agent.
+              Brique technique versionnée issue de la <strong>Skills Factory</strong> (serveur MCP, linter, script de test, runbook)
+              injectée dynamiquement pour la seule durée du Job (<strong>Kubernetes ou FaaS</strong>),
+              sans modifier l'identité ni élargir les droits permanents de l'agent.
             </p>
           </div>
         </div>
@@ -976,11 +977,11 @@
     <!-- Section 4 : Souveraineté & RAG Hybride 4-Bases -->
     <section id="souverainete">
       <div class="container">
-        <div class="section-eyebrow">04 · Mémoire d'Entreprise &amp; Zero-Exfiltration</div>
-        <h2 class="section-title">RAG Hybride 4-Bases &amp; Routage LLM par Sensibilité</h2>
+        <div class="section-eyebrow">04 · Connaissance &amp; Organisation de l'Entreprise · Zero-Exfiltration</div>
+        <h2 class="section-title">Unifier la Connaissance d'Entreprise (RAG 4-Bases) &amp; AI Gateway (Pylos)</h2>
         <p class="section-lead">
-          Chaque accès à la connaissance est filtré en amont par <strong>ACL/RBAC</strong> aligné sur le contrat de mission,
-          et chaque appel d'inférence passe obligatoirement par la passerelle <strong>Pylos</strong>.
+          La connaissance et l'organisation de l'entreprise sont unifiées derrière un filtrage <strong>ACL/RBAC</strong> aligné sur le contrat de mission,
+          et chaque appel d'inférence passe obligatoirement par l'<strong>AI Gateway (Pylos)</strong>.
         </p>
 
         <div class="rag-grid">
@@ -1012,7 +1013,7 @@
               <tr>
                 <th>Classe de Données</th>
                 <th>Namespace K8s</th>
-                <th>Inférence LLM (Pylos)</th>
+                <th>Inférence LLM — AI Gateway (Pylos)</th>
                 <th>Garde-fous &amp; Contrôle</th>
               </tr>
             </thead>
@@ -1067,8 +1068,8 @@
 
           <div class="phase-card">
             <div><span class="tag blue">Phase 2 · Priorité P2</span></div>
-            <h3>Talent Broker &amp; Skills</h3>
-            <p>Schéma Compétences / Skills versionnés / Contrats de mission, clés virtuelles LLM éphémères par mission, injection dynamique MCP et externalisation d'état sur Cache.</p>
+            <h3>Talent Broker &amp; Skills Factory</h3>
+            <p>Schéma Compétences / Skills versionnés (Skills Factory) / Contrats de mission, clés virtuelles LLM éphémères par mission, injection dynamique MCP sur Job (Kubernetes ou FaaS) et externalisation d'état sur Cache.</p>
             <div class="phase-exit">Critère Go : 100 % des missions sous contrat</div>
           </div>
 
