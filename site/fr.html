@@ -1376,6 +1376,169 @@
             <div class="phase-exit">Critère Go : Boucle L&amp;D &amp; SRE · <a href="https://github.com/JZacharie/Kusanagi/issues/247" target="_blank" rel="noopener">Kusanagi#247</a> · <a href="https://github.com/JZacharie/Togusa/issues/7" target="_blank" rel="noopener">Togusa#7</a></div>
           </div>
         </div>
+
+        <!-- Plan d'Action V1 & Estimation FinOps (Coût de Dev en Tokens) -->
+        <div id="action-plan" style="margin-top:36px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:16px;">
+            <div>
+              <div class="section-eyebrow">Plan d'Action V1 (80 % → 100 %) · Estimation FinOps &amp; Tokens</div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;color:var(--ink);">Planning 5 Semaines &amp; Budget Tokens par Issue</h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="https://github.com/JZacharie/Section-9/blob/main/docs/ACTION_PLAN.md" target="_blank" rel="noopener"><i class="fa-solid fa-list-check"></i> ACTION_PLAN.md</a>
+              <a class="btn" href="https://github.com/JZacharie/Section-9/blob/main/docs/TEST_PLAN_V1.md" target="_blank" rel="noopener"><i class="fa-solid fa-vial-circle-check"></i> Plan de Tests V1 (27 cas)</a>
+            </div>
+          </div>
+
+          <div class="rag-grid" style="margin-bottom:18px;">
+            <div class="rag-card">
+              <span class="tag blue">Calendrier Parallélisé</span>
+              <h3>25,5 j/h · 5 Semaines</h3>
+              <p>4 vagues parallèles (Vague A Sécurité/Contrats → Vague B 4-DB/RAG → Vague C SRE/BMAD → Vague D E2E).</p>
+            </div>
+            <div class="rag-card">
+              <span class="tag orange">Volume Tokens Estimé</span>
+              <h3>53,0 M tokens</h3>
+              <p>Inclut contexte, cache-read (~75 %), raisonnement, tests unitaires/SIT, boucles CI et revues PR.</p>
+            </div>
+            <div class="rag-card">
+              <span class="tag green">Coût Hybride Pylos (−77 %)</span>
+              <h3>~51,10 € API</h3>
+              <p>Contre ~222,60 € en 100 % Cloud Frontier (+ ~8 € électricité GPU local souverain <code>jo3-gpu</code>).</p>
+            </div>
+            <div class="rag-card">
+              <span class="tag terra">Plafond FinOps Conseillé</span>
+              <h3>86,00 € Cap Pylos</h3>
+              <p>Somme des plafonds <code>budget_cap_eur</code> par contrat de mission (marge d'itération ×1,7 incluse).</p>
+            </div>
+          </div>
+
+          <div class="routing-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vague &amp; Fenêtre</th>
+                  <th>Issue &amp; Périmètre</th>
+                  <th>Effort</th>
+                  <th>Tokens</th>
+                  <th>Hybride Pylos</th>
+                  <th>100 % Cloud</th>
+                  <th>Cap FinOps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag green">Vague A · S1–S2</span></td>
+                  <td><a href="https://github.com/JZacharie/jo3/issues/465" target="_blank" rel="noopener"><strong>jo3#465</strong></a> — Namespaces, NetPol Zero-Egress, Vault, Kyverno</td>
+                  <td>1,5 j</td>
+                  <td><code>2,5 M</code></td>
+                  <td><strong>1,20 €</strong></td>
+                  <td>10,50 €</td>
+                  <td>2,50 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag green">Vague A · S1–S2</span></td>
+                  <td><a href="https://github.com/JZacharie/Pylos/issues/299" target="_blank" rel="noopener"><strong>Pylos#299</strong></a> — Clés éphémères, Budget Cap, Zero-Bypass</td>
+                  <td>2,0 j</td>
+                  <td><code>4,5 M</code></td>
+                  <td><strong>4,50 €</strong></td>
+                  <td>18,90 €</td>
+                  <td>8,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag green">Vague A · S2</span></td>
+                  <td><a href="https://github.com/JZacharie/Amaraki/issues/104" target="_blank" rel="noopener"><strong>Amaraki#104</strong></a> — Skills Factory, Mission Contracts, Jobs K8s</td>
+                  <td>3,0 j</td>
+                  <td><code>6,5 M</code></td>
+                  <td><strong>6,80 €</strong></td>
+                  <td>27,30 €</td>
+                  <td>12,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag blue">Vague B · S2–S3</span></td>
+                  <td><a href="https://github.com/JZacharie/Mnemosyne/issues/96" target="_blank" rel="noopener"><strong>Mnemosyne#96</strong></a> — Transactional Outbox, PG 18.7 RLS, Alias, DR</td>
+                  <td>3,0 j</td>
+                  <td><code>7,0 M</code></td>
+                  <td><strong>7,20 €</strong></td>
+                  <td>29,40 €</td>
+                  <td>12,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag blue">Vague B · S3</span></td>
+                  <td><a href="https://github.com/JZacharie/Mnemosyne/issues/92" target="_blank" rel="noopener"><strong>Mnemosyne#92</strong></a> — Middleware ACL/RBAC amont 4 moteurs</td>
+                  <td>2,0 j</td>
+                  <td><code>4,0 M</code></td>
+                  <td><strong>3,60 €</strong></td>
+                  <td>16,80 €</td>
+                  <td>6,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag blue">Vague B · S3–S4</span></td>
+                  <td><a href="https://github.com/JZacharie/Mnemosyne/issues/93" target="_blank" rel="noopener"><strong>Mnemosyne#93</strong></a> — Hybrid Qdrant BM25, RRF k=60, Reranker, RAGAS</td>
+                  <td>2,5 j</td>
+                  <td><code>5,5 M</code></td>
+                  <td><strong>5,50 €</strong></td>
+                  <td>23,10 €</td>
+                  <td>9,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag blue">Vague B · S3–S4</span></td>
+                  <td><a href="https://github.com/JZacharie/Mnemosyne/issues/94" target="_blank" rel="noopener"><strong>Mnemosyne#94</strong></a> — Mémoire CoALA 4-Tiers (PG + Redis + Mem0)</td>
+                  <td>2,5 j</td>
+                  <td><code>5,0 M</code></td>
+                  <td><strong>5,00 €</strong></td>
+                  <td>21,00 €</td>
+                  <td>8,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag blue">Vague B · S4</span></td>
+                  <td><a href="https://github.com/JZacharie/Mnemosyne/issues/95" target="_blank" rel="noopener"><strong>Mnemosyne#95</strong></a> — Graphe Bi-Temporel Memgraph + LightRAG</td>
+                  <td>2,5 j</td>
+                  <td><code>5,5 M</code></td>
+                  <td><strong>5,50 €</strong></td>
+                  <td>23,10 €</td>
+                  <td>9,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag orange">Vague C · S4–S5</span></td>
+                  <td><a href="https://github.com/JZacharie/Kusanagi/issues/247" target="_blank" rel="noopener"><strong>Kusanagi#247</strong></a> — Sync Graphe + SRE H24 borné + Slack + PM</td>
+                  <td>2,5 j</td>
+                  <td><code>5,0 M</code></td>
+                  <td><strong>4,20 €</strong></td>
+                  <td>21,00 €</td>
+                  <td>7,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag orange">Vague C · S4–S5</span></td>
+                  <td><a href="https://github.com/JZacharie/Togusa/issues/7" target="_blank" rel="noopener"><strong>Togusa#7</strong></a> — Flux BMAD→Amaraki + Gate UAT + Scoring L&amp;D</td>
+                  <td>2,5 j</td>
+                  <td><code>5,5 M</code></td>
+                  <td><strong>5,80 €</strong></td>
+                  <td>23,10 €</td>
+                  <td>9,00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag terra">Vague D · S5</span></td>
+                  <td><a href="https://github.com/JZacharie/Section-9/issues/1" target="_blank" rel="noopener"><strong>Section-9#1</strong></a> — Campagne E2E (<code>T-E2E-01..02</code>) &amp; Go Prod</td>
+                  <td>1,5 j</td>
+                  <td><code>2,0 M</code></td>
+                  <td><strong>1,80 €</strong></td>
+                  <td>8,40 €</td>
+                  <td>3,50 €</td>
+                </tr>
+                <tr style="background:var(--stone-bg);font-weight:700;">
+                  <td>TOTAL V1</td>
+                  <td>11 issues · 5 semaines en parallélisation agents</td>
+                  <td>25,5 j/h</td>
+                  <td><code>53,0 M</code></td>
+                  <td><strong>~51,10 €</strong></td>
+                  <td>~222,60 €</td>
+                  <td><strong>86,00 €</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   </main>
