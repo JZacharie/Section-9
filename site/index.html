@@ -908,9 +908,9 @@
 
           <div class="kpi-stack">
             <div class="kpi-card green">
-              <div class="kpi-num">~80%</div>
+              <div class="kpi-num">~92%</div>
               <div class="kpi-label">Core already operational</div>
-              <div class="kpi-sub">Pylos, NetPol, BMAD/Moshi, 4 DBs, OTel</div>
+              <div class="kpi-sub">Phases 1 &amp; 2 at 100% · Hybrid RAG + xpool merged</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-num">0%</div>
@@ -1287,21 +1287,20 @@
     <!-- Section 5: 4-Phase Roadmap & Live Progress -->
     <section id="roadmap">
       <div class="container">
-        <div class="section-eyebrow">05 · Incremental Industrialization · Updated 2026-12-23</div>
-        <h2 class="section-title">4-Phase Roadmap &amp; Current Progress (~80% Operational)</h2>
+        <div class="section-eyebrow">05 · Incremental Industrialization · Updated 2026-12-24</div>
+        <h2 class="section-title">4-Phase Roadmap &amp; Current Progress (~92% Operational)</h2>
         <p class="section-lead">
-          Modular rollout with no big-bang rewrite: security hardening is nearly complete, the BMAD/Moshi interview flow and FinOps model catalog are live,
-          and full ACL-enforced 4-DB RAG &amp; closed-loop L&amp;D scoring are actively progressing.
+          <strong>Phases 1 and 2 are 100% complete</strong>, the 4-DB core (Outbox, RLS, upstream ACL, Hybrid Dense+BM25/RRF, and private <code>xpool</code> RAG) plus <code>Togusa</code> UAT &amp; L&amp;D scoring are merged. Only 4 tickets remain before V1 Production Go.
         </p>
 
         <div class="progress-banner">
           <div>
-            <strong style="font-size:15px;color:var(--ink);">Latest Shipped Milestones (Dec 2026)</strong>
+            <strong style="font-size:15px;color:var(--ink);">Latest Merged Milestones (Dec 23–24, 2026 · 8/12 Issues Closed)</strong>
             <div style="font-size:13.5px;color:var(--ink-muted);margin-top:3px;">
-              <strong>Togusa</strong> BMAD + Moshi interview workflow &amp; executive reports ·
-              <strong>Amaraki</strong> readOnlyRootFilesystem, model catalog, cost API &amp; <code>agent-ishikawa</code> ·
-              <strong>jo3</strong> Zero-Trust NetPol, Llama 3.1 local &amp; AI/CO2 FinOps dashboard ·
-              <strong>Moshi</strong> dedicated repo.
+              ✅ <strong>jo3#465</strong> (<code>s9-exec-*</code> Namespaces, Zero-Egress &amp; Kyverno) ·
+              ✅ <strong>Pylos#299</strong> &amp; <strong>Amaraki#104</strong> (Ephemeral Keys, Contracts &amp; <code>FrugalityTier</code>) ·
+              ✅ <strong>Mnemosyne#96/#92/#93/#98</strong> (Outbox/RLS, ACL, Hybrid BM25/RRF &amp; Private <code>xpool</code> RAG) ·
+              ✅ <strong>Togusa#7</strong> (BMAD→Amaraki, UAT &amp; L&amp;D).
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1314,66 +1313,63 @@
         <div class="phases-grid">
           <div class="phase-card">
             <div class="phase-head-row">
-              <span class="tag green">Phase 1 · Near Complete</span>
-              <span class="phase-pct">90%</span>
+              <span class="tag green">Phase 1 · Complete ✅</span>
+              <span class="phase-pct">100%</span>
             </div>
-            <div class="phase-track"><div class="phase-fill green" style="width:90%"></div></div>
+            <div class="phase-track"><div class="phase-fill green" style="width:100%"></div></div>
             <h3>Security Core &amp; Zero-Bypass</h3>
             <ul class="phase-list">
+              <li><span>✅</span><span><code>s9-exec-standard</code> &amp; <code>s9-exec-sensitive</code> Zero-Egress NetPol + Kyverno <code>Enforce</code> (<code>jo3#465</code>)</span></li>
               <li><span>✅</span><span><code>readOnlyRootFilesystem</code> &amp; drop ALL caps on agent K8s Jobs (<code>Amaraki #90</code>)</span></li>
-              <li><span>✅</span><span>Zero-Trust NetworkPolicies, PG 18.7, Traefik 43.3, ArgoCD 3.6 &amp; Secret-Guard (<code>jo3</code>)</span></li>
-              <li><span>✅</span><span>Sovereign local LLM (<code>llama3.1:8b</code> / <code>ctx16384</code>) wired in Ollama &amp; Pylos</span></li>
-              <li class="todo"><span>⏳</span><span>Generalize ephemeral Vault leases across 100% of namespaces</span></li>
+              <li><span>✅</span><span>Sovereign local LLM (<code>llama3.1:8b</code>) in Ollama &amp; Pylos + Secret-Guard enforced</span></li>
             </ul>
-            <div class="phase-exit">Go Gate: 0 plaintext secrets · <a href="https://github.com/JZacharie/jo3/issues/465" target="_blank" rel="noopener">jo3#465</a> (T-P1-01..05)</div>
+            <div class="phase-exit">Go Gate met ✅ · <a href="https://github.com/JZacharie/jo3/issues/465" target="_blank" rel="noopener">jo3#465</a> (CLOSED)</div>
           </div>
 
           <div class="phase-card">
             <div class="phase-head-row">
-              <span class="tag blue">Phase 2 · Active</span>
-              <span class="phase-pct">70%</span>
+              <span class="tag green">Phase 2 · Complete ✅</span>
+              <span class="phase-pct">100%</span>
             </div>
-            <div class="phase-track"><div class="phase-fill blue" style="width:70%"></div></div>
+            <div class="phase-track"><div class="phase-fill green" style="width:100%"></div></div>
             <h3>Talent Broker &amp; Skills Factory</h3>
             <ul class="phase-list">
-              <li><span>✅</span><span>Model catalog, precalc cost API, FinOps metrics &amp; UI selector (<code>Amaraki #92-93</code>)</span></li>
-              <li><span>✅</span><span>Code graph context builder &amp; live agent map (<code>Amaraki #87-89</code>)</span></li>
-              <li><span>✅</span><span>New specialists live: <code>agent-ishikawa</code>, Proxmox updater, Kusanagi tech-scout</span></li>
-              <li class="todo"><span>⏳</span><span>Versioned Skills Factory registry &amp; per-mission ephemeral virtual keys</span></li>
+              <li><span>✅</span><span>Ephemeral virtual keys, Section 9 sensitivity aliases &amp; <code>max_budget_eur</code> (<code>Pylos#299</code>)</span></li>
+              <li><span>✅</span><span><code>MissionContract</code> validation, version-pinned Skills &amp; <code>FrugalityTier</code> (<code>Amaraki#104</code>)</span></li>
+              <li><span>✅</span><span>Model catalog, FinOps cost API &amp; <code>agent-ishikawa</code> live</span></li>
             </ul>
-            <div class="phase-exit">Go Gate: 100% under contract · <a href="https://github.com/JZacharie/Pylos/issues/299" target="_blank" rel="noopener">Pylos#299</a> · <a href="https://github.com/JZacharie/Amaraki/issues/104" target="_blank" rel="noopener">Amaraki#104</a></div>
+            <div class="phase-exit">Go Gate met ✅ · <a href="https://github.com/JZacharie/Pylos/issues/299" target="_blank" rel="noopener">Pylos#299</a> · <a href="https://github.com/JZacharie/Amaraki/issues/104" target="_blank" rel="noopener">Amaraki#104</a></div>
           </div>
 
           <div class="phase-card">
             <div class="phase-head-row">
-              <span class="tag orange">Phase 3 · In Progress</span>
-              <span class="phase-pct">55%</span>
+              <span class="tag blue">Phase 3 · Finalizing</span>
+              <span class="phase-pct">85%</span>
             </div>
-            <div class="phase-track"><div class="phase-fill orange" style="width:55%"></div></div>
-            <h3>4-DB Hybrid RAG &amp; ACL</h3>
+            <div class="phase-track"><div class="phase-fill blue" style="width:85%"></div></div>
+            <h3>4-DB Hybrid RAG, ACL &amp; xpool</h3>
             <ul class="phase-list">
-              <li><span>✅</span><span>All 4 stores live (Qdrant, Knowledge Graph, PostgreSQL 18.7, Redis)</span></li>
-              <li><span>✅</span><span>Mnemosyne <code>/api/search</code> configurable limits &amp; memory benchmark (<code>#73, #76</code>)</span></li>
-              <li><span>✅</span><span>Per-agent memory compaction &amp; isolation (<code>amaraki-agent-memory</code>)</span></li>
-              <li class="todo"><span>⏳</span><span>Upstream ACL/RBAC enforcement on all 4 stores &amp; live Graph auto-sync</span></li>
+              <li><span>✅</span><span>Transactional Outbox, PostgreSQL RLS &amp; mandatory upstream ACL (<code>Mnemosyne#96, #92</code>)</span></li>
+              <li><span>✅</span><span>Hybrid Dense+BM25, RRF (<code>k=60</code>), Qdrant v2 alias &amp; RAGAS Triad (<code>Mnemosyne#93</code>)</span></li>
+              <li><span>✅</span><span>Private <code>xpool</code> RAG + HMAC signed HTTPS shares + MCP tools (<code>Mnemosyne#98</code>)</span></li>
+              <li class="todo"><span>⏳</span><span>Finish <code>Mnemosyne#94</code> (CoALA Redis/Mem0) &amp; <code>#95</code> (Bi-Temporal Memgraph)</span></li>
             </ul>
-            <div class="phase-exit">Go Gate: 0 ACL leaks · <a href="https://github.com/JZacharie/Mnemosyne/issues/92" target="_blank" rel="noopener">Mnemosyne#92</a> (T-P3-01..04)</div>
+            <div class="phase-exit">Next: <a href="https://github.com/JZacharie/Mnemosyne/issues/94" target="_blank" rel="noopener">#94</a> · <a href="https://github.com/JZacharie/Mnemosyne/issues/95" target="_blank" rel="noopener">#95</a></div>
           </div>
 
           <div class="phase-card">
             <div class="phase-head-row">
-              <span class="tag blue">Phase 4 · Active</span>
-              <span class="phase-pct">65%</span>
+              <span class="tag blue">Phase 4 · Finalizing</span>
+              <span class="phase-pct">85%</span>
             </div>
-            <div class="phase-track"><div class="phase-fill blue" style="width:65%"></div></div>
+            <div class="phase-track"><div class="phase-fill blue" style="width:85%"></div></div>
             <h3>BMAD, L&amp;D &amp; 24/7 Agentic SRE</h3>
             <ul class="phase-list">
-              <li><span>✅</span><span>Moshi BMAD interview workflow &amp; executive reports live in <code>Togusa</code></span></li>
+              <li><span>✅</span><span>BMAD/Moshi → Amaraki Contract, Pre-Prod UAT Gate &amp; L&amp;D Scoring (<code>Togusa#7</code>)</span></li>
               <li><span>✅</span><span>Multi-stage OTLP tracing, OpenObserve RUM &amp; AI/CO2 FinOps dashboard</span></li>
-              <li><span>✅</span><span>Kusanagi alerts/news health (<code>#230-233</code>), Iris ARC runners &amp; dedicated <code>Moshi</code> repo</span></li>
-              <li class="todo"><span>⏳</span><span>Automated post-mission HR scoring &amp; Skills Factory self-tuning loop</span></li>
+              <li class="todo"><span>⏳</span><span><code>Kusanagi#247</code> (Graph sync + bounded SRE/Post-Mortem) &amp; <code>jo3#467</code> (xpool RO mount)</span></li>
             </ul>
-            <div class="phase-exit">Go Gate: L&amp;D &amp; SRE active · <a href="https://github.com/JZacharie/Kusanagi/issues/247" target="_blank" rel="noopener">Kusanagi#247</a> · <a href="https://github.com/JZacharie/Togusa/issues/7" target="_blank" rel="noopener">Togusa#7</a></div>
+            <div class="phase-exit">Next: <a href="https://github.com/JZacharie/Kusanagi/issues/247" target="_blank" rel="noopener">Kusanagi#247</a> · <a href="https://github.com/JZacharie/jo3/issues/467" target="_blank" rel="noopener">jo3#467</a></div>
           </div>
         </div>
 
@@ -1428,7 +1424,7 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><span class="tag green">Wave A · W1–W2</span></td>
+                  <td><span class="tag green">Wave A · ✅ Done</span></td>
                   <td><a href="https://github.com/JZacharie/jo3/issues/465" target="_blank" rel="noopener"><strong>jo3#465</strong></a> — Namespaces, Zero-Egress NetPol, Vault, Kyverno</td>
                   <td>1.5 d</td>
                   <td><code>2.5 M</code></td>
@@ -1437,7 +1433,7 @@
                   <td>2.50 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag green">Wave A · W1–W2</span></td>
+                  <td><span class="tag green">Wave A · ✅ Done</span></td>
                   <td><a href="https://github.com/JZacharie/Pylos/issues/299" target="_blank" rel="noopener"><strong>Pylos#299</strong></a> — Ephemeral Virtual Keys, Budget Cap, Zero-Bypass</td>
                   <td>2.0 d</td>
                   <td><code>4.5 M</code></td>
@@ -1446,7 +1442,7 @@
                   <td>8.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag green">Wave A · W2</span></td>
+                  <td><span class="tag green">Wave A · ✅ Done</span></td>
                   <td><a href="https://github.com/JZacharie/Amaraki/issues/104" target="_blank" rel="noopener"><strong>Amaraki#104</strong></a> — Skills Factory, Mission Contracts, K8s Jobs</td>
                   <td>3.0 d</td>
                   <td><code>6.5 M</code></td>
@@ -1455,7 +1451,7 @@
                   <td>12.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag blue">Wave B · W2–W3</span></td>
+                  <td><span class="tag green">Wave B · ✅ Done</span></td>
                   <td><a href="https://github.com/JZacharie/Mnemosyne/issues/96" target="_blank" rel="noopener"><strong>Mnemosyne#96</strong></a> — Transactional Outbox, PG 18.7 RLS, Alias, DR</td>
                   <td>3.0 d</td>
                   <td><code>7.0 M</code></td>
@@ -1464,7 +1460,7 @@
                   <td>12.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag blue">Wave B · W3</span></td>
+                  <td><span class="tag green">Wave B · ✅ Done</span></td>
                   <td><a href="https://github.com/JZacharie/Mnemosyne/issues/92" target="_blank" rel="noopener"><strong>Mnemosyne#92</strong></a> — Upstream ACL/RBAC Guard across 4 Stores</td>
                   <td>2.0 d</td>
                   <td><code>4.0 M</code></td>
@@ -1473,7 +1469,7 @@
                   <td>6.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag blue">Wave B · W3–W4</span></td>
+                  <td><span class="tag green">Wave B · ✅ Done</span></td>
                   <td><a href="https://github.com/JZacharie/Mnemosyne/issues/93" target="_blank" rel="noopener"><strong>Mnemosyne#93</strong></a> — Hybrid Qdrant BM25, RRF k=60, Reranker, RAGAS</td>
                   <td>2.5 d</td>
                   <td><code>5.5 M</code></td>
@@ -1482,7 +1478,16 @@
                   <td>9.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag blue">Wave B · W3–W4</span></td>
+                  <td><span class="tag green">Wave B · ✅ Done</span></td>
+                  <td><a href="https://github.com/JZacharie/Mnemosyne/issues/98" target="_blank" rel="noopener"><strong>Mnemosyne#98</strong></a> — Private <code>xpool</code> RAG, GPU backpressure, MCP &amp; signed HTTPS shares</td>
+                  <td>2.0 d</td>
+                  <td><code>4.0 M</code></td>
+                  <td><strong>3.80 €</strong></td>
+                  <td>16.80 €</td>
+                  <td>7.00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag blue">Wave B · ⏳ W3–W4</span></td>
                   <td><a href="https://github.com/JZacharie/Mnemosyne/issues/94" target="_blank" rel="noopener"><strong>Mnemosyne#94</strong></a> — CoALA 4-Tier Memory (PG + Redis + Mem0)</td>
                   <td>2.5 d</td>
                   <td><code>5.0 M</code></td>
@@ -1491,7 +1496,7 @@
                   <td>8.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag blue">Wave B · W4</span></td>
+                  <td><span class="tag blue">Wave B · ⏳ W4</span></td>
                   <td><a href="https://github.com/JZacharie/Mnemosyne/issues/95" target="_blank" rel="noopener"><strong>Mnemosyne#95</strong></a> — Bi-Temporal Memgraph + LightRAG Dual-Level</td>
                   <td>2.5 d</td>
                   <td><code>5.5 M</code></td>
@@ -1500,7 +1505,16 @@
                   <td>9.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag orange">Wave C · W4–W5</span></td>
+                  <td><span class="tag green">Wave C · ✅ Done</span></td>
+                  <td><a href="https://github.com/JZacharie/Togusa/issues/7" target="_blank" rel="noopener"><strong>Togusa#7</strong></a> — BMAD→Amaraki + Pre-Prod UAT Gate + L&amp;D Scoring</td>
+                  <td>2.5 d</td>
+                  <td><code>5.5 M</code></td>
+                  <td><strong>5.80 €</strong></td>
+                  <td>23.10 €</td>
+                  <td>9.00 €</td>
+                </tr>
+                <tr>
+                  <td><span class="tag orange">Wave C · ⏳ W4–W5</span></td>
                   <td><a href="https://github.com/JZacharie/Kusanagi/issues/247" target="_blank" rel="noopener"><strong>Kusanagi#247</strong></a> — Graph Sync + Bounded 24/7 SRE + Slack + PM</td>
                   <td>2.5 d</td>
                   <td><code>5.0 M</code></td>
@@ -1509,13 +1523,13 @@
                   <td>7.00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag orange">Wave C · W4–W5</span></td>
-                  <td><a href="https://github.com/JZacharie/Togusa/issues/7" target="_blank" rel="noopener"><strong>Togusa#7</strong></a> — BMAD→Amaraki + Pre-Prod UAT Gate + L&amp;D Scoring</td>
-                  <td>2.5 d</td>
-                  <td><code>5.5 M</code></td>
-                  <td><strong>5.80 €</strong></td>
-                  <td>23.10 €</td>
-                  <td>9.00 €</td>
+                  <td><span class="tag orange">Wave C · ⏳ W4–W5</span></td>
+                  <td><a href="https://github.com/JZacharie/jo3/issues/467" target="_blank" rel="noopener"><strong>jo3#467</strong></a> — RO <code>xpool/share/Documents</code> mount + GPU CronJob + HTTPS Traefik</td>
+                  <td>1.0 d</td>
+                  <td><code>1.5 M</code></td>
+                  <td><strong>0.90 €</strong></td>
+                  <td>6.30 €</td>
+                  <td>2.00 €</td>
                 </tr>
                 <tr>
                   <td><span class="tag terra">Wave D · W5</span></td>

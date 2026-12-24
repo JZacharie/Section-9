@@ -51,16 +51,16 @@ Editable sources with Kubernetes icons:
 
 ---
 
-## Current Progress (as of 2026-12-23 · ~80% Operational)
+## Current Progress (as of 2026-12-24 · ~92% Operational)
 
 **Master Tracking EPIC:** [JZacharie/Section-9#1](https://github.com/JZacharie/Section-9/issues/1) · **Master Test Plan V1:** [`docs/TEST_PLAN_V1.md`](docs/TEST_PLAN_V1.md)
 
 | Phase | Progress | Key Completed Milestones | Next Step & Tracking Issue |
 |---|---:|---|---|
-| **Phase 1 — Security Core & Zero-Bypass** | **90%** | `readOnlyRootFilesystem` + drop ALL caps (`Amaraki #90`), Zero-Trust NetworkPolicies & PG 18.7 / Traefik 43.3 / ArgoCD 3.6 (`jo3`), Sovereign `llama3.1:8b` (`ctx16384`) in Ollama & Pylos, Secret-Guard | [jo3#465](https://github.com/JZacharie/jo3/issues/465) (`T-P1-01..05`) |
-| **Phase 2 — Talent Broker & Skills Factory** | **70%** | Model catalog, precalc cost API & selector UI (`Amaraki #92-93`), code graph context & live agent map (`#87-89`), `agent-ishikawa`, Proxmox updater & Kusanagi tech-scout | [Pylos#299](https://github.com/JZacharie/Pylos/issues/299) · [Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) (`T-P2-01..08`) |
-| **Phase 3 — 4-DB Hybrid RAG & ACL** | **55%** | 4 stores live (Qdrant, Graph, PG 18.7, Redis), Mnemosyne `/api/search` limits & benchmark (`#73, #76`), per-agent memory compaction (`amaraki-agent-memory`) | [Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) · [#93](https://github.com/JZacharie/Mnemosyne/issues/93) · [#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95) |
-| **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | **65%** | **Moshi BMAD interview workflow** & executive reports in `Togusa` (23/12), multi-stage OTLP tracing, OpenObserve RUM & AI/CO2 FinOps dashboard, dedicated `Moshi` repo | [Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) · [Togusa#7](https://github.com/JZacharie/Togusa/issues/7) (`T-P4-01..07`) |
+| **Phase 1 — Security Core & Zero-Bypass** | **100% ✅** | `s9-exec-standard`/`s9-exec-sensitive` Zero-Egress NetPol & Kyverno `Enforce` ([jo3#465](https://github.com/JZacharie/jo3/issues/465) CLOSED), `readOnlyRootFilesystem`, Sovereign `llama3.1:8b`, Secret-Guard | Done ✅ |
+| **Phase 2 — Talent Broker & Skills Factory** | **100% ✅** | Ephemeral virtual keys & `max_budget_eur` ([Pylos#299](https://github.com/JZacharie/Pylos/issues/299) CLOSED), `MissionContract` validation, versioned Skills & `FrugalityTier` ([Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) CLOSED) | Done ✅ |
+| **Phase 3 — 4-DB Hybrid RAG, ACL & xpool** | **85%** | Transactional Outbox & PG RLS ([Mnemosyne#96](https://github.com/JZacharie/Mnemosyne/issues/96)), upstream ACL ([#92](https://github.com/JZacharie/Mnemosyne/issues/92)), Hybrid Dense+BM25/RRF ([#93](https://github.com/JZacharie/Mnemosyne/issues/93)), private `xpool` RAG + signed HTTPS shares ([#98](https://github.com/JZacharie/Mnemosyne/issues/98)) — all CLOSED | [Mnemosyne#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95) |
+| **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | **85%** | BMAD/Moshi → Amaraki Contract, Pre-Prod UAT Gate & L&D Scoring ([Togusa#7](https://github.com/JZacharie/Togusa/issues/7) CLOSED), OTLP/RUM & FinOps/CO2 dashboard | [Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) · [jo3#467](https://github.com/JZacharie/jo3/issues/467) |
 
 ---
 

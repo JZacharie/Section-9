@@ -704,31 +704,31 @@
     const PHASES = [
       {
         title: "Phase 1 — Socle Sécurité & Zero-Bypass",
-        status: "Quasi-terminée (90 %)",
+        status: "Terminée (100 % ✅)",
         badge: "b-ok",
-        pct: 90,
-        desc: "readOnlyRootFilesystem & drop ALL caps (Amaraki #90), NetPol Zero-Trust & Llama 3.1 local (jo3). Reste : généralisation baux Vault."
+        pct: 100,
+        desc: "Namespaces s9-exec-standard/sensitive Zero-Egress, Kyverno Enforce (jo3#465), readOnlyRootFilesystem (Amaraki #90), Llama 3.1 local."
       },
       {
         title: "Phase 2 — Talent Broker & Skills Factory",
-        status: "Bien avancée (70 %)",
-        badge: "b-info",
-        pct: 70,
-        desc: "Catalogue modèles & API coûts FinOps (Amaraki #92-93), code graph context, agent-ishikawa, Proxmox updater. Reste : registre Skills versionné."
+        status: "Terminée (100 % ✅)",
+        badge: "b-ok",
+        pct: 100,
+        desc: "Clés virtuelles éphémères & max_budget_eur (Pylos#299), validation MissionContract, Skills versionnés & FrugalityTier (Amaraki#104)."
       },
       {
-        title: "Phase 3 — RAG Hybride 4-Bases & ACL",
-        status: "En cours (55 %)",
-        badge: "b-warn",
-        pct: 55,
-        desc: "4 bases actives (Qdrant, Graphe, PG 18.7, Redis), /api/search benchmark (Mnemosyne #73) & compaction mémoire. Reste : ACL strict en amont."
+        title: "Phase 3 — RAG Hybride 4-Bases, ACL & xpool",
+        status: "Finalisation (85 %)",
+        badge: "b-info",
+        pct: 85,
+        desc: "Outbox & RLS (#96), ACL amont (#92), Hybrid Dense+BM25/RRF (#93) & RAG privé xpool + HTTPS signés (#98) mergés. Reste : #94 & #95."
       },
       {
         title: "Phase 4 — BMAD, L&D & Agentic SRE H24",
-        status: "En cours (65 %)",
+        status: "Finalisation (85 %)",
         badge: "b-info",
-        pct: 65,
-        desc: "Workflow interview BMAD + Moshi dans Togusa (23/12), OTLP/RUM, dashboard FinOps/CO2, Kusanagi #230-233 & dépôt Moshi dédié."
+        pct: 85,
+        desc: "BMAD→Amaraki, Gate Pré-Prod UAT & Scoring L&D mergés (Togusa#7). Reste : Kusanagi#247 (SRE/Graphe) & jo3#467 (montage RO xpool)."
       }
     ];
 
@@ -855,8 +855,8 @@
         {
           cls: "magenta",
           label: "Socle Opérationnel",
-          val: "~80 %",
-          sub: "Maj 23/12/2026 · Phase 1 à 90 %"
+          val: "~92 %",
+          sub: "Maj 24/12/2026 · Phases 1 & 2 à 100 %"
         }
       ];
 
