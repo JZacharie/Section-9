@@ -10,13 +10,16 @@
 
 | Phase | Composant | Issue GitHub | Plage de Tests | Critère Go / No-Go |
 |---|---|---|---|---|
-| **Phase 1 (90% → 100%)** | `jo3` (Infra / Vault / NetPol) | [JZacharie/jo3#465](https://github.com/JZacharie/jo3/issues/465) | `T-P1-01` → `T-P1-05` | 0 secret en clair · 0 egress Internet sur `s9-exec-sensitive` |
-| **Phase 2 (70% → 100%)** | `Pylos` (AI Gateway / FinOps) | [JZacharie/Pylos#299](https://github.com/JZacharie/Pylos/issues/299) | `T-P2-01` → `T-P2-04` | 0 contournement LLM · 0 fuite PII · cap FinOps strict |
-| **Phase 2 (70% → 100%)** | `Amaraki` (Skills Factory / Contrats) | [JZacharie/Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) | `T-P2-05` → `T-P2-08` | 100 % missions sous contrat · Skills versionnés éphémères |
-| **Phase 3 (55% → 100%)** | `Mnemosyne` (4-DB RAG / ACL) | [JZacharie/Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) | `T-P3-01` → `T-P3-04` | 0 fuite inter-périmètres ACL · p95 `< 180 ms` |
-| **Phases 3 & 4 (65% → 100%)** | `Kusanagi` (Topologie & SRE H24) | [JZacharie/Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) | `T-P4-01` → `T-P4-04` | Synchro Graphe `< 2 min` · remédiation bornée + gate Slack |
-| **Phase 4 (65% → 100%)** | `Togusa` (BMAD / UAT / L&D) | [JZacharie/Togusa#7](https://github.com/JZacharie/Togusa/issues/7) | `T-P4-05` → `T-P4-07` | Flux BMAD → Contrat → UAT bloquant · scoring RH/L&D |
-| **Campagne E2E V1** | Plateforme complète | Section 9 EPIC | `T-E2E-01` → `T-E2E-02` | 100 % chaîne BMAD → Run H24 + 0 régression sécurité |
+| **Phase 1 (100%)** | `jo3` (Infra / Vault / NetPol) | [JZacharie/jo3#465](https://github.com/JZacharie/jo3/issues/465) ✅ PR `#466` | `T-P1-01` → `T-P1-05` | 0 secret en clair · 0 egress Internet sur `s9-exec-sensitive` |
+| **Phase 2 (100%)** | `Pylos` (AI Gateway / FinOps) | [JZacharie/Pylos#299](https://github.com/JZacharie/Pylos/issues/299) ✅ PR `#300` | `T-P2-01` → `T-P2-04` | 0 contournement LLM · 0 fuite PII · cap FinOps strict |
+| **Phase 2 (100%)** | `Amaraki` (Skills Factory / Contrats) | [JZacharie/Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) ✅ PR `#105` | `T-P2-05` → `T-P2-08` | 100 % missions sous contrat · Skills versionnés éphémères |
+| **Phase 3 (Fondation DB)** | `Mnemosyne` (Outbox / PG 18.7 / Alias) | [JZacharie/Mnemosyne#96](https://github.com/JZacharie/Mnemosyne/issues/96) ✅ PR `#97` | `T-DB-01` → `T-DB-05` | Transactional Outbox · RLS/Partitionnement · DR Replay |
+| **Phase 3 (ACL/RAG)** | `Mnemosyne` (4-DB RAG / ACL) | [JZacharie/Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) | `T-P3-01` → `T-P3-04` | 0 fuite inter-périmètres ACL · p95 `< 180 ms` |
+| **Phase 3 (Hybrid/CoALA/Graph)** | `Mnemosyne` (`#93`, `#94`, `#95`) | [#93](https://github.com/JZacharie/Mnemosyne/issues/93) · [#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95) | `T-RAG`/`T-MEM`/`T-GRF-01..04` | RRF `k=60` · CoALA 4-Tiers · Memgraph bi-temporel |
+| **Phase 3 (`xpool` privé)** | `jo3` & `Mnemosyne` | [jo3#467](https://github.com/JZacharie/jo3/issues/467) · [Mnemosyne#98](https://github.com/JZacharie/Mnemosyne/issues/98) | `T-INF-01..04` · `T-DOC-01..05` | Montage RO `xpool` · indexation GPU non-bloquante · HTTPS signé |
+| **Phases 3 & 4** | `Kusanagi` (Topologie & SRE H24) | [JZacharie/Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) | `T-P4-01` → `T-P4-04` | Synchro Graphe `< 2 min` · remédiation bornée + gate Slack |
+| **Phase 4** | `Togusa` (BMAD / UAT / L&D) | [JZacharie/Togusa#7](https://github.com/JZacharie/Togusa/issues/7) | `T-P4-05` → `T-P4-07` | Flux BMAD → Contrat → UAT bloquant · scoring RH/L&D |
+| **Campagne E2E V1** | Plateforme complète | [Section-9#1](https://github.com/JZacharie/Section-9/issues/1) · [Rapport](SIT_CAMPAIGN_V1_REPORT.md) | `T-E2E-01` → `T-E2E-02` | 100 % chaîne BMAD → Run H24 + 0 régression sécurité |
 
 ---
 
