@@ -607,7 +607,7 @@
         name: "Mnemosyne",
         plane: "Control Plane",
         role: "Mémoire d'Entreprise & RAG Hybride",
-        desc: "Registre des règles métier, indexation vectorielle Qdrant + PostgreSQL, piste d'audit immuable.",
+        desc: "RAG hybride 4-bases (Qdrant Dense+BM25/RRF, Memgraph bi-temporel, PG 18.7 RLS, Redis), mémoire CoALA 4-Tiers, indexation incrémentale xpool & liens HTTPS signés.",
         url: "https://mnemosyne.p.zacharie.org",
         repo: "https://github.com/JZacharie/Mnemosyne",
         img: "assets/mnemosyne.jpg",
@@ -619,7 +619,7 @@
         name: "Kusanagi",
         plane: "Observability & Ops",
         role: "Sonde Kubernetes & Agentic SRE",
-        desc: "Supervision cluster jo3, topologie, recommandations GPU, auto-remédiation bornée & API /api/section9/status.",
+        desc: "Supervision cluster jo3 (k3s v1.37.4), synchro topologie Memgraph < 2 min, remédiation SRE bornée + Post-Mortem auto & API /api/section9/status.",
         url: "https://kusanagi.p.zacharie.org",
         repo: "https://github.com/JZacharie/Kusanagi",
         img: "assets/kusanagi.jpg",
@@ -631,7 +631,7 @@
         name: "Togusa",
         plane: "Control Plane",
         role: "Cockpit Planification, PRs & Issues",
-        desc: "Supervision GitHub PRs, Issues, Jira Connect et validation humaine avant promotion.",
+        desc: "Supervision GitHub PRs/Issues, lancement BMAD/Moshi → Amaraki, gate Pré-Prod UAT bloquant, scoring RH/L&D & harnais Opencode / KiroKli.",
         url: "https://togusa.p.zacharie.org",
         repo: "https://github.com/JZacharie/Togusa",
         icon: "fa-solid fa-terminal",
@@ -707,7 +707,7 @@
         status: "Terminée (100 % ✅)",
         badge: "b-ok",
         pct: 100,
-        desc: "Namespaces s9-exec-standard/sensitive Zero-Egress, Kyverno Enforce (jo3#465), readOnlyRootFilesystem (Amaraki #90), Llama 3.1 local."
+        desc: "Namespaces s9-exec-standard/sensitive Zero-Egress, Kyverno Enforce (jo3#465), readOnlyRootFilesystem (Amaraki #90), PG 18.7, k3s v1.37.4, Cilium 1.18.18 & Llama 3.1 local."
       },
       {
         title: "Phase 2 — Talent Broker & Skills Factory",
@@ -718,17 +718,17 @@
       },
       {
         title: "Phase 3 — RAG Hybride 4-Bases, ACL & xpool",
-        status: "Finalisation (85 %)",
-        badge: "b-info",
-        pct: 85,
-        desc: "Outbox & RLS (#96), ACL amont (#92), Hybrid Dense+BM25/RRF (#93) & RAG privé xpool + HTTPS signés (#98) mergés. Reste : #94 & #95."
+        status: "Terminée (100 % ✅)",
+        badge: "b-ok",
+        pct: 100,
+        desc: "Outbox & RLS (#96), ACL amont (#92), Hybrid Dense+BM25/RRF (#93), mémoire CoALA (#94) & graphe bi-temporel (#95), RAG privé xpool + HTTPS signés (jo3#467, #98) — tous mergés."
       },
       {
         title: "Phase 4 — BMAD, L&D & Agentic SRE H24",
-        status: "Finalisation (85 %)",
-        badge: "b-info",
-        pct: 85,
-        desc: "BMAD→Amaraki, Gate Pré-Prod UAT & Scoring L&D mergés (Togusa#7). Reste : Kusanagi#247 (SRE/Graphe) & jo3#467 (montage RO xpool)."
+        status: "Terminée (100 % ✅)",
+        badge: "b-ok",
+        pct: 100,
+        desc: "BMAD→Amaraki, Gate Pré-Prod UAT, Scoring L&D & Opencode/KiroKli (Togusa#7/#9), SRE borné / Post-Mortem (Kusanagi#247) & Wave D E2E PASS (EPIC #1 clos)."
       }
     ];
 
@@ -854,9 +854,9 @@
         },
         {
           cls: "magenta",
-          label: "Socle Opérationnel",
-          val: "~92 %",
-          sub: "Maj 24/12/2026 · Phases 1 & 2 à 100 %"
+          label: "V1 Production Gate",
+          val: "100 % GO",
+          sub: "Maj 25/12/2026 · 12/12 issues closes · Wave D E2E PASS"
         }
       ];
 

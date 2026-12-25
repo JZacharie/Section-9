@@ -909,9 +909,9 @@
 
           <div class="kpi-stack">
             <div class="kpi-card green">
-              <div class="kpi-num">~92 %</div>
-              <div class="kpi-label">Socle déjà opérationnel</div>
-              <div class="kpi-sub">Phases 1 &amp; 2 à 100 % · Hybrid RAG + xpool mergés</div>
+              <div class="kpi-num">100 % GO</div>
+              <div class="kpi-label">V1 Prête en Production</div>
+              <div class="kpi-sub">12/12 issues clôturées · Campagne E2E PASS · EPIC #1 clos</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-num">0 %</div>
@@ -1009,7 +1009,7 @@
               <div class="unit-card">
                 <div class="unit-name">Connaissance d'Entreprise <span class="tag green">RAG / ACL</span></div>
                 <div class="unit-role">Mémoire, Organisation &amp; Règles Métier</div>
-                <p class="unit-desc">Unifie la connaissance et l'organisation de l'entreprise (ADR, règles métier, piste d'audit immuable) via le RAG hybride 4-bases sous filtrage ACL/RBAC strict.</p>
+                <p class="unit-desc">Unifie la connaissance et l'organisation de l'entreprise (ADR, règles métier, RAG privé <code>xpool</code> avec partages HTTPS signés, piste d'audit immuable) via le RAG hybride 4-bases, mémoire CoALA 4-Tiers et graphe bi-temporel sous filtrage ACL/RBAC strict.</p>
                 <div class="unit-repo">
                   <span>Code projet</span>
                   <a href="https://github.com/JZacharie/Mnemosyne" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Mnemosyne</a>
@@ -1027,7 +1027,7 @@
               <div class="unit-card">
                 <div class="unit-name">Cockpit PRs &amp; Planning <span class="tag">Cockpit</span></div>
                 <div class="unit-role">Supervision Tickets &amp; Validation Humaine</div>
-                <p class="unit-desc">Offre la vue opérationnelle des tickets, revues de Pull Requests et validations humaines avant promotion en pré-production ou production.</p>
+                <p class="unit-desc">Offre la vue opérationnelle des tickets, revues de Pull Requests, lancement BMAD/Moshi → Amaraki, gate Pré-Prod UAT bloquant, scoring RH/L&amp;D et exécution multi-harnais (<code>Opencode</code>, <code>KiroKli</code>).</p>
                 <div class="unit-repo">
                   <span>Code projet</span>
                   <a href="https://github.com/JZacharie/Togusa" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Togusa</a>
@@ -1288,20 +1288,21 @@
     <!-- Section 5 : Feuille de Route & État d'Avancement -->
     <section id="roadmap">
       <div class="container">
-        <div class="section-eyebrow">05 · Industrialisation Incrémentale · Mis à jour le 24/12/2026</div>
-        <h2 class="section-title">Feuille de Route &amp; État d'Avancement (~92 % Opérationnel)</h2>
+        <div class="section-eyebrow">05 · Industrialisation Incrémentale · Mis à jour le 25/12/2026</div>
+        <h2 class="section-title">Feuille de Route &amp; État d'Avancement (V1 100 % GO · 12/12 Issues &amp; E2E PASS)</h2>
         <p class="section-lead">
-          Les <strong>Phases 1 et 2 sont terminées à 100 %</strong>, le cœur 4-DB (Outbox, RLS, ACL amont, Hybrid Dense+BM25/RRF et RAG privé <code>xpool</code>) ainsi que le gate UAT / Scoring L&amp;D <code>Togusa</code> sont mergés. Il ne reste que 4 tickets avant le Go Production V1.
+          <strong>Section 9 V1 a atteint 100 % de maturité Production (<code>GO</code>)</strong> — les 12 tickets V1 des Phases 1 à 4 sont clôturés et la <strong>campagne SIT de bout en bout (Vague D)</strong> (<code>T-E2E-01</code> / <code>T-E2E-02</code>) est passée au vert (<a href="https://github.com/JZacharie/Section-9/issues/1" target="_blank" rel="noopener">EPIC #1 CLOS</a>). Les évolutions des 24–25 décembre livrent également l'indexation incrémentale <code>xpool</code> avec index payload ACL Qdrant (<code>Mnemosyne#108–#111</code>), les harnais <code>Opencode</code>/<code>KiroKli</code> (<code>Togusa#9</code>), PostgreSQL <code>18.7</code>, k3s <code>v1.37.4+k3s1</code> et Cilium <code>1.18.18</code>.
         </p>
 
         <div class="progress-banner">
           <div>
-            <strong style="font-size:15px;color:var(--ink);">Derniers Jalons Mergés (23–24 Décembre 2026 · 8/12 Issues clôturées)</strong>
+            <strong style="font-size:15px;color:var(--ink);">Derniers Jalons Mergés (23–25 Décembre 2026 · V1 100 % GO — EPIC #1 CLOS)</strong>
             <div style="font-size:13.5px;color:var(--ink-muted);margin-top:3px;">
-              ✅ <strong>jo3#465</strong> (Namespaces <code>s9-exec-*</code>, Zero-Egress &amp; Kyverno) ·
+              ✅ <strong>Vague D E2E SIT PASS</strong> (<code>T-E2E-01</code> &amp; <code>T-E2E-02</code> · PR <code>#3</code>) ·
+              ✅ <strong>jo3#465/#467/#488</strong> (<code>s9-exec-*</code> Zero-Egress, Kyverno, NFSv4.2 <code>xpool</code>, PG 18.7 &amp; k3s v1.37.4) ·
               ✅ <strong>Pylos#299</strong> &amp; <strong>Amaraki#104</strong> (Clés éphémères, Contrats &amp; <code>FrugalityTier</code>) ·
-              ✅ <strong>Mnemosyne#96/#92/#93/#98</strong> (Outbox/RLS, ACL, Hybrid BM25/RRF &amp; RAG privé <code>xpool</code>) ·
-              ✅ <strong>Togusa#7</strong> (BMAD→Amaraki, UAT &amp; L&amp;D).
+              ✅ <strong>Mnemosyne#92–#98/#108–#111</strong> (Outbox/RLS, ACL, Hybrid BM25/RRF, CoALA, Graphe bi-temporel &amp; RAG <code>xpool</code> incrémental) ·
+              ✅ <strong>Kusanagi#247</strong> &amp; <strong>Togusa#7/#9</strong> (SRE borné/Post-Mortem, BMAD→Amaraki, UAT/L&amp;D &amp; harnais <code>Opencode</code>/<code>KiroKli</code>).
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1344,33 +1345,33 @@
 
           <div class="phase-card">
             <div class="phase-head-row">
-              <span class="tag blue">Phase 3 · Finalisation</span>
-              <span class="phase-pct">85 %</span>
+              <span class="tag green">Phase 3 · Terminée ✅</span>
+              <span class="phase-pct">100 %</span>
             </div>
-            <div class="phase-track"><div class="phase-fill blue" style="width:85%"></div></div>
+            <div class="phase-track"><div class="phase-fill green" style="width:100%"></div></div>
             <h3>RAG Hybride 4-Bases, ACL &amp; xpool</h3>
             <ul class="phase-list">
               <li><span>✅</span><span>Transactional Outbox, PostgreSQL RLS &amp; ACL amont obligatoire (<code>Mnemosyne#96, #92</code>)</span></li>
               <li><span>✅</span><span>Hybrid Dense+BM25, RRF (<code>k=60</code>), Qdrant v2 alias &amp; RAGAS Triad (<code>Mnemosyne#93</code>)</span></li>
-              <li><span>✅</span><span>RAG privé <code>xpool</code> + liens HTTPS signés HMAC + outils MCP (<code>Mnemosyne#98</code>)</span></li>
-              <li class="todo"><span>⏳</span><span>Finaliser <code>Mnemosyne#94</code> (CoALA Redis/Mem0) &amp; <code>#95</code> (Memgraph Bi-Temporel)</span></li>
+              <li><span>✅</span><span>Mémoire CoALA 4-Tiers &amp; graphe Memgraph bi-temporel (<code>Mnemosyne#94, #95</code>)</span></li>
+              <li><span>✅</span><span>RAG privé <code>xpool</code> + liens HTTPS signés HMAC + outils MCP (<code>jo3#467</code>, <code>Mnemosyne#98</code>)</span></li>
             </ul>
-            <div class="phase-exit">En cours : <a href="https://github.com/JZacharie/Mnemosyne/issues/94" target="_blank" rel="noopener">#94</a> · <a href="https://github.com/JZacharie/Mnemosyne/issues/95" target="_blank" rel="noopener">#95</a></div>
+            <div class="phase-exit">Critère Go atteint ✅ · Tous les issues Phase 3 CLOSED · Vague D E2E PASS</div>
           </div>
 
           <div class="phase-card">
             <div class="phase-head-row">
-              <span class="tag blue">Phase 4 · Finalisation</span>
-              <span class="phase-pct">85 %</span>
+              <span class="tag green">Phase 4 · Terminée ✅</span>
+              <span class="phase-pct">100 %</span>
             </div>
-            <div class="phase-track"><div class="phase-fill blue" style="width:85%"></div></div>
+            <div class="phase-track"><div class="phase-fill green" style="width:100%"></div></div>
             <h3>BMAD, L&amp;D &amp; Agentic SRE H24</h3>
             <ul class="phase-list">
               <li><span>✅</span><span>Flux BMAD/Moshi → Contrat Amaraki, Gate Pré-Prod UAT &amp; Scoring L&amp;D (<code>Togusa#7</code>)</span></li>
+              <li><span>✅</span><span>Synchro topologie K8s + boucle SRE bornée / Post-Mortem (<code>Kusanagi#247</code>)</span></li>
               <li><span>✅</span><span>Tracing OTLP multi-étapes, OpenObserve RUM &amp; dashboard FinOps / CO2</span></li>
-              <li class="todo"><span>⏳</span><span><code>Kusanagi#247</code> (Synchro Graphe + SRE borné/Post-Mortem) &amp; <code>jo3#467</code> (montage RO xpool)</span></li>
             </ul>
-            <div class="phase-exit">En cours : <a href="https://github.com/JZacharie/Kusanagi/issues/247" target="_blank" rel="noopener">Kusanagi#247</a> · <a href="https://github.com/JZacharie/jo3/issues/467" target="_blank" rel="noopener">jo3#467</a></div>
+            <div class="phase-exit">Critère Go atteint ✅ · Tous les issues Phase 4 CLOSED · Vague D E2E PASS</div>
           </div>
         </div>
 
@@ -1488,7 +1489,7 @@
                   <td>7,00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag blue">Vague B · ⏳ S3–S4</span></td>
+                  <td><span class="tag green">Vague B · ✅ Fait</span></td>
                   <td><a href="https://github.com/JZacharie/Mnemosyne/issues/94" target="_blank" rel="noopener"><strong>Mnemosyne#94</strong></a> — Mémoire CoALA 4-Tiers (PG + Redis + Mem0)</td>
                   <td>2,5 j</td>
                   <td><code>5,0 M</code></td>
@@ -1497,7 +1498,7 @@
                   <td>8,00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag blue">Vague B · ⏳ S4</span></td>
+                  <td><span class="tag green">Vague B · ✅ Fait</span></td>
                   <td><a href="https://github.com/JZacharie/Mnemosyne/issues/95" target="_blank" rel="noopener"><strong>Mnemosyne#95</strong></a> — Graphe Bi-Temporel Memgraph + LightRAG</td>
                   <td>2,5 j</td>
                   <td><code>5,5 M</code></td>
@@ -1515,7 +1516,7 @@
                   <td>9,00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag orange">Vague C · ⏳ S4–S5</span></td>
+                  <td><span class="tag green">Vague C · ✅ Fait</span></td>
                   <td><a href="https://github.com/JZacharie/Kusanagi/issues/247" target="_blank" rel="noopener"><strong>Kusanagi#247</strong></a> — Sync Graphe + SRE H24 borné + Slack + PM</td>
                   <td>2,5 j</td>
                   <td><code>5,0 M</code></td>
@@ -1524,7 +1525,7 @@
                   <td>7,00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag orange">Vague C · ⏳ S4–S5</span></td>
+                  <td><span class="tag green">Vague C · ✅ Fait</span></td>
                   <td><a href="https://github.com/JZacharie/jo3/issues/467" target="_blank" rel="noopener"><strong>jo3#467</strong></a> — Montage RO <code>xpool/share/Documents</code> + CronJob GPU + HTTPS Traefik</td>
                   <td>1,0 j</td>
                   <td><code>1,5 M</code></td>
@@ -1533,8 +1534,8 @@
                   <td>2,00 €</td>
                 </tr>
                 <tr>
-                  <td><span class="tag terra">Vague D · S5</span></td>
-                  <td><a href="https://github.com/JZacharie/Section-9/issues/1" target="_blank" rel="noopener"><strong>Section-9#1</strong></a> — Campagne E2E (<code>T-E2E-01..02</code>) &amp; Go Prod</td>
+                  <td><span class="tag green">Vague D · ✅ GO</span></td>
+                  <td><a href="https://github.com/JZacharie/Section-9/issues/1" target="_blank" rel="noopener"><strong>Section-9#1</strong></a> — Campagne E2E (<code>T-E2E-01..02</code> PASS) &amp; Go Prod</td>
                   <td>1,5 j</td>
                   <td><code>2,0 M</code></td>
                   <td><strong>1,80 €</strong></td>
@@ -1542,8 +1543,8 @@
                   <td>3,50 €</td>
                 </tr>
                 <tr style="background:var(--stone-bg);font-weight:700;">
-                  <td>TOTAL V1</td>
-                  <td>11 issues · 5 semaines en parallélisation agents</td>
+                  <td>TOTAL V1 · ✅ GO</td>
+                  <td>12 issues enfants + EPIC #1 · 100 % Terminé (Vague D E2E PASS)</td>
                   <td>25,5 j/h</td>
                   <td><code>53,0 M</code></td>
                   <td><strong>~51,10 €</strong></td>
@@ -1654,6 +1655,7 @@
       { id: "agent-news-curator", name: "News Curator", role: "Récupération, agrégation et synthèse automatisée de l'actualité tech, IA et cybersécurité.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Flux RSS/Web, RAG, Veille", img: "assets/agent-news-curator.svg" },
       { id: "agent-security-posture", name: "Security Posture & Trivy", role: "Analyse des postures de sécurité, audits CIS Benchmark et triage des failles/CVE détectées par scan Trivy.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Trivy Scan, CIS Benchmark, Kyverno", img: "assets/agent-security-posture.svg" },
       { id: "agent-finops", name: "FinOps Controller", role: "Garde le budget sous contrôle : suivi tokens/coûts en temps réel, calibration frugale des modèles et alertes de dépassement.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Pylos Budgets, OpenObserve, Quotas", img: "assets/agent-finops.svg" },
+      { id: "agent-ishikawa", name: "Agent Ishikawa", role: "Diagnostic root-cause avec streaming temps réel des logs de raisonnement et mémoire dédiée.", zone: "Sensible", route: "Local", routeLabel: "GPU Local Souverain", skills: "Graphe Root-Cause, OTLP, Mémoire", img: "assets/agent-k8s-diagnostician.jpg" },
       { id: "worker-google", name: "Worker Google", role: "Recherche documentaire externe et veille technologique sur données publiques.", zone: "Public", route: "Cloud", routeLabel: "API Cloud Contrôlée", skills: "Web Search, FinOps Cap", img: "assets/worker-google.jpg" }
     ];
 
@@ -1690,52 +1692,7 @@
 
     function selectStep(idx) {
       activeStep = idx;
-      function selectBlueprint(mode, btn) {
-      if (btn) {
-        btn.parentElement.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-      }
-      const stage = document.getElementById("excalidrawStage");
-      const cap = document.getElementById("archDiagramCaption");
-      const openLink = document.getElementById("archOpenSvg");
-      const excalLink = document.getElementById("archExcalidrawLink");
-      if (mode === "factory") {
-        openLink.href = "assets/arch_software_factory.svg";
-        excalLink.href = "assets/section9-software-factory.excalidraw";
-        excalLink.setAttribute("download", "section9-software-factory.excalidraw");
-        if (window.Section9Excalidraw) {
-          window.Section9Excalidraw.mount(stage, "assets/section9-software-factory.excalidraw", "assets/arch_software_factory.svg");
-        }
-        cap.innerHTML = "<strong>Software Factory (SDLC &amp; Gouvernance) :</strong> rendu en direct depuis <code>section9-software-factory.excalidraw</code> (glisser pour déplacer, Ctrl+molette ou barre d'outils pour zoomer) — 5 étapes opérationnelles de l'interview BMAD au Run H24 Agentic SRE, appuyées sur Factory-as-Code, la traçabilité OTLP/FinOps et la boucle Post-Mortem / L&amp;D.";
-      } else if (mode === "rag") {
-        openLink.href = "assets/section9-rag-memory.excalidraw";
-        excalLink.href = "assets/section9-rag-memory.excalidraw";
-        excalLink.setAttribute("download", "section9-rag-memory.excalidraw");
-        if (window.Section9Excalidraw) {
-          window.Section9Excalidraw.mount(stage, "assets/section9-rag-memory.excalidraw");
-        }
-        cap.innerHTML = "<strong>RAG Hybride &amp; Mémoire Cognitive 4-Tiers (Mnemosyne) :</strong> rendu en direct depuis <code>section9-rag-memory.excalidraw</code> — Qdrant Dense+Sparse (BM25), RRF (k=60), Reranker Cross-Encoder local souverain, ACL/RBAC en base, Mémoire CoALA 4-Tiers (Redis, PostgreSQL 18.7, Graphe Bi-Temporel Zep/Graphiti, Skills Factory). Specs : <a href='https://github.com/JZacharie/Mnemosyne/issues/93' target='_blank' rel='noopener'>#93</a> · <a href='https://github.com/JZacharie/Mnemosyne/issues/94' target='_blank' rel='noopener'>#94</a> · <a href='https://github.com/JZacharie/Mnemosyne/issues/95' target='_blank' rel='noopener'>#95</a>.";
-      } else if (mode === "db") {
-        openLink.href = "assets/section9-database-erd.excalidraw";
-        excalLink.href = "assets/section9-database-erd.excalidraw";
-        excalLink.setAttribute("download", "section9-database-erd.excalidraw");
-        if (window.Section9Excalidraw) {
-          window.Section9Excalidraw.mount(stage, "assets/section9-database-erd.excalidraw");
-        }
-        cap.innerHTML = "<strong>Modèle de Données 4-DB &amp; Transactional Outbox (Zéro Dérive) :</strong> rendu en direct depuis <code>section9-database-erd.excalidraw</code> — PostgreSQL 18.7 System of Record (RLS, partitionnement mensuel, verrouillage optimiste, <code>memory_outbox</code>) projeté vers Qdrant (alias zero-downtime), Graphe Bi-Temporel &amp; Redis partitionné ACL. Spec : <a href='https://github.com/JZacharie/Mnemosyne/issues/96' target='_blank' rel='noopener'>Mnemosyne#96</a>.";
-      } else {
-        openLink.href = "assets/arch_k8s_technical.svg";
-        excalLink.href = "assets/section9-k8s-technical.excalidraw";
-        excalLink.setAttribute("download", "section9-k8s-technical.excalidraw");
-        if (window.Section9Excalidraw) {
-          window.Section9Excalidraw.mount(stage, "assets/section9-k8s-technical.excalidraw", "assets/arch_k8s_technical.svg");
-        }
-        cap.innerHTML = "<strong>Principe Technique Kubernetes &amp; Pods (Cluster <code>jo3</code>) :</strong> rendu en direct depuis <code>section9-k8s-technical.excalidraw</code> (glisser pour déplacer, Ctrl+molette ou barre d'outils pour zoomer) — cloisonnement strict des namespaces (<code>s9-exec-standard</code> vs <code>s9-exec-sensitive</code> Zero-Egress), Jobs K8s / Pods FaaS éphémères, AI Gateway sans contournement (<code>Pylos</code>), nœud GPU local souverain (<code>Ollama / vLLM</code>), RAG hybride 4-bases (<code>Mnemosyne</code>) et SRE 24/7.";
-      }
-    }
-
-    selectBlueprint("k8s");
-    renderSteps();
+      renderSteps();
     }
 
     function filterSquad(route, btn) {

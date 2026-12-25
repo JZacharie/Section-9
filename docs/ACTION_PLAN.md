@@ -1,7 +1,7 @@
 # Section 9 (Cluster `jo3`) — Plan d'Action V1 Production Readiness
 
-> **Date de référence :** 24/12/2026  
-> **Avancement global :** **Wave A 100 % (3/3) · Fondation DB 100 % (1/1) · Total V1 : 4/12 issues closes (33,3 %)**  
+> **Date de référence :** 25/12/2026  
+> **Avancement global :** **Wave A 100 % (3/3) · Wave B 100 % (5/5) · Wave C 100 % (4/4) · Wave D E2E PASS (`T-E2E-01`/`T-E2E-02`) · Total V1 : 12/12 issues closes + EPIC #1 CLOS · Décision : `GO` Production**  
 > **Site public :** https://jzacharie.github.io/Section-9/  
 > **EPIC Maître de suivi :** [JZacharie/Section-9#1](https://github.com/JZacharie/Section-9/issues/1)  
 > **Plan de Tests Maître V1 :** [`docs/TEST_PLAN_V1.md`](TEST_PLAN_V1.md) · **Rapport Go/No-Go Live :** [`docs/SIT_CAMPAIGN_V1_REPORT.md`](SIT_CAMPAIGN_V1_REPORT.md) · **Vérificateur CLI :** `python3 scripts/verify_v1_readiness.py`
@@ -17,23 +17,23 @@
 
 ---
 
-## 2. Feuille de Route Active (80 % → 100 % Production V1)
+## 2. Feuille de Route — 12/12 Issues Clôturées · V1 `GO` Production (Wave D E2E PASS)
 
-| Phase | Composant | Issue GitHub | Plan de Tests | Statut (24/12/2026) | Critère de sortie (Go / No-Go) |
+| Phase | Composant | Issue GitHub | Plan de Tests | Statut (25/12/2026) | Critère de sortie (Go / No-Go) |
 |---|---|---|---|---|---|
 | **Phase 1 (100%)** | `jo3` | [JZacharie/jo3#465](https://github.com/JZacharie/jo3/issues/465) | `T-P1-01` → `T-P1-05` | ✅ Clos (PR `#466`) | 0 secret en clair · 0 egress Internet sur `s9-exec-sensitive` · Kyverno actif |
 | **Phase 2 (100%)** | `Pylos` | [JZacharie/Pylos#299](https://github.com/JZacharie/Pylos/issues/299) | `T-P2-01` → `T-P2-04` | ✅ Clos (PR `#300`) | Clés virtuelles éphémères par mission · Zero-Bypass · cap FinOps strict |
 | **Phase 2 (100%)** | `Amaraki` | [JZacharie/Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) | `T-P2-05` → `T-P2-08` | ✅ Clos (PR `#105`) | 100 % missions sous contrat · Skills Factory versionné & injecté |
 | **Phase 3 (Fondation DB)** | `Mnemosyne` | [JZacharie/Mnemosyne#96](https://github.com/JZacharie/Mnemosyne/issues/96) | `T-DB-01` → `T-DB-05` | ✅ Clos (PR `#97`) | Transactional Outbox · PG 18.7 RLS/Partitionnement · Qdrant Alias & DR |
-| **Phase 3 (en cours)** | `Mnemosyne` | [JZacharie/Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) | `T-P3-01` → `T-P3-04` | 🔄 En cours | 0 fuite inter-périmètres ACL/RBAC · 3 mémoires séparées · p95 `< 180 ms` |
-| **Phase 3 (en attente)** | `Mnemosyne` | [JZacharie/Mnemosyne#93](https://github.com/JZacharie/Mnemosyne/issues/93) | `T-RAG-01` → `T-RAG-04` | ⏸️ Bloqué (`#92`) | Hybrid Dense+Sparse BM25 · RRF `k=60` · Cross-Encoder & RAGAS |
-| **Phase 3 (en attente)** | `Mnemosyne` | [JZacharie/Mnemosyne#94](https://github.com/JZacharie/Mnemosyne/issues/94) | `T-MEM-01` → `T-MEM-04` | ⏸️ Bloqué (`#92`) | Schéma Mémoire 4-Tiers CoALA (PG 18.7 + Redis + Mem0) |
-| **Phase 3 (prêt)** | `Mnemosyne` | [JZacharie/Mnemosyne#95](https://github.com/JZacharie/Mnemosyne/issues/95) | `T-GRF-01` → `T-GRF-04` | 🟢 Prêt | Knowledge Graph Bi-Temporel (Memgraph Zep/Graphiti + LightRAG) |
-| **Phase 3 (`xpool`)** | `jo3` | [JZacharie/jo3#467](https://github.com/JZacharie/jo3/issues/467) | `T-INF-01` → `T-INF-04` | 🟢 Prêt | Montage RO `xpool/share/Documents` en `s9-exec-sensitive` & route HTTPS |
-| **Phase 3 (`xpool`)** | `Mnemosyne` | [JZacharie/Mnemosyne#98](https://github.com/JZacharie/Mnemosyne/issues/98) | `T-DOC-01` → `T-DOC-05` | ⏸️ Bloqué (`#93`, `jo3#467`) | Indexation GPU souveraine `xpool`, recherche MCP & partage HTTPS signé |
-| **Phases 3 & 4** | `Kusanagi` | [JZacharie/Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) | `T-P4-01` → `T-P4-04` | ⏸️ Bloqué (`Mnemosyne#95`) | Synchro Graphe `< 2 min` · remédiation bornée + gate Slack · Post-Mortem auto |
-| **Phase 4** | `Togusa` | [JZacharie/Togusa#7](https://github.com/JZacharie/Togusa/issues/7) | `T-P4-05` → `T-P4-07` | 🟢 Débloqué | Flux BMAD → Contrat → Gate UAT bloquant · Dashboard Scoring RH/L&D |
-| **Validation V1** | `Section-9` | [JZacharie/Section-9#1](https://github.com/JZacharie/Section-9/issues/1) | `T-E2E-01` → `T-E2E-02` | ⛔ `NO-GO` | Campagne E2E complète verte après clôture des 12/12 issues |
+| **Phase 3 (ACL)** | `Mnemosyne` | [JZacharie/Mnemosyne#92](https://github.com/JZacharie/Mnemosyne/issues/92) | `T-P3-01` → `T-P3-04` | ✅ Clos (PR `#100`) | 0 fuite inter-périmètres ACL/RBAC · 3 mémoires séparées · p95 `< 180 ms` |
+| **Phase 3 (Hybrid RAG)** | `Mnemosyne` | [JZacharie/Mnemosyne#93](https://github.com/JZacharie/Mnemosyne/issues/93) | `T-RAG-01` → `T-RAG-04` | ✅ Clos (PR `#101`) | Hybrid Dense+Sparse BM25 · RRF `k=60` · Cross-Encoder & RAGAS |
+| **Phase 3 (Mémoire)** | `Mnemosyne` | [JZacharie/Mnemosyne#94](https://github.com/JZacharie/Mnemosyne/issues/94) | `T-MEM-01` → `T-MEM-04` | ✅ Clos (PR `#104`) | Schéma Mémoire 4-Tiers CoALA (PG 18.7 + Redis + Mem0) |
+| **Phase 3 (Graphe)** | `Mnemosyne` | [JZacharie/Mnemosyne#95](https://github.com/JZacharie/Mnemosyne/issues/95) | `T-GRF-01` → `T-GRF-04` | ✅ Clos (PR `#103`) | Knowledge Graph Bi-Temporel (Memgraph Zep/Graphiti + LightRAG) |
+| **Phase 3 (`xpool`)** | `jo3` | [JZacharie/jo3#467](https://github.com/JZacharie/jo3/issues/467) | `T-INF-01` → `T-INF-04` | ✅ Clos (PR `#479`) | Montage RO `xpool/share/Documents` en `s9-exec-sensitive` & route HTTPS |
+| **Phase 3 (`xpool`)** | `Mnemosyne` | [JZacharie/Mnemosyne#98](https://github.com/JZacharie/Mnemosyne/issues/98) | `T-DOC-01` → `T-DOC-05` | ✅ Clos (PR `#102`) | Indexation GPU souveraine `xpool`, recherche MCP & partage HTTPS signé |
+| **Phases 3 & 4** | `Kusanagi` | [JZacharie/Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) | `T-P4-01` → `T-P4-04` | ✅ Clos (PR `#250`) | Synchro Graphe `< 2 min` · remédiation bornée + gate Slack · Post-Mortem auto |
+| **Phase 4** | `Togusa` | [JZacharie/Togusa#7](https://github.com/JZacharie/Togusa/issues/7) | `T-P4-05` → `T-P4-07` | ✅ Clos (PR `#8`) | Flux BMAD → Contrat → Gate UAT bloquant · Dashboard Scoring RH/L&D |
+| **Validation V1** | `Section-9` | [JZacharie/Section-9#1](https://github.com/JZacharie/Section-9/issues/1) | `T-E2E-01` → `T-E2E-02` | ✅ Clos (`GO` · PR `#3`) | Campagne E2E complète verte (`T-E2E-01` PASS, `T-E2E-02` PASS) — 12/12 issues clôturées |
 
 ---
 

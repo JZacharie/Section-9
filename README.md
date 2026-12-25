@@ -51,16 +51,19 @@ Editable sources with Kubernetes icons:
 
 ---
 
-## Current Progress (as of 2026-12-24 · ~92% Operational)
+## Current Progress (as of 2026-12-25 · V1 100% GO Production · 12/12 Issues & E2E PASS)
 
-**Master Tracking EPIC:** [JZacharie/Section-9#1](https://github.com/JZacharie/Section-9/issues/1) · **Master Test Plan V1:** [`docs/TEST_PLAN_V1.md`](docs/TEST_PLAN_V1.md)
+**Master Tracking EPIC:** [JZacharie/Section-9#1](https://github.com/JZacharie/Section-9/issues/1) (CLOSED) · **Master Test Plan V1:** [`docs/TEST_PLAN_V1.md`](docs/TEST_PLAN_V1.md) · **Live Gate Verifier:** `python scripts/verify_v1_readiness.py`
 
-| Phase | Progress | Key Completed Milestones | Next Step & Tracking Issue |
-|---|---:|---|---|
-| **Phase 1 — Security Core & Zero-Bypass** | **100% ✅** | `s9-exec-standard`/`s9-exec-sensitive` Zero-Egress NetPol & Kyverno `Enforce` ([jo3#465](https://github.com/JZacharie/jo3/issues/465) CLOSED), `readOnlyRootFilesystem`, Sovereign `llama3.1:8b`, Secret-Guard | Done ✅ |
-| **Phase 2 — Talent Broker & Skills Factory** | **100% ✅** | Ephemeral virtual keys & `max_budget_eur` ([Pylos#299](https://github.com/JZacharie/Pylos/issues/299) CLOSED), `MissionContract` validation, versioned Skills & `FrugalityTier` ([Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) CLOSED) | Done ✅ |
-| **Phase 3 — 4-DB Hybrid RAG, ACL & xpool** | **85%** | Transactional Outbox & PG RLS ([Mnemosyne#96](https://github.com/JZacharie/Mnemosyne/issues/96)), upstream ACL ([#92](https://github.com/JZacharie/Mnemosyne/issues/92)), Hybrid Dense+BM25/RRF ([#93](https://github.com/JZacharie/Mnemosyne/issues/93)), private `xpool` RAG + signed HTTPS shares ([#98](https://github.com/JZacharie/Mnemosyne/issues/98)) — all CLOSED | [Mnemosyne#94](https://github.com/JZacharie/Mnemosyne/issues/94) · [#95](https://github.com/JZacharie/Mnemosyne/issues/95) |
-| **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | **85%** | BMAD/Moshi → Amaraki Contract, Pre-Prod UAT Gate & L&D Scoring ([Togusa#7](https://github.com/JZacharie/Togusa/issues/7) CLOSED), OTLP/RUM & FinOps/CO2 dashboard | [Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) · [jo3#467](https://github.com/JZacharie/jo3/issues/467) |
+All 12 V1 child issues across Phases 1–4 are **CLOSED** and the **Wave D End-to-End SIT campaign** (`T-E2E-01` / `T-E2E-02`) **PASSED** — Gate Decision: **`GO`** (see [`docs/SIT_CAMPAIGN_V1_REPORT.md`](docs/SIT_CAMPAIGN_V1_REPORT.md)). Post-V1 hardening on Dec 24–25 also added incremental `xpool` indexing & Qdrant ACL payload indexes ([Mnemosyne#108–#111](https://github.com/JZacharie/Mnemosyne/pulls)), `Opencode`/`KiroKli` harnesses ([Togusa#9](https://github.com/JZacharie/Togusa/issues/9)), PostgreSQL `18.7` (`pg-vectorscale 18.7.0`), k3s `v1.37.4+k3s1`, and Cilium `1.18.18`.
+
+| Phase | Issues | Progress | Key Completed Milestones | Gate Status |
+|---|---:|---|---|---|
+| **Phase 1 — Security Core & Zero-Bypass** | 1/1 | **100% ✅** | `s9-exec-standard`/`s9-exec-sensitive` Zero-Egress NetPol & Kyverno `Enforce` ([jo3#465](https://github.com/JZacharie/jo3/issues/465) CLOSED), `readOnlyRootFilesystem`, PG 18.7, k3s v1.37.4, Cilium 1.18.18, Sovereign `llama3.1:8b`, Secret-Guard | **GO ✅** |
+| **Phase 2 — Talent Broker & Skills Factory** | 2/2 | **100% ✅** | Ephemeral virtual keys & `max_budget_eur` ([Pylos#299](https://github.com/JZacharie/Pylos/issues/299) CLOSED), `MissionContract` validation, versioned Skills & `FrugalityTier` ([Amaraki#104](https://github.com/JZacharie/Amaraki/issues/104) CLOSED) | **GO ✅** |
+| **Phase 3 — 4-DB Hybrid RAG, ACL & xpool** | 7/7 | **100% ✅** | Transactional Outbox & PG RLS ([Mnemosyne#96](https://github.com/JZacharie/Mnemosyne/issues/96)), upstream ACL ([#92](https://github.com/JZacharie/Mnemosyne/issues/92)), Hybrid Dense+BM25/RRF ([#93](https://github.com/JZacharie/Mnemosyne/issues/93)), 4-Tier CoALA Memory ([#94](https://github.com/JZacharie/Mnemosyne/issues/94)), Bi-Temporal Graph ([#95](https://github.com/JZacharie/Mnemosyne/issues/95)), incremental private `xpool` RAG + signed HTTPS shares ([jo3#467](https://github.com/JZacharie/jo3/issues/467) · [#98](https://github.com/JZacharie/Mnemosyne/issues/98) · `#108–#111`) — all CLOSED | **GO ✅** |
+| **Phase 4 — BMAD, L&D & 24/7 Agentic SRE** | 2/2 | **100% ✅** | BMAD/Moshi → Amaraki Contract, Pre-Prod UAT Gate, L&D Scoring & `Opencode`/`KiroKli` harnesses ([Togusa#7](https://github.com/JZacharie/Togusa/issues/7) · [#9](https://github.com/JZacharie/Togusa/issues/9)), Graph sync + bounded SRE/Post-Mortem ([Kusanagi#247](https://github.com/JZacharie/Kusanagi/issues/247) CLOSED), OTLP/RUM, k6 canaries & FinOps/CO2 dashboard | **GO ✅** |
+| **Wave D — End-to-End SIT Campaign** | EPIC #1 | **100% ✅** | `T-E2E-01` (Full SDLC Mission) & `T-E2E-02` (24/7 SRE Loop & Post-Mortem) **PASS** ([PR #3](https://github.com/JZacharie/Section-9/pull/3)) | **GO ✅** |
 
 ---
 
@@ -90,7 +93,7 @@ Editable sources with Kubernetes icons:
 | [`presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx`](presentations/Plan_Action_Agentic_Talent_Squad_OS.pptx) | **Executive Deck (PPTX)** — Agentic Talent & Squad OS vision, BMAD → 24/7 SRE lifecycle, 5 pillars, and 4-phase roadmap. |
 | [`presentations/Section9_Architecture_Cyberpunk.pptx`](presentations/Section9_Architecture_Cyberpunk.pptx) | **Section 9 Architecture Deck (PPTX)** — 5-layer overview, actors, security flows, and governance. |
 | [`docs/Plan_Action_Agentic_Talent_Squad_OS.md`](docs/Plan_Action_Agentic_Talent_Squad_OS.md) | Executive action plan & target architecture reference. |
-| [`docs/TEST_PLAN_V1.md`](docs/TEST_PLAN_V1.md) | **Master V1 Test Plan** — 22 structured test cases (`T-P1-01` → `T-E2E-02`) covering Security, Zero-Egress, FinOps, Skills Factory, ACL RAG, 24/7 SRE & E2E validation. |
+| [`docs/TEST_PLAN_V1.md`](docs/TEST_PLAN_V1.md) | **Master V1 Test Plan** — 26 structured test cases (`T-P1-01` → `T-E2E-02`) covering Security, Zero-Egress, FinOps, Skills Factory, ACL RAG, 24/7 SRE & E2E validation. |
 | [`docs/ACTION_PLAN.md`](docs/ACTION_PLAN.md) | V1 Production Readiness roadmap (80% → 100%) linked to EPIC `#1` and component issues. |
 | [`docs/REVIEW-PROJETS-2026-11-29.md`](docs/REVIEW-PROJETS-2026-11-29.md) | Technical review of ecosystem repositories (CI/CD, test coverage, security). |
 | [`docs/architecture/section9-software-factory.excalidraw`](docs/architecture/section9-software-factory.excalidraw) | **Editable Excalidraw — Software Factory** — SDLC & Governance (BMAD → Run 24/7) with embedded SVG icons. |
